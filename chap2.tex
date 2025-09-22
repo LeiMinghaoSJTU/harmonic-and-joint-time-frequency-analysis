@@ -1,0 +1,798 @@
+\chapter{卷积型奇异积分算子}
+本章我们介绍卷积型奇异积分算子及其$L^p$有界性。作为铺垫，我们首先介绍 Schwartz函数空间和缓增广义函数。
+\input{chap1.1}
+\section{Hilbert变换}
+Hilbert变换在信号处理等领域很常见，它是一种全通滤波器，具有移相的作用。
+\begin{definition}
+   对于Schwartz函数$f\in \mathscr{S}(\RR)$，下面的几种等价的$H(f)$都是
+   $f$的\textbf{Hilbert变换}\index{hilbertbianhuan@Hilbert变换}\label{hilbertbianhuan}（等价性之后说明）：
+   \begin{enumerate}
+      \item \begin{equation*}H(f)(x)=\lim_{\ee\to 0}H^{(\ee)}(f)(x).\end{equation*}
+      其中\begin{equation*}H^{(\ee)}(f)=\frac{1}{\pi }\int_{|y|\geq \ee}\frac{f(x-y )}{y}\,dy=\frac{1}{\pi }\int_{|x-y|\geq \ee}\frac{f(y)}{x-y}\,dy.\end{equation*}称为$f$的
+      \textbf{截断Hilbert变换}\index{jieduanhilbertbianhuan@截断Hilbert变换}\label{jieduanhilbertbianhuan}；
+      \item \begin{equation*}H(f)(x)=\left( \left( \frac{1}{\pi}\mathrm{p.v.}\frac{1}{x}  \right) *f \right) (x)=\left\langle\frac{1}{\pi} \mathrm{p.v.}\frac{1}{t} ,f(x-t)  \right\rangle _t.\end{equation*}
+      其中$\mathrm{p.v.}\frac{1}{x} $是$\frac{1}{x}$的
+      \textbf{Cauchy主值积分}\index{cauchyzhuzhijifen@Cauchy主值积分}\label{cauchyzhuzhijifen}，其定义为
+      \begin{equation*}\left\langle \mathrm{p.v. }\frac{1}{x } , f  \right\rangle:=\lim_{\ee \to 0}\int_{|x|>\ee}\frac{f(x)}{x}\,dx.\end{equation*}
+      这里$\left( \mathrm{p.v.}\frac{1}{x}  \right) *f \in \mathscr{S}^\prime(\RR)$对应了光滑函数$H(x)=\left\langle \mathrm{p.v.}\frac{1}{t} ,f(x-t)  \right\rangle _t$，
+      我们将其不作区分；
+      \item \begin{equation*}H(f)(x)=\left( \hat{f }(\xi )(-i\ \mathrm{sgn }\ \xi ) \right)^\vee(x).\end{equation*}
+      这里$\mathrm{sgn}$是符号函数。这个定义在Fourier变换的两种定义下都是一致的。
+   \end{enumerate}
+\end{definition}
+我们先假设Hilbert变换定义在$\mathscr{S}(\RR)$上，
+      在命题\ref{hilbertbianhuanlphanshu}中，我们将说明，Hilbert变换对$L^p\,\,(1\leq p<\infty)$可积函数都是良好定义的。
+
+\begin{remark}
+%   关于Hilbert变换和截断Hilbert变换，我们有：
+   \begin{enumerate}
+      \item 对于$L^p\,\,(1\leq p<\infty)$可积函数而言，其截断Hilbert变换定义良好；
+      \item $\mathrm{p.v. }\frac{1}{x}\in \mathscr{S }^\prime (\RR)$，事实上
+      \begin{equation*}
+         \left\langle \mathrm{p.v.}\frac{1}{x } , f  \right\rangle\leq 2  \sup_{x\in \RR }|f^\prime(x)|+2 \sup_{x\in \RR }|xf(x)|\to 0\quad (\left\lVert f  \right\rVert \to 0)
+      .\end{equation*}
+   \end{enumerate}
+\end{remark}
+
+\begin{proposition}
+   $\frac{1}{\pi }\mathrm{p.v. }\frac{1}{x}$的Fourier变换作为缓增广义函数，与
+   $-i \,\mathrm{sgn}\ x$相等，即
+   $$\any f\in \mathscr{S},\,\left\langle \frac{1}{\pi }\mathrm{p.v.}\frac{1}{x} , \hat{f}(x) \right\rangle =\int_\RR (-i\ \mathrm{sgn }\ x)f(x)\,dx.$$
+\end{proposition}
+
+\begin{example}[常用的Hilbert变换]
+   \begin{equation*}
+      \begin{aligned}
+        & H(e^{i\omega x})= e^{i(\omega x -(\sgn \omega)\frac{\pi}{2})}= -(\sgn \omega) e^{-i\omega x}\\ & H(\cos \omega x)=(\sgn \omega)\sin \omega x \quad H(\sin \omega x)=-(\sgn \omega)\cos \omega x \\ 
+         & H\left(\frac{y}{y^2+x^2}\right)=\frac{x}{y^2+x^2}\quad H\left(\frac{x}{y^2+x^2}\right)=-\frac{x}{y^2+x^2}\\
+        & H\left(\frac{\sin \pi x }{\pi x }\right)=\frac{\cos \pi x- 1 }{\pi x}\\
+        & H(\chi_{[a,b]})(x)=\frac{1}{\pi }\lim_{\ee\to 0}\int_{|y|>\ee,\,y\in [a,b]}\frac{1}{x-y }\,dy=\frac{1}{\pi }\ln \frac{|x-a|}{|x-b|} 
+      \end{aligned}
+   \end{equation*}
+\end{example}
+
+\begin{remark}
+   Hilbert变换让所有频率分量的相位都延迟了$\frac{\pi }{2}$，因此Hilbert变换也称为\textbf{相位延迟器}\index{xiangweiyanqiqu@相位延迟器}\label{xiangweiyanqiqu}。
+\end{remark}
+
+\begin{definition}
+   对于一个实随机过程 $X(t)$，我们称 $Z(t)=X(t)+i H(X)(t)$ 为\textbf{解析过程}\index{jiexiguocheng@解析过程}\label{jiexiguocheng}。$Z(t)$将随机过程 $X(t)$ 频率域的正分量加倍，负分量抵消。
+\end{definition}
+
+% \begin{proof}
+%    当$E=(a,b)$时，利用$H(\chi_{[a,b]})(x)=\frac{1}{\pi }\ln \frac{|x-a|}{|x-b|} $，
+%    不难得出结论；当$E$为有限个不交开区间的并集时，根据$H$的线性性也可见结论成立； 
+% \end{proof}
+% \begin{corollary}
+%    \begin{enumerate}
+%       \item $H$是弱(1,1)-型的线性算子，事实上当$f\in L^1(\RR)$时，设简单函数$s_n=\sum_{i=1}^{k_n}a_i\chi_{E_i}\to f,\,|s_n|\leq f$，则
+%       \begin{equation*}
+%          j
+%       .\end{equation*}
+%    \end{enumerate}
+% \end{corollary}
+
+\begin{property}
+    设$H$为Hilbert变换算子，$f\in \mathscr{S}$(或$f\in L^2$)，则：
+    \begin{enumerate}
+     % \item 对于$\alpha>0$阶\holder 连续且可积的函数$f$而言，$H(f)$总是定义良好的；
+    % \item $\overline{H(f)}=H(\overline{f})$；
+      \item Hilbert变换是$L^2$上的正交变换，即$\left\lVert H(f) \right\rVert _2=\left\lVert f  \right\rVert _2$， %【留！！！！！】P253
+且$\left\langle H(f) , H(g) \right\rangle=\left\langle f  , g  \right\rangle$，这里$\left\langle f  , g  \right\rangle=\int_{\RR}f(x)\overline{g(x)}\,dx$；
+      \item $H^2=-I$，即$H(H(f))=-f\quad a.e.\,$；
+      \item $\langle H(f),f \rangle =0$；
+      \item $H^*=-H$，这里$H^*$表示$H$的共轭算子，$\left\langle H^*(f ) , g  \right\rangle=\int_\RR H^*(f)\overline{g}\,dx:=\left\langle f  , H(g) \right\rangle=\int_{\RR}f\overline{H(g)}\,dx$.
+   \end{enumerate}
+\end{property}
+\begin{proof}
+% (1)\,利用等式$\left\lVert \hat{f }  \right\rVert _2=(2\pi)^{\frac{n}{2}}\left\lVert f  \right\rVert _2$可见
+%    \begin{equation*}\left\lVert H(f ) \right\rVert _2 =(2\pi)^{-\frac{n }{2} }\left\lVert \widehat{H(f)} \right\rVert _2 =(2\pi)^{-\frac{n }{2} }\left\lVert -i\,\mathrm{sgn }\, \xi \hat{f }(\xi) \right\rVert _2=\left\lVert f  \right\rVert _2.\end{equation*}
+\noindent (1) 利用$H(f)$的定义3，根据Paserval恒等式(性质\ref{fourierbianhuandexingzhi2})可见
+\begin{equation*}
+  \begin{aligned}
+    \left\langle H(f ) , H(g ) \right\rangle &=\left\langle (i \,\mathrm{sgn }\,\xi\, \hat{f}(-\xi ))^\wedge ,  (i \,\mathrm{sgn }\,\xi\, \hat{g}(-\xi ))^\wedge \right\rangle \\ 
+    &=\left\langle  i \,\mathrm{sgn }\,\xi\, \hat{f}(-\xi ),  i \,\mathrm{sgn }\,\xi\, \hat{g}(-\xi )\right\rangle\\
+    &=(i \,\mathrm{sgn }\,\xi )(\overline{i \,\mathrm{sgn }\,\xi} )\left\langle  \hat{f}(\xi ),  \hat{g}(\xi )\right\rangle=\left\langle f  , g \right\rangle
+  .\end{aligned}
+.\end{equation*}
+取$f=g$可见$\left\lVert H(f) \right\rVert _2=\left\lVert f  \right\rVert _2$.
+\\ (2)\, 利用$H(f)$的定义3可见
+$$\begin{aligned}
+   H(H(f))&=(-i\,\mathrm{sgn }\,\xi \,\widehat{H(f)}(\xi))^\vee(x)=(-i\,\mathrm{sgn }\,\xi \,(-i\,\mathrm{sgn }\,\xi \,\hat{f}(\xi)))^\vee(x)\\ 
+   &=(-\hat{f }(\xi ))^\vee(x)=-f(x)\quad a.e.
+.\end{aligned}$$
+(4)\,$\left\langle H^*(f ) , g \right\rangle=\left\langle f  , Hg  \right\rangle=\left\langle H(f ) , H^2(g ) \right\rangle=\left\langle- H(f ) , g \right\rangle$.
+\end{proof}
+
+\begin{theorem}[Cotlar等式]\label{cotlardengshi}\index{cotlardengshi@Cotlar等式}
+   $f,g\in \mathscr{S}$时，$H(f)H(g)=fg+H(gH(f)+fH(g))$.
+\end{theorem}
+\begin{proof}
+   只用证明$(H(f))^2=f^2+2H(fH(f))$，对于一般的情况，用$f+g$代替$f$，根据$H$的线性性不难得出结论。
+由于$ \left( f^2+2H(fH(f))  \right) ^\wedge(\xi) =(f^2)^\wedge(\xi) -2i\sgn\xi (fH(f))^\wedge(\xi) =\left(  (\hat{f }*\hat{f})(\xi)-2\sgn \xi  \left(\hat{f }(x)*\left(\sgn x \hat{f}(x)\right)\right)(\xi)\right)  $
+，而$\hat{f }(x)*\left(\sgn x \hat{f}(x)\right)(\xi)$既等于
+$\int_{\RR}\hat{f}(\xi-x)\sgn x \hat{f}(x)\,dx$，也等于$\int_{\RR}\hat{f}(x)\sgn (\xi-x) \hat{f}(\xi-x)\,dx$，两式相加后代入可见，
+$\left( f^2+2H(fH(f))  \right) ^\wedge(\xi) $等于
+\begin{equation*} \left(\int_{\RR}\hat{f}(x) \hat{f}(\xi-x)\left(1- \sgn \xi \sgn (\xi-x)-\sgn \xi \sgn x \right) \,dx  \right).\end{equation*}
+又因为
+\begin{equation*}
+  \begin{aligned}
+   \left( (H(f))^2  \right) ^\wedge(\xi)&=-\left( \left(\hat{f} (x)\sgn x  \right) *\left(\hat{f}(x) \sgn x  \right) \right)  (\xi)\\ 
+   &=-\int_{\RR} \hat{f} (\xi-x)\sgn (\xi-x)\hat{f}(x) \sgn x  \,dx
+  .\end{aligned}
+\end{equation*}
+不难看出$ \left( (H(f))^2  \right) ^\wedge(\xi)=\left( f^2+2H(fH(f))  \right) ^\wedge(\xi)$，两边反演即得证。
+\end{proof}
+
+\begin{proposition}
+   设$E\subset\RR$为测度有限的Lebesgue可测集，则
+   \begin{equation*}
+      d_{H(\chi_E)}(t)=\frac{4m(E)}{e^{\pi t}-e^{-\pi t}}\leq \frac{2m(E)}{\pi t}\quad (t>0)
+   .\end{equation*}
+   其中$d$表示分布函数。
+\end{proposition}
+\begin{proof}
+   见 \textit{Interpolation\ of\ operators\ with\ change\ of\ measures}\ (1958)\ -\ Elias\ M.\ Stein,\ Guido\ Weiss,\,\,P159–172.
+\end{proof}
+
+\begin{definition}
+   称积分式
+   \begin{equation*}
+      F_f(z)=F_f(x+iy):=\frac{1}{2\pi i }\int_{\RR}\frac{f(t )}{t-z}\,dt\quad (\any z\in \CC)
+   .\end{equation*}
+   为$f\in L^p(\RR)\,\,(1\leq p<\infty)$的\textbf{Cauchy积分}\index{cauchyjifen@Cauchy积分}\label{cauchyjifen}；
+   其实部为$\frac{1}{2}(P_y*f)(x)$，虚部为$\frac{1}{2}(Q_y*f)(x)$，其中
+   \begin{equation*}
+      P_y(x)=P(y,x)=\frac{1}{\pi}\frac{y }{y^2+x^2}\quad Q_y(x)=Q(y,x)=\frac{1}{\pi }\frac{x }{y^2+x^2}
+   .\end{equation*}
+   分别是一维的\textbf{Possion核}\index{possionhe@Possion核}\label{possionhe}、\textbf{共轭Possion核}\index{gongepossionhe@共轭Possion核}\label{gongepossionhe}.
+\end{definition}
+
+\begin{property}
+     设$F_f(z)$为$f\in L^p(\RR)\,\,(1\leq p<\infty)$的Cauchy积分，$P_y,\,Q_y$分别是Possion核和共轭Possion核，则
+     \begin{enumerate}
+      \item $F_f(z)$是解析函数；
+      \item $(f*P_y)(x),\,(f*Q_y)(x)$是一对共轭的(满足Cauchy-Riemann方程)调和函数；
+   \item   $H(P_y)=Q_y$.
+   \end{enumerate}
+\end{property}
+
+Poisson核与函数卷积后，可以得到一个光滑函数，在$L^p$和几乎处处意义下逼近原来的函数。
+类似地，共轭Possion核与函数卷积后，可以得到一个光滑函数，在$L^p$和几乎处处意义下逼近原来的函数的Hilbert变换。这就是：
+\begin{proposition}\label{gongepossionhedeshoulianxingzhi}
+   设$1\leq p<\infty$，则当$y\to 0$时，成立
+   \begin{equation*}(f*P_y)(x)\xrightarrow{L^p,\,a.e.} f \, ,\quad (f*Q_y)(x)\xrightarrow{L^p,\,a.e.} H(f).\end{equation*}
+\end{proposition}
+\begin{proof}
+   根据命题\ref{juanjil1shoulian}和\ref{juanjishoulian}直接可见$(f*P_y)(x)\xrightarrow{L^p,\,a.e.} f\quad (y\to 0)$；
+要证明$y\to 0$时$(f*Q_y)(x)\xrightarrow{L^p,\,a.e.} H(f)$，我们首先说明
+\begin{equation*}
+   (f*Q_\ee)(x)-H_\ee(f)\xrightarrow{L^p,\,a.e.} 0 \quad (\ee \to 0) \quad\quad (*)
+.\end{equation*}
+事实上，$(f*Q_\ee)(x)-H_\ee(f)=\frac{1}{\pi }(f*\hat{\Psi}_\ee)(x)$，其中 \begin{equation*}
+   \hat{\Psi}(t)=\begin{cases}\frac{t}{t^2+1}-\frac{1}{t}&\quad |t|\geq1,\\\frac{t}{t^2+1}&\quad|t|<1.\end{cases}
+\end{equation*}
+$\hat{\Psi}$的径向对称控制函数为\begin{equation*}
+   \Psi(t)=\begin{cases}\frac{1}{t^2+1}&\quad |t|\geq1,\\1&\quad |t|<1,\end{cases} \quad \Psi\in L^1,
+\end{equation*}
+根据命题\ref{juanjishoulian}可见(*)成立。
+再由注记\ref{beijidahilbertbianhuankongzhi}，$H_\ee(f)\xrightarrow{L^p,\,a.e.} H(f)$，证毕。
+\end{proof}
+
+\begin{proposition}[Hilbert变换的$L^p$有界性]\label{hilbertbianhuanlphanshu}
+   设$1<p<\infty$，对$f\in \mathscr{S }$，我们有
+   \begin{equation*}
+   \left\lVert H(f ) \right\rVert _p\leq c_p\left\lVert f  \right\rVert _p\,,\,\,c_p=\max\left\{2p,\,\frac{2p }{p-1 }\right\}=\max\left\{2p,\,2p^\prime\right\}
+   .\end{equation*}
+   任给$f\in L^p$，设 Schwartz函数$f_n\xrightarrow{L^p }f$，
+   定义$H(f)$为$H(f_n)$的$L^p$极限，就得到了$H$在$L^p(\RN)$上的延拓，此时$H$是$(p,p)$型的线性算子。
+\end{proposition}
+\begin{hint}
+   % 我们目前只能证明$c_p<\infty$.\ 
+    利用Cotlar等式可见
+    \begin{equation*}
+      \left\lVert H(f ) \right\rVert _{2p}=\left\lVert f^2+2H(fH(f)) \right\rVert _p^{\frac{1}{2}} \leq \left( 2c_p \left\lVert f \right\rVert _{2p} \left\lVert H(f) \right\rVert _{2p}  +\left\lVert f^2 \right\rVert ^2_{2p} \right) ^{\frac{1}{2}}
+    .\end{equation*} 
+    从而 \begin{equation*}
+      \frac{\left\lVert H(f ) \right\rVert _{2p }}{\left\lVert f  \right\rVert _{2p }}\leq c_p+\sqrt{c_p^2+1}
+    .\end{equation*}
+    取$c_{2p}\leq c_p+\sqrt{1+c^2_p}$，
+   %  令$c_{2^k}=2^ka_k$，得$a_{k+1}\leq \frac{a_k }{2}+\frac{\sqrt{(2^ka_k)^2 +1}}{2^{k+1}}\leq a_k+\frac{1}{2^{k+1}}$
+   %  ，由$a_0=1$可见$a_k\leq 2$，从而$c_{2^k}\leq 2^{k+1}$.\ 
+   不难归纳证明$c_p \leq \cot \frac{\pi }{2p}\leq p \,\,(p\geq 2)$.\,
+    利用算子插值定理(取$(2^{k-1},2^{k-1})$和$(2^k,2^k)$作为基点，$\frac{1}{p}=\frac{1-\theta }{2^{k-1}}+\frac{\theta }{2^k}$)，通过放缩可见
+    结论对$p\geq 2$成立。当$1<p<2$时，只需注意
+    \begin{equation*}\left\lVert H(f ) \right\rVert _p=\sup_{\left\lVert g  \right\rVert _{p^\prime }\leq 1}\left\lvert \int_{\RR}H(f)g\,dx \right\rvert =\sup_{\left\lVert g  \right\rVert _{p^\prime }\leq 1}\left\lvert \int_{\RR}f(-H(g))\,dx \right\rvert \leq c_{p^\prime}\left\lVert f  \right\rVert _p.\end{equation*}
+\end{hint}
+
+下面的命题证明较为困难：
+\begin{proposition}
+   $H:\ L^p(\RR)\to L^p(\RR)\,\,(1<p<\infty)$是有界线性算子，其范数为
+   \begin{equation*}
+      \left\lVert H  \right\rVert =\begin{cases}
+         \cot \frac{\pi }{2p }< p<2p &\quad (2\leq p<\infty)\\ 
+         \tan \frac{\pi }{2p }< 2p^{\prime} &\quad (1<p<2)
+      \end{cases}
+   .\end{equation*}
+\end{proposition}
+
+\begin{definition}
+   对于$f\in L^p(\RR)\,\,(1\leq p<\infty)$，定义$f$的
+\textbf{极大Hilbert变换}\index{jidahilbertbianhuan@极大Hilbert变换}\label{jidahilbertbianhuan}为
+   \begin{equation*}
+      H^{(*)}(f)(x):=\sup_{\ee>0}\left\lvert H^{(\ee)}(f)(x) \right\rvert =\frac{1}{\pi}\sup_{\ee>0}\left\lvert \int_{|x-y|\geq\ee}\frac{f(y)}{x-y }\,dy \right\rvert 
+   .\end{equation*}
+\end{definition}
+
+\begin{remark}
+   另外还可以记
+   \begin{equation*}
+      H^{(**)}(f)(x):=\sup_{0<\ee<N}\left\lvert H^{(\ee,N)}(f)(x) \right\rvert :=\frac{1}{\pi}\sup_{0<\ee<N}\left\lvert \int_{\ee \leq |x-y|\leq N}\frac{f(y)}{x-y }\,dy \right\rvert 
+   .\end{equation*}
+   可见$H^{(*)}\leq H^{(**)}\leq 2H^{(*)}$，故我们将其与$H^{(*)}$不做区分。
+\end{remark}
+
+\begin{remark}
+   一般来说，$H^{(*)}\ne H$.\ 例如
+   \begin{equation*}
+      H^{(*)}(\chi_{[a,b]}(x))=\frac{1}{\pi }\left\lvert \ln \frac{|x-a |}{|x-b |} \right\rvert \ne H_{\chi_{[a,b]}}(x)=\frac{1}{\pi }\ln \frac{|x-a |}{|x-b |}
+   .\end{equation*}
+\end{remark}
+
+\begin{proposition}
+设$H^{(*)}$为极大Hilbert变换，则对于$1<p<\infty$，
+$H^{(*)}$是(p,p)型算子，且
+   \begin{equation*}
+      \left\lVert H^{(*)}f  \right\rVert _p \lesssim \max\left\{p,\frac{1}{p-1 }\right\}\left\lVert f  \right\rVert _p
+   .\end{equation*}
+\end{proposition}
+
+\begin{remark}\label{beijidahilbertbianhuankongzhi}
+   \begin{enumerate}
+      \item  根据命题\ref{jidasuanziruopq}，由于对$L^p\,(1<p<\infty)$的稠密子空间$\mathscr{S}$中任何函数$f$有
+      $H_\ee(f)(x)\to H(f)(x) \,\,\,a.e.\,x\in \RN\,\,(\ee\to 0)$，
+      从而对于任意$f\in L^p\,(1<p<\infty)$都有
+      $H_\ee(f)(x)\xrightarrow{a.e.} H(f)(x)$；
+      \item 根据Lebesgue控制收敛定理可见
+      \begin{equation*}H_\ee(f)(x)\xrightarrow{L^p,\,a.e.} H(f)(x),\,\any f\in L^p\,(1<p<\infty).\end{equation*}
+   \end{enumerate}
+\end{remark}
+
+
+\begin{definition}
+   对于$f\in \mathscr{S}(\RN)$，定义$f$
+   沿$\theta\in \RN$的
+   \begin{enumerate}
+      \item \textbf{方向Hilbert变换}\index{fangxianghilbertbianhuan@方向Hilbert变换}\label{fangxianghilbertbianhuan}为
+      \begin{equation*}
+         H_\theta(f)(x):=\int_{\RR}\mathrm{p.v.}\,\frac{1}{\pi t}f(x-t\theta)\,dt 
+      .\end{equation*}
+\item \textbf{截断方向Hilbert变换}\index{jieduanfangxianghilbertbianhuan@截断方向Hilbert变换}\label{jieduanfangxianghilbertbianhuan}为
+\begin{equation*}
+   H_\theta(f)^{(\ee,N)}(x):=\int_{\ee<|t|<N}\frac{1}{\pi t}f(x-t\theta)\,dt 
+.\end{equation*}
+\item    \textbf{极大方向Hilbert变换}\index{jidafangxianghilbertbianhuan@极大方向Hilbert变换}\label{jidafangxianghilbertbianhuan}为
+\begin{equation*}
+   H^{(**)}_\theta (f)(x):=\sup_{0<\ee<N<\infty}\left\lvert \int_{\ee<|t|<N}\frac{1}{\pi t}f(x-t\theta)\,dt   \right\rvert 
+.\end{equation*}
+   \end{enumerate}
+\end{definition}
+
+涉及方向Hilbert变换的问题大多可以转化为$\theta=e_1=(1,0,\cdots,0)$的情况，事实上当$\theta=e_1A\,(A$为正交矩阵)时
+\begin{equation*}
+   H_\theta (f)(x)=\int_{\RR}\mathrm{p.v.}\,\frac{1}{\pi t}f((xA^T-te_1)A)\,dt =H_{e_1}(f\circ A)(xA^T)
+.\end{equation*}
+
+\begin{property}
+     \begin{enumerate}
+      \item 方向Hilbert变换$H_\theta$是$L^p(\RN)\,\,(1< p<\infty)$上的有界线性算子，并且$\left\lVert H_\theta  \right\rVert \leq \left\lVert H  \right\rVert $；
+      \item $L^p\,\,(1\leq p<\infty)$可积函数$f$的截断方向Hilbert变换几乎处处有限，事实上由Minkowski不等式有
+      \begin{equation*}
+         \left\lVert H_\theta^{(\ee,N )}(f) \right\rVert _p \leq   \left\lVert f \right\rVert _p \left\lVert \frac{1}{\pi x}\chi_{\ee<|x|<N}(x) \right\rVert _1=\left\lVert f  \right\rVert _p \frac{2}{\pi }\ln \frac{N }{\ee} <\infty  
+      .\end{equation*}
+      \item 极大方向Hilbert变换$H^{(**)}_\theta$是$L^p(\RN)\,\,(1< p<\infty)$上的有界线性算子，并且$\left\lVert H^{(**)}_\theta  \right\rVert \leq \left\lVert H^{(**)} \right\rVert \leq 2\left\lVert H^{(*)}  \right\rVert $；
+     \end{enumerate}
+\end{property}
+
+卷积型齐次奇异积分算子一节中，我们将利用方向Hilbert变换导出核为奇函数的
+卷积型齐次奇异积分算子的$L^p$有界性。
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%5
+\section{Riesz变换}
+\noindent【记号说明】对于向量$x\in \RN$，我们用$x_j$表示$x$的第$j$个分量。
+设$\Gamma(s)=\int_{\RR}x^{s-1}e^{-x}\,dx$为\bi{Gamma函数}{gammahanshu}，
+$S(n)=2\pi^{\frac{n+1}{2 }}/\Gamma \left( \frac{n+1}{2} \right) $为$n$维单位球面面积，
+$V(n)=\pi^{\frac{n }{2}}/\frac{n }{2 }\Gamma \left( \frac{n }{2} \right)$为$n$单位维球体积。
+\begin{definition}
+   设$y\in \RN$，定义$\frac{2}{S(n)}\frac{y_j }{|y|^{n+1}}$的Cauchy主值积分
+   \begin{equation*}
+      W_j\in \mathscr{S }^{\prime}(\RN),\,\left\langle W_j  , \varphi  \right\rangle:=\frac{2}{S(n)}\lim_{\ee\to 0}\int_{|y|\geq \ee}\frac{y_j }{|y|^{n+1}}\varphi(y)\,dy
+   .\end{equation*}
+   设$f\in \mathscr{S}(\RN)$，称
+   \begin{equation*}R_j(f)(x):=(f*W_j)(x)=\frac{2}{S(n)}\lim_{\ee\to 0}\int_{|y-x|\geq \ee}\frac{y_j-x_j }{|y-x|^{n+1}}f(y)\,dy.\end{equation*}为
+为$f$的\textbf{Riesz变换}\index{rieszbianhuan@Riesz变换}\label{rieszbianhuan}的第$j$个分量。
+\end{definition}
+
+$W_j$确实是缓增广义函数，证明可见性质\ref{qiciqiyijifendexingzhi}.
+
+\begin{proposition}
+   设$W_j$为$\frac{y_j }{|y|^{n+1}}$的Cauchy主值积分，$R_j$为Riesz变换的第$j$个分量，则：
+   \begin{enumerate}
+      \item $W_j$的Fourier变换作为缓增广义函数，与$-i\frac{\xi_j }{|\xi|}$相等；
+      \item 对于$f\in \mathscr{S}(\RN),\,\left( R_j(f )  \right) ^\wedge(\xi)=-i\frac{\xi_j }{|\xi |}\hat{f }(\xi )$，即 
+      \begin{equation*}R_j(f)(x)=\left( -i\frac{\xi_j }{|\xi |}\hat{f }(\xi ) \right) ^\vee (x).\end{equation*}
+      \item $\sum_{i=1}^{n }R_i^2=-I$，其中$I$为恒等变换；
+      \item $R_iR_j=R_jR_i$；
+      \item $\sum_{i=1 }^{n }\left\lVert R_i f  \right\rVert _2^2=\left\lVert f  \right\rVert _2^2$；
+      \item $R_j^*=-R_j$
+   \end{enumerate}
+\end{proposition}
+\begin{proof}
+   (1),\,(2)见\,\text{[GTM249]}\textit{\ Classical\ Fourier\ Analysis}\ -\ Grafakos.\,L.\,
+   P260-262；\,(6)可见\ref{gongesuanzi}.
+% \\ 
+% (3)利用$(R_i(R_i(f)))^\wedge(\xi)= -i\frac{\xi_i }{|\xi|}\widehat{R_i(f) }(\xi) =\left( -i\frac{\xi_i }{|\xi|}  \right) ^2\hat{f }(\xi) $，
+% 对$i$求和并反演即可。\\ 
+% (4)
+\end{proof}
+
+\begin{proposition}
+   设$1<p<\infty$，则Riesz变换的第$j$个分量$R_j$是(p,p)型算子。
+\end{proposition}
+\begin{proof}
+   注意$R_j$的核为$\frac{2}{S(n)}\frac{x_j }{|x|}$为奇函数，根据命题\ref{heshijihanshu}可见结论成立。
+\end{proof}
+
+\begin{proposition}[Riesz变换的刻画]
+   设$R_j \,\,(j=1,2,\cdots,n)\,$为$L^2(\RN)$上的连续线性变换，若
+   \begin{enumerate}
+      \item $R_j$与平移可交换：$\any h\in \RN,\,R_j(\tau_hf)=\tau_hR_j(f)$；%即$R_j(f(x-h))(x)=(R_j(f))(x-h)$；
+      \item $R_j$与伸缩可交换：$\any a\in \RR,\,R_j(\delta_af)=\delta_aR_j(f)$；
+      \item 对于旋转变换$\mathcal{O},\,(\mathcal{O}^{-1}R_j \mathcal{O })(f)=\sum_{k=1}^{n }o_{kj}R_k(f)$，
+      其中$\mathcal{O}f(x):=f(Ox)$，其中$O=(o_{ij})$为$n\times n$的正交矩阵.
+   \end{enumerate}
+   那么存在常数$C,\,CR_j \,\,(j=1,2,\cdots,n)\,$为Riesz变换的分量。
+\end{proposition}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%5
+\section{卷积型齐次奇异积分算子及其$L^p\,(1<p<\infty)$有界性}
+\begin{definition}
+   称函数$f:\,\RN\to \RR^m$是\textbf{n次齐次}\index{nciqici@n次齐次}\label{nciqici}的，若
+   $f(ax)=a^nf(x),\,\any a\in \RR$.
+\end{definition}
+\begin{definition}
+   设$\Omega \in L^1(S^{n-1})$，且均值为0\,\,($\frac{1}{S(n-1)}\int_{|x|=1}\Omega(x)\,dx=0$)，
+  下面记 
+   \begin{equation*}
+      K_\Omega(x)=\frac{\Omega ( \frac{x }{|x |} ) }{|x|^n} \,\, (x\ne 0) \,,\quad  \left\langle W_\Omega  , \varphi  \right\rangle:=\lim_{\ee\to 0 }\int_{\ee<|x|<\frac{1}{\ee}} K_{\Omega}(x)\varphi(x)\,dx
+   .\end{equation*} 
+ %  称如下定义的$W_\Omega\in \mathscr{S}^\prime (\RN)$为\textbf{齐次奇异积分}\index{qiciqiyijifen@齐次奇异积分}\label{qiciqiyijifen}：
+ 可见$W_\Omega\in \mathscr{S}^\prime (\RN)$.\ 
+ \begin{enumerate}
+   \item 设$f\in \mathscr{S }^\prime(\RN),\,f*W_\Omega$作为缓增广义函数，对应了(光滑)函数
+   \begin{equation*}T_\Omega(f)(x):=\left\langle W_\Omega , \tau_x\tilde{f} \right\rangle=\lim_{\ee\to 0 }\int_{\ee<|y|<\frac{1}{\ee}} K_{\Omega}(y)f(x-y)\,dy.\end{equation*}
+   称$T_\Omega$为\textbf{卷积型齐次奇异积分算子}\index{juanjixingqiciqiyijifensuanzi@卷积型齐次奇异积分算子}\label{juanjixingqiciqiyijifensuanzi}，
+  $W_{\Omega}$称为$T_{\Omega}$的\textbf{核}\index{he@核}\label{he}。
+  \item 
+  设$0<\ee<N,\,g\in \cup_{1\leq p<\infty}L^p(\RN)$，记
+  \begin{equation*}
+     T_{\Omega}^{(\ee,N)}(g)(x):=\int_{\ee<|y|<N} K_{\Omega}(y)g(x-y)\,dy
+  .\end{equation*}
+  称$T_{\Omega}^{(\ee,N)}$为\textbf{截断奇异积分算子}\index{jieduanqiyijifensuanzi@截断奇异积分算子}\label{jieduanqiyijifensuanzi}；
+记$T^{(**)}(g)=\sup_{0<\ee<N}T_{\Omega}^{(\ee,N)}(g)$，称$T^{(**)}$为\textbf{极大奇异积分算子}\index{jidaqiyijifensuanzi@极大奇异积分算子}\label{jidaqiyijifensuanzi}。
+\end{enumerate}
+\end{definition}
+
+我们总是先假设卷积型齐次奇异积分算子定义在Schwartz函数空间上，之后再逐步探讨其$L^p$有界性。
+对于一般的$L^p$函数，我们也不加区别地使用上面的记号，其合理性将在之后证明。
+% \begin{equation*}
+%    T_\Omega(f)(x)=(f*W_\Omega)(x)= \lim_{\ee\to 0 }\int_{\ee<|y|<\frac{1}{\ee}} K_{\Omega}(y)f(x-y)\,dy
+% .\end{equation*}
+
+\begin{property}\label{qiciqiyijifendexingzhi}
+   设$K_\Omega,\,W_\Omega,\,T_\Omega,\,T^{(\ee,N)}_\Omega,\,T^{(**)}$由上面定义给出，则：
+    \begin{enumerate}
+      \item $K_\Omega$是$\RN-\{0\}$上的$-n$次齐次函数；
+      \item $W_\Omega\in \mathscr{S}^\prime(\RN)$；
+      \item Hilbert变换和Riesz变换都是卷积型齐次奇异积分算子，事实上
+       \begin{equation*}H(f)(x)=\left( \mathrm{p.v.}\,\frac{1}{\pi x}*f \right) (x),\,R_j(f)(x)=\left( \mathrm{p.v. }\,\frac{2x_j }{S(n)|x|^{n+1}}*f \right) (x).\end{equation*}
+      只需分别取\begin{equation*}
+         \Omega(x)=\frac{\sgn x}{\pi},\,\,\Omega(x)=\frac{2}{S(n )}\frac{x_j }{|x|}
+      .\end{equation*}
+      \item 由卷积的Minkowski不等式有$\left\lVert T^{(\ee,N )}_\Omega (f) \right\rVert _p \leq \ln \frac{N }{\ee}  \left\lVert \Omega  \right\rVert _{L^1(S^{n-1})} \left\lVert f  \right\rVert _p$； %当$\Omega$均值为0，$\left\lVert T^{(\ee,N )}_\Omega (f) \right\rVert _p=0$；
+      \item 当$\Omega$本性有界时，可以定义
+      \begin{equation*}
+         T^{(\ee)}_\Omega(f)(x)=\int_{|y|\geq \ee}f(x-y)K_\Omega(y)\,dy,\,\,T^{*}_\Omega(f)=\sup_{\ee>0}\left\lvert  T_\Omega^{(\ee )}(f) \right\rvert 
+      .\end{equation*}
+      $f\in L^p(\RN)\,(1\leq p<\infty)$时$T_\Omega^{(\ee)}(f)(x)$所定义的积分绝对收敛，并且有$T_\Omega^{(*)}\leq T_\Omega^{(**)}\leq 2T_\Omega^{(*)}$.
+    \end{enumerate}
+\end{property}
+
+\begin{proposition}\label{gongesuanzi}
+   设$\left\langle W  , \varphi \right\rangle=\int_{\RN}\mathrm{p.v.}\,K(x)\varphi(x)\,dx$确定了缓增广义函数$W$，且
+   $T(f)(x)=(W*f)(x)=\int_{\RN}\mathrm{p.v.}\,K(x-y)f(y)\,dy$.\ 则
+   \begin{equation*}T^*(f)(x)=\int_{\RN}\mathrm{p.v.}\,\overline{\widetilde{K}}(x-y)f(y)\,dy.\end{equation*}
+   其中$T^*$由$\int_{\RN}T(f)\overline{g}\,dx=\int_{\RN}f\overline{T^*(g)}\,dx$确定，$\widetilde{K}(x)=K(-x)$.\ 这里出现的积分默认都有意义，
+   比如考虑$f\in L^p,\,T: L^p\to L^p\,,\,g\in (L^p)^*=L^{p^\prime},\,T^*:L^{p^\prime}\to L^{p^\prime}$，其中$1\leq p<\infty$.
+\end{proposition}
+
+下面我们探讨 卷积型齐次奇异积分算子的$L^p$有界性。
+\begin{proposition}
+   设$n\geq 2,\,\Omega \in L^1(S^{n-1})$，且均值为0.\ 定义缓增广义函数$W_\Omega$如下：
+   \begin{equation*}\left\langle W_\Omega  , \varphi  \right\rangle:=\lim_{\ee\to 0 }\int_{\ee<|x|<\frac{1}{\ee}} \frac{\Omega(\frac{x }{|x |})}{|x|^n }\varphi(x)\,dx.\end{equation*}
+则$\widehat{W_\Omega}$几乎处处有限，并且等于
+\begin{equation*}
+   \widehat{W_\Omega}(\xi)=\int_{S^{n-1}}\Omega(\theta)\left( \ln \frac{1}{|\xi\cdot \theta|}-\frac{i\pi}{2}\sgn (\xi\cdot \theta ) \right) \,d\theta 
+.\end{equation*}
+\end{proposition}
+\begin{proof}
+   见\booka P269-271.
+\end{proof}
+
+根据该命题，我们可以料想，若要
+卷积型齐次奇异积分算子$T_\Omega(f):=W_\Omega*f$在$L^2$中有界，根据
+Plancherel定理，只需$W_\Omega$本性有界：
+\begin{equation*}
+   \left\lVert T_\Omega(f ) \right\rVert _2=(2\pi )^{-\frac{n }{2 }}\left\lVert \widehat{W_\Omega*f } \right\rVert _2
+=(2\pi )^{-\frac{n }{2 }}\left\lVert \widehat{W_\Omega}\hat{f } \right\rVert _2 \leq \left\lVert \widehat{W_\Omega } \right\rVert _\infty \left\lVert f  \right\rVert _2
+.\end{equation*}
+
+\begin{remark}
+   设$n\geq 2,\,\Omega \in L^1(S^{n-1})$且均值为0，$T_\Omega(f)=W_\Omega*f$，则
+   \begin{enumerate}
+      \item $\widehat{W_\Omega}$是0次齐次的函数；
+      \item  对于几乎所有$\xi \in \RN$，积分
+      \begin{equation*}
+         \int_{S^{n-1}}\Omega(\theta)\,\ln \frac{1}{\xi\cdot \theta}\,d\theta = \int_{S^{n-1}}\Omega(\theta)\,\ln \frac{1}{\frac{\xi }{|\xi |}\cdot \theta}\,d\theta
+      .\end{equation*}
+      绝对收敛；
+      \item 当$\Omega$为奇函数，$\widehat{W_\Omega}(\xi)=-\frac{i\pi}{2}\int_{S^{n-1}}\Omega(\theta)\sgn (\xi\cdot \theta ) \,d\theta $为奇函数；
+   当$\Omega$为偶函数，$\widehat{W_\Omega}(\xi)=\int_{S^{n-1}}\Omega(\theta)\ln \frac{1}{|\xi\cdot \theta|}$为偶函数.
+   \end{enumerate}
+\end{remark}
+
+\begin{proposition}[卷积型齐次奇异积分算子的$L^2$有界性]
+   设$n\geq 2,\,\Omega \in L^1(S^{n-1})$且均值为0，$T_\Omega(f)=W_\Omega*f$，则
+   $T_\Omega$是(2,2)型线性算子当且仅当
+   \begin{equation*}
+      \mathop{\mathrm{esssup}}_{\xi^\prime \in S^{n-1}}\left\lvert \int_{S^{n-1 }} \Omega (\theta )\ln \frac{1}{|\xi^\prime \cdot \theta |}\right\rvert \,d\theta <\infty
+   .\end{equation*}
+特别地，当$\Omega$为奇函数，或者
+为满足
+\begin{equation*}
+   c_\Omega=  \int_{S^{n-1}}|\Omega(\theta)|\ln^+|\Omega(\theta)|\,d\theta <\infty,\,\,\ln^+(x)=\max\{\ln(x),0\}
+.\end{equation*}
+的平均值为0的偶函数时，$T_\Omega$是(2,2)型线性算子。
+\end{proposition}
+
+\begin{proposition}[核为奇函数的卷积型齐次奇异积分算子的$L^p$有界性]\label{heshijihanshu}
+   设$\Omega$ \\是$n-1\,(n\geq 2)$维球面上绝对可积的奇函数，$1<p<\infty$，则
+   \begin{equation*}
+      T_\Omega (f)(x)=\lim_{\ee\to 0}\int_{\ee<|y|<\frac{1}{\ee}}f(x-y)\frac{\Omega ( \frac{y }{|y |} ) }{|y|^n }\,dy 
+   .\end{equation*}
+   \begin{equation*}
+      T^{(*)}_\Omega (f)(x)=\sup_{\ee>0}\left\lvert \int_{|y|\geq \ee}f(x-y)\frac{\Omega ( \frac{y }{|y |} ) }{|y|^n} \,dy \right\rvert %,\,\, 
+   .\end{equation*}
+   \begin{equation*}
+      T^{(**)}_\Omega (f)(x)=\sup_{0<\ee<N}\left\lvert \int_{\ee<|y|<N}f(x-y)\frac{\Omega ( \frac{y }{|y |} ) }{|y|^n} \,dy \right\rvert 
+   .\end{equation*}
+   所定义的$T_\Omega,\,T^{(*)}_\Omega,\,T^{(**)}_\Omega$都是(p,p)型算子。
+\end{proposition}
+\begin{proof}
+   由$\Omega(-\theta)=-\Omega(\theta)$可见
+   \begin{equation*}
+      T_\Omega^{(\ee,N)}(f)(x)= \int_{\ee<|y|<N}f(x-y)\frac{\Omega ( \frac{y }{|y |} ) }{|y|^n }\,dy =\pm \int_{S^{n-1}}\Omega(\theta)\int_{r=\ee}^Nf(x\mp r\theta)\,\frac{dr }{r}\,d\theta
+   .\end{equation*}
+   将正负两式平均得
+   $$T_\Omega^{(\ee,N)}(f)(x)=
+   %\int_{\ee<|y|<N}f(x-y)\frac{\Omega ( \frac{y }{|y |} ) }{|y|^n }\,dy =
+   \frac{\pi }{2}\int_{S^{n-1}}\Omega(\theta)H_\theta^{(\ee,N)}(f)(x)\,d\theta$$
+%$\Omega(\theta)H_\theta^{(\ee,N)}(f)(x)$被$|\Omega(\theta)|H_\theta^{(**)}(f)(x)$控制，故
+记$  h(x)=\frac{\pi }{2}\int_{S^{n-1}}|\Omega(\theta)|H_\theta^{(**)}(f)(x)\,d\theta$，可见$ T_\Omega^{(**)}(f)(x)\leq h(x)$，
+且由广义Minkowski不等式有
+$$\begin{aligned}
+   \left\lVert h\right\rVert  _p &=\left( \int_{\RN}\left\lvert \int_{S^{n-1}}\frac{\pi }{2}|\Omega(\theta)|H_\theta^{(**)}(f)(x)\,d\theta\right\rvert ^p\,dx \right) ^{\frac{1}{p}}
+    \\ &\leq \int_{S^{n-1}}\left\lvert\int_{\RN} \left\lvert \frac{\pi }{2} |\Omega(\theta)|H_\theta^{(**)}(f)(x) \right\rvert ^p \,dx \right\rvert ^\frac{1}{p}\,d\theta 
+\\ &=\int_{S^{n-1}}\frac{\pi }{2} |\Omega(\theta)| \left\lVert H_\theta^{(**)}(f)(x)  \right\rVert _p \,d\theta \leq \frac{\pi }{2}\left\lVert \Omega  \right\rVert _{L^1(S^{n-1})} \left\lVert H^{(**)}  \right\rVert \left\lVert f  \right\rVert _p
+.\end{aligned}$$
+   由于$\left\lVert H_\theta^{(**)}  \right\rVert \leq 2 \left\lVert H^{(*)} \right\rVert \lesssim \max\left\{p,\frac{1}{p-1 }\right\}  $，故
+对$1<p<\infty$，$\left\lVert T_\Omega^{(**)}(f)  \right\rVert _p \leq \left\lVert h  \right\rVert _p\lesssim \left\lVert f  \right\rVert _p$，
+故$T_\Omega^{(**)}$是$L^p$有界的，$T_\Omega^{(*)}\leq T^{(**)}_\Omega$也是$L^p$有界的；
+
+
+另一方面，由$\left\lVert h  \right\rVert _p<\infty$可见$h$几乎处处有限，即
+对几乎所有$x\in \RN,\,$$$\left\lvert \Omega(\theta)H_\theta^{(\ee,N)}(f)(x) \right\rvert \leq |\Omega(\theta)|H_\theta^{(**)}(f)(x)\in L^1,$$
+根据Lebesgue控制收敛定理有
+\begin{equation*}
+ T_\Omega(f)(x) =\frac{\pi }{2}\int_{S^{n-1}}\Omega(\theta)\lim_{\ee\to 0,\,N\to \infty}H_\theta^{(\ee,N)}(f)(x)\,d\theta
+ =\frac{\pi }{2}\int_{S^{n-1}}\Omega(\theta)H_\theta(f)(x)\,d\theta
+.\end{equation*}
+同样利用广义Minkowski不等式可见
+$$
+   \left\lVert T_\Omega(f) \right\rVert  _p 
+   \leq \int_{S^{n-1}}\frac{\pi }{2} |\Omega(\theta)| \left\lVert H_\theta(f)(x)  \right\rVert _p \,d\theta \leq \frac{\pi }{2}\left\lVert \Omega  \right\rVert _{L^1(S^{n-1})} \left\lVert H  \right\rVert \left\lVert f  \right\rVert _p
+$$
+故$T_\Omega,\,T_\Omega^{(*)},\,T_\Omega^{(**)}$都是(p,p)型算子。
+\end{proof}
+%，范数不大于$\pi \left\lVert \Omega  \right\rVert _{L^1(S^{n-1})}\max \left\{ p,\,\frac{1}{p-1} \right\}  $。
+
+\begin{corollary}
+  对$1<p<\infty$， Riesz变换和Hilbert变换都是$L^p$有界的。
+\end{corollary}
+
+\begin{proposition}[核为偶函数的卷积型齐次奇异积分算子的$L^p$有界性]\label{heshiouhanshu}
+   设$\Omega$是\\$n-1\,(n\geq 2)$维球面上平均值为0的偶函数，并且
+   \begin{equation*}
+      c_\Omega=  \int_{S^{n-1}}|\Omega(\theta)|\ln^+|\Omega(\theta)|\,d\theta <\infty,\,\,\ln^+(x)=\max\{\ln(x),0\}
+   .\end{equation*}
+   那么对$1<p<\infty$，
+   % 有
+   % \begin{equation*}
+   %    T_\Omega (f)(x)=\lim_{\ee\to 0}\int_{\ee<|y|<\frac{1}{\ee}}f(x-y)\frac{\Omega ( \frac{y }{|y |} ) }{|y|^n }\,dy 
+   % .\end{equation*}
+   % \begin{equation*}
+   %    T^{(*)}_\Omega (f)(x)=\sup_{\ee>0}\left\lvert \int_{|y|\geq \ee}f(x-y)\frac{\Omega ( \frac{y }{|y |} ) }{|y|^n} \,dy \right\rvert %,\,\, 
+   % .\end{equation*}
+   % \begin{equation*}
+   %    T^{(**)}_\Omega (f)(x)=\sup_{0<\ee<N}\left\lvert \int_{\ee<|y|<N}f(x-y)\frac{\Omega ( \frac{y }{|y |} ) }{|y|^n} \,dy \right\rvert 
+   % .\end{equation*}
+   % 所定义的
+   $T_\Omega,\,T^{(*)}_\Omega,\,T^{(**)}_\Omega$都是(p,p)型算子，且范数不大于
+\begin{equation*}\max \left\{ \frac{1}{(p-1)^2},\,p^2  \right\}  (c_\Omega+1).\end{equation*}
+\end{proposition}
+\begin{proof}
+   见\booka \,P274-283.
+\end{proof}
+
+\begin{remark}
+  \begin{enumerate}
+   \item  由于$|\Omega|\leq |\Omega|\ln ^+|\Omega|+1$，故$ c_\Omega<\infty$蕴含着$\Omega$绝对可积；
+   \item 设$ c_\Omega=  \int_{S^{n-1}}|\Omega(\theta)|\ln^+|\Omega(\theta)|\,d\theta <\infty,\,\Omega=\Omega_e+\Omega_o$，其中
+   \begin{equation*}
+      \Omega_e(\theta)=\frac{\Omega(\theta)+\Omega(-\theta)}{2},\quad  \Omega_o(\theta)=\frac{\Omega(\theta)-\Omega(-\theta)}{2}
+   .\end{equation*}
+   设$g(x)=x\ln ^+ x$，则$g$在$\RR_+$单增且非负，故对任何正函数$h,k$有
+   \begin{equation*}
+     \begin{aligned}
+      g(h+k)&\leq g \left( \max \left\{ 2h,\,2k \right\}   \right) =\max\{g(2h),g(2k)\}
+      \leq g(2h)+ g(2k)
+     .\end{aligned}
+   .\end{equation*}
+   从而易见$c_{\Omega_e}=  \int_{S^{n-1}}|\Omega_e(\theta)|\ln^+|\Omega_e(\theta)|\,d\theta <\infty$；
+   \item 将命题\ref{heshiouhanshu}中$\Omega$为偶函数的条件去掉，则$T_\Omega,\,T^{(*)}_\Omega,\,T^{(**)}_\Omega$仍然是(p,p)型算子；
+   根据命题\ref{jidasuanziruopq}，此时$T_\Omega^{(\ee,N)}\xrightarrow{L^p,\,a.e.} T_\Omega\,\,(\ee\to 0,\,N\to\infty)$. 
+\end{enumerate}
+\end{remark}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%5
+\section{Calderón-Zygmund分解}
+\begin{definition}
+   称形如$Q=\prod_{i=1}^{n}[2^km_i,2^k(m_i+1))\subset \RN,\,k,m_1,\cdots,m_n\in\ZZ$
+的半开半闭方体为\textbf{二进方体}\index{erjinfangti@二进方体}\label{erjinfangti}。
+两个二进方体要么不相交，要么存在包含关系。
+\end{definition}
+
+\begin{lemma}[空间分解]
+  对于任何$f\in L^1(\mathbb{R}^{n})$以及 $\alpha>0$，可将 $\mathbb{R}^{n}$ 分解为可数个
+  不交二进方体$Q_j$的并集$\Omega=\sum_{j =1}^{\infty} Q_j $及其剩余部分 $F$，使得
+  \begin{enumerate}
+   \item $|f|$在$Q_j$中的均值有正下界和上界：$\avg_{Q_j} |f|\in (\alpha,2^n\alpha)$；
+\item $|f|$在 $F$ 中有界：$|f|\leq \alpha \,\,a.a.\,x\in F$；
+\item   二进方体$Q_j$的体积和受 $\left\| f  \right\| _1$控制：$\sum_{j=1}^{\infty} |Q_j|\leq \frac{\left\| f  \right\| _1 }{\alpha} $.
+\end{enumerate}
+\end{lemma}
+\begin{hint}
+    首先考虑一个足够大的方体 $Q_0$，使得 $|f|$ 在 $Q_0$ 中的积分值小于 $\alpha |Q_0|$，并且在 $Q_0$ 之外几乎处处小于 $\alpha$. 对 $Q_0$ 进行对半划分，得到 $2^n$ 个方体，把每个 $f$ 在其中的平均值不小于 $\alpha$ 的方体选择出来，对每个 $f$ 在其中的平均值小于 $\alpha$ 的方体继续进行划分。最终选择出来的所有方体就记为 $Q_j\,\,(j\in\mathbb{N}_+)$. 注意，未在被选中的方体内的点，必然存在一列包含该点的直径趋于0的方体，使得 $|f|$ 在这些方体中平均值不大于 $\alpha$. 根据 Lebesgue 微分定理，$f$ 几乎处处是 Lebesgue 点，因此，诸 $Q_j$ 的并集的补集就是满足条件的 $F$.
+
+注意 $\sum_{j=1}^\infty |Q_j| \leq \sum_{j=1}^\infty\int_{Q_j}|f(x)|\,dx/\alpha\leq \frac{\|f\|_1}{\alpha}$，就说明了 3. 
+\end{hint}
+
+\begin{theorem}[Calderón-Zygmund分解定理]\label{calderonzygmundfenjiedingli}\index{calderonzygmundfenjiedingli@Calderón-Zygmund分解定理}
+     任给$\RN$上绝对可积函数$f$以及$\alpha>0$，可以将$f$分解为``好的''部分$g$和``坏的''部分$b$的和，并且：
+     \begin{enumerate}
+      \item 对任何 $1\leq p\leq \infty,\,g\in L^p(\mathbb{R}^{n})$：
+      $$\left\lVert g  \right\rVert _1\leq \left\lVert f  \right\rVert _1,\,\left\lVert g  \right\rVert _\infty \leq 2^n\alpha ,\,\left\| g  \right\| ^p_p \lesssim \alpha ^{p-1} \left\| f  \right\| _1\,\,(1<p<\infty).$$
+      \item $b=\sum_{j=1}^{\infty} b_j$，其中
+ \begin{enumerate}
+   \item $b_j$的支集在不交二进方体$Q_j$中，并且这些不交二进方体的体积和被 $\left\| f  \right\| _1$控制：
+   \begin{equation*}\mathrm{supp}\,b_j\subseteq Q_j,\,\,Q_i\cap Q_j =\emptyset \,(i\ne j),\,\, \sum _{j=1}^\infty |Q_j|\leq \frac{\left\lVert f  \right\rVert _1 }{\alpha }.\end{equation*}
+   \item $b_j$的均值为0：$ \int_{Q_j}b_j(x)\,dx=0$；
+   \item $b_j$和 $b$绝对可积：\begin{equation*}
+      \left\lVert b_j  \right\rVert _1\leq 2^{n+1}\alpha |Q_j|,\,
+      \,\left\lVert b_j  \right\rVert _1\leq 2\int_{Q_j}|f(x)|\,dx,\,
+     \, \left\lVert b  \right\rVert _1\leq 2^{n+1}\left\lVert f  \right\rVert _1.\end{equation*}
+   \end{enumerate}
+ \end{enumerate}
+\end{theorem}
+\begin{hint}
+  \begin{equation*}
+   \begin{aligned}g(x)&=\begin{cases}f(x),&x\in\mathbb{R}^n\backslash\bigcup_kQ_k,\\
+      \frac{1}{|Q_k|}\int_{Q_k}f(x)\mathrm{d}x,&x\in Q_k\,\,(k=1,2,\cdotp\cdotp\cdotp);\end{cases}
+      \\b(x)&=\begin{cases}0,&x\in\mathbb{R}^n\backslash\bigcup_kQ_k,\\f(x)-\frac{1}{|Q_k|}\int_{Q_k}f(x)\mathrm{d}x,&x\in Q_k\,\,(k=1,2,\cdotp\cdotp\cdotp).\end{cases}\end{aligned} 
+  \end{equation*}
+注意在 $Q_j$ 上 $|f|$ 的均值小于 $2^n\alpha$，那么
+$$
+\left\| b_j \right\|_1 \leq \int_{Q_j}[|f(x)| + \frac{1}{|Q_k|} \int_{Q_k} |f(x)| dx\,]\,dx\leq  2^n\alpha |Q_j|+ 2^n\alpha |Q_j|=2^{n+1}\alpha |Q_j|
+.$$
+\end{hint}
+
+
+\begin{theorem}[Calderón-Zygmund分解定理*]
+   任给$f\in L^p(\mathbb{R}^{n})\,\,(1\leq p<\infty)$以及$\alpha>0$，可以将$f$分解为``好的''部分$g$和``坏的''部分$b$的和，并且：
+   \begin{enumerate}
+    \item 对任何 $p\leq q\leq \infty,\,g\in L^q(\mathbb{R}^{n})$：
+    $$\left\lVert g  \right\rVert _p\leq \left\lVert f  \right\rVert _p,\,\left\lVert g  \right\rVert _\infty \leq 2^{\frac{n }{p}}\alpha,\,\,\left\| g  \right\| _q^q \lesssim   \alpha ^{q-p}\left\| f  \right\| _p^p \,\,(p\leq q< \infty).$$
+    \item $b=\sum_{j=1}^{\infty} b_j$，其中
+\begin{enumerate}
+ \item $b_j$的支集在不交二进方体$Q_j$中，并且这些不交二进方体的体积和被 $\left\| f  \right\| _p^p$控制：
+ \begin{equation*}\mathrm{supp}\,b_j\subseteq Q_j,\,\,Q_i\cap Q_j =\emptyset \,(i\ne j),\,\, \sum _{j=1}^\infty |Q_j|\leq \frac{\left\lVert f  \right\rVert _p^p }{\alpha^p }.\end{equation*}
+ \item $b_j$的均值为0：$ \int_{Q_j}b_j(x)\,dx=0$；
+ \item $b_j$和 $b$都是$L^p$可积、绝对可积的：\begin{equation*}
+ \begin{aligned}
+  & \left\lVert b_j  \right\rVert _p\leq 2^{\frac np+1}\alpha |Q_j|^{\frac1p},\,
+   \,&&\left\lVert b_j  \right\rVert _1\leq 2\int_{Q_j}|f(x)|\,dx,
+\\ &\left\lVert b  \right\rVert _p\leq 2^{\frac{n+p }{p}}\left\lVert f  \right\rVert _p,\,\,
+  &&\left\| b  \right\| _1\leq 2\alpha^{1-p}\left\| f  \right\| _p^p.
+ \end{aligned}
+\end{equation*}
+ \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+
+
+\section{卷积型奇异积分算子的弱(1,1)性}
+
+\begin{theorem}[Benedek-Calderón-Panzone定理]\label{Benedek-Calder}\index{Benedek-Calder@Benedek-Calderón-Panzone定理}
+   设 $T$ 是一个次线性算子，满足： (i) 对某个 $1 < p < \infty$，$T$ 是弱 $(p,p)$ 型；
+    (ii) 存在常数 $C,C_1>1$，使得对满足
+   $$ \operatorname{supp} f \subset B(x_0,r), \quad \int_{B(x_0,r)} f(x) \, dx = 0 $$
+   的任何函数$f$, 有
+   $$ \int_{\mathbb{R}^n \setminus B(x_0,Cr)} |Tf(x)| \, dx \leq C_1\|f\|_1, $$
+   那么，对任何具有紧支集的有界函数 $f(x)$, 有
+   $$ d_{T(f)}(\lambda) \lesssim \frac{1}{\lambda} \|f\|_1, \quad \lambda > 0. $$
+\end{theorem}
+\begin{proof}
+   见\bookd P106-108.
+\end{proof}
+
+
+
+
+\begin{definition}
+   设$K$为$\RN-\{0\}$上的可测函数，称
+   \begin{enumerate}
+      \item $\sup_{R>0}\int_{R<|x|<2R}|K(x)|\,dx<\infty  \,$(或等价地：$\sup_{R>0}\int_{|x|< R}\frac{|x|}{R}|K(x)|\,dx<\infty$)
+      为\textbf{尺寸条件}\index{chicuntiaojian@尺寸条件}\label{chicuntiaojian}；
+      \item $\sup_{y\ne 0}\int_{|x|>2|y|}|K(x-y)-K(x)|\,dx<\infty$为
+      \textbf{Hörmander条件}\index{hormandertiaojian@Hörmander条件}\label{hormandertiaojian}；
+   \end{enumerate}
+\end{definition}
+
+\begin{remark}
+   关于函数的尺寸条件，我们有如下结论：
+   \begin{enumerate}
+      \item 齐次核函数$K(x)=|x|^{-n}\Omega ( \frac{x }{|x |} ) $满足尺寸条件(其中$\Omega\in L^1(S^{n-1}))$；
+      \item 设$ A=\sup_{R>0}\int_{R<|x|<2R}|K(x)|\,dx$，则
+      \begin{equation*}
+         \frac{1}{2}A  \leq \sup_{R>0}\int_{|x|<R}\frac{|x|}{R}|K(x)|\,dx \leq2A
+      .\end{equation*}
+      \item 若$K$满足尺寸条件，且$\lim_{\ee\to 0}\int_{\ee<|x|<1}K(x)\,dx=L<\infty$，那么
+      $K$确定了一个缓增广义函数$W$，其中$\left\langle W  , \varphi \right\rangle=\lim_{\ee  \to 0 } \int_{|x|>\ee}K(x)\varphi(x)\,dx$.
+   \end{enumerate}
+\end{remark}
+\begin{proof}
+  (2) 注意到
+   \begin{equation*}
+      \int_{R<|x|<2R}|K(x)|\,dx \leq \int_{R<|x|<2R}\frac{|x|}{R}|K(x)|\,dx\leq 2\int_{|x|<2R}\frac{|x|}{2R}|K(x)|\,dx
+   ,\end{equation*}
+   \begin{equation*}
+      \int_{|x|<R}\frac{|x|}{R}|K(x)|\,dx= \sum_{i=1}^{\infty}\int_{\frac{R }{2^{i}}<|x|<\frac{R }{2^{i-1}}}\frac{|x|}{R}|K(x)|\,dx\leq  \sum_{i=1}^{\infty}\int_{\frac{R }{2^{i}}<|x|<\frac{R }{2^{i-1}}}\frac{|K(x)|}{2^{i-1}}\,dx
+   .\end{equation*}
+   取上确界易见结论成立；\\
+   (3) 任给$\varphi\in \mathscr{S}(\RN)$，成立
+   \begin{equation*}
+\left\lvert \int_{1>|x|>\ee}K(x)(\varphi(x)-\varphi(0))\,dx  \right\rvert \leq  \sup_{x\in\RN}|\nabla \varphi(x)|\int_{|x|<1}|K(x)||x|\,dx
+   .\end{equation*}
+   \begin{equation*}
+      \begin{aligned}
+        \left\lvert  \int_{|x|>1}K(x)\varphi(x)\,dx \right\rvert  &\leq \sum_{i=1}^{\infty}\int_{2^{i-1}<|x|<2^i}|K(x)|\frac{(1+|x|)|\varphi(x)|}{1+2^{i-1}}\,dx \\ 
+         &\leq \sup_{x\in\RN}(1+|x|)|\varphi(x)|\sum_{i=1}^{\infty}\frac{\sup_{R>0}\int_{R<|x|<2R}|K(x)|\,dx}{1+2^{i-1}}
+      .\end{aligned}
+   \end{equation*}
+   由尺寸条件的等价刻画，上面两式的右边被 $\sum_{i,j\leq 1}\rho_{i,j}(\varphi)$ 控制。注意到
+   \begin{equation*}
+      \begin{aligned}
+                  \left\langle W, \varphi \right\rangle
+                  =\lim_{\ee\to 0}\int_{1>|x|>\ee}K(x)(\varphi(x)-\varphi(0))\,dx+\varphi(0)L +\int_{|x|>1}K(x)\varphi(x)\,dx
+      ,\end{aligned}
+            \end{equation*}
+      那么在$\mathscr{S}$中 $\varphi \to 0$时，上式右端趋于0，这就说明$W\in \mathscr{S}^\prime$.
+\end{proof}
+
+下面的定理指出，Hörmander条件下，卷积型齐次奇异积分算子的$L^r\,(1<r\leq \infty)$有界性
+蕴含着弱(1,1)性。
+\begin{proposition}[卷积型奇异积分算子的弱(1,1)性和 (p,p) 性]
+   若存在$1<r\leq \infty$使得$T(f)=W*f$确定的算子$T$是(r,r)型算子，其中$W\in \mathscr{S}^\prime(\RN)$由
+   $ \left\langle W, \varphi \right\rangle :=\lim_{\ee\to 0}\int_{|x|>\ee}K(x)\varphi(x)\,dx$确定
+  ，且$K$满足 Hörmander条件
+   \begin{equation*}\sup_{y\ne 0}\int_{|x|>2|y|}|K(x-y)-K(x)|\,dx=A<\infty.\end{equation*}
+   那么$T$是弱(1,1)型算子、(p,p)型算子($\any 1<p<\infty$)，且有：
+   \begin{equation*}
+      \begin{aligned}
+         &\left\lVert T  \right\rVert _{L^1\to L^{1,\infty }}\lesssim_n A+ \left\lVert T  \right\rVert _{L^r\to L^{r }},\,\,    
+       \\ &\left\lVert T  \right\rVert _{L^p\to L^{p }}\lesssim_n \max \left\{ p,\,\frac{1}{p-1 } \right\}  (A+ \left\lVert T  \right\rVert _{L^r\to L^{r }})
+   .
+      \end{aligned}
+   \end{equation*}
+\end{proposition}
+\begin{proof}
+   \textbf{Step 1}:证明$T$为弱(1,1)型算子。
+\\   1-a：只需考虑$f\in \mathscr{S}(\RN)$的情况。
+对一般的$f\in L^1$，设Schwartz函数$f_n\xrightarrow{L^1}f$，定义$T(f)$为Cauchy列$T(f_n)$
+   在$L^{1,\infty}$中的极限即可(根据命题\ref{nifankongjianwanbei}，弱$L^p$空间是完备的)。 
+   \\ 1-b：
+   任给$\alpha>0$，只需证明$d_{T(f)}(\alpha)=m(\{|T(f)(x)|>\alpha \})\lesssim _n \frac{\left\lVert f  \right\rVert _1 }{\alpha}(A+ \left\lVert T  \right\rVert _{L^r\to L^{r }}) $.\ 
+   设$f=g+b$为 Calderón-Zygmund分解，其中
+   \begin{equation*}
+      \left\lVert g  \right\rVert _1\leq \left\lVert f  \right\rVert _1,\, \left\lVert g  \right\rVert _\infty \leq 2^n \gamma \alpha
+,\,\left\| g  \right\| _r^r\leq (\gamma\alpha)^{r}\left\| f  \right\| _1   ,\end{equation*}
+   \begin{equation*}
+      b=\sum_{j=1}^\infty b_j,\,\,\int_{Q_j}b_j(x)\,dx=0,\,\,\left\lVert b_j  \right\rVert _1\leq 2^{n+1}\gamma \alpha |Q_j|
+   ,\end{equation*}
+   \begin{equation*}
+      \mathrm{supp}\,b_j\subseteq Q_j,\,\,Q_i\cap Q_j =\emptyset \,(i\ne j),\,\, \sum _{j=1}^\infty |Q_j|\leq \frac{\left\lVert f  \right\rVert _1 }{\gamma \alpha }
+   .\end{equation*}
+  $\gamma=\left( \left\lVert T  \right\rVert _{L^r\to L^r } 2^{n+1}\right)^{-1}$为常数。
+  \\ 1-c：对 $g$ 做估计：
+   \begin{equation*}
+      d_{T(g)}\left( \frac{\alpha }{2} \right)\leq \frac{\left\lVert T  ( g)  \right\rVert _r^r }{\frac{\alpha^r }{2^r} }\leq 
+      \frac{\left\lVert T  \right\rVert _{L^r\to L^r }^r\left\lVert g  \right\rVert ^r_r }{\frac{\alpha^r }{2^r} }\leq
+       \frac{\left\lVert T  \right\rVert _{L^r\to L^r }^r \left\lVert f \right\rVert _1 (\gamma \alpha)^{r-1} }{\frac{\alpha^r }{2^r} } \,\,\,(r<\infty)
+   ,\end{equation*}
+   \begin{equation*}
+      d_{T(g)}\left( \frac{\alpha }{2} \right)\leq m\left(\left\{\left\lVert T  \right\rVert _{L^\infty\to L^\infty}\cdot |g(x)|>\frac{\alpha }{2} \right\}\right)=0 \,\,\, (r=\infty)
+   .\end{equation*}
+1-d：记$Q_j^*=2\sqrt{n}Q_j$(中心固定，边长乘$2\sqrt{n}$)，
+$I_j=\int_{(Q^*_j)^c}|T(b_j)(x)|\,dx$，可以证明
+$|T(b)|\leq \sum_{j =1}^{\infty} |T(b_j)| $（不显然！详见\bookd P107），从而
+\begin{equation*}
+   d_{T(b)}\left( \frac{\alpha }{2} \right)\leq \sum_j \left\lvert Q_j^*  \right\rvert +\frac{2}{\alpha }\sum_j I_j
+   \leq \frac{(2 \sqrt{n}) ^n \left\lVert f  \right\rVert _1 }{\gamma\alpha}  +\frac{2}{\alpha }\sum_j I_j
+.\end{equation*}
+1-e：对 $b$做估计：注意到$b_j$均值为0
+，以及$x\in (Q_j^*)^c-y_j,\,y\in Q_j$时总有$|x|\geq 2|y-y_j|$（其中$y_j$为$Q_j$的中心），
+根据Hörmander条件有
+\begin{equation*}
+  \begin{aligned}
+   I_j&%=\int_{(Q^*_j)^c}\left\lvert \int_{Q_j}b_j(y) K(x-y)\,dy \right\rvert \,dx
+   =\int_{(Q^*_j)^c}\left\lvert \int_{Q_j}b_j(y) (K(x-y)-K(x-y_j))\,dy \right\rvert \,dx \\
+   &\leq \int_{Q_j} |b_j(y)|\int_{(Q^*_j)^c-y_j}\left\lvert K(x-(y-y_j))-K(x) \right\rvert \,dx\,dy \\ 
+   &\leq \int_{Q_j} |b_j(y)|\,\sup_{y\ne y_j}\left( \int_{|x|>2|y-y_j|}\left\lvert K(x-(y-y_j))-K(x) \right\rvert \,dx \right)  \,dy 
+  .\end{aligned}
+.\end{equation*}
+1-f：综上，$\sum_j I_j\leq A \sum_j \left\lVert b_j  \right\rVert _1\leq A2^{n+1}\gamma \alpha \sum_j|Q_j|\leq A 2^{n+1}\left\lVert f  \right\rVert _1$，
+从而 
+\begin{equation*} d_{T(f)}(\alpha)\leq d_{T(g)}\left( \frac{\alpha }{2} \right) +d_{T(b)}\left( \frac{\alpha }{2} \right) \lesssim_n\frac{\left\lVert f  \right\rVert _1 }{\alpha}(A+ \left\lVert T  \right\rVert _{L^r\to L^{r }}) .\end{equation*}
+故$T$是弱(1,1)型算子。\\\,\\
+\textbf{Step 2}：证明$T$为 (p,p) 型算子。\\
+2-a：由于$T$为(r,r)型的，由 Marcinkiewicz插值定理的推论\ref{marcinkiewiczchazhidinglituilun}，
+对$1<p<r,\,\frac{1}{p}=\frac{\theta }{1}+\frac{1-\theta }{r}$，有：
+$T$为(p,p)型算子，且
+$$\left\lVert T  \right\rVert _{L^p\to L^p}\leq 8 \left( \frac{1}{p-1} \right)^\frac{1}{p} \left\lVert T  \right\rVert _{L^1\to L^{1,\infty}}^\theta 
+\left\lVert T  \right\rVert _{L^r\to L^r}^{1-\theta}\lesssim_n  \left( \frac{1}{p-1} \right)^\frac{1}{p}\left( A+ \left\lVert T  \right\rVert _{L^r\to L^{r }} \right)  .$$
+2-b：对于 $p>r$，我们采用对偶方法来证明。
+设$T^*$为$T$的共轭算子，
+根据命题\ref{gongesuanzi}，$T^*(f)(x)=(W^**f)(x),\,\left\langle W^*  , \varphi  \right\rangle=\lim_{\ee\to 0}\int_{|x|>\ee}\overline{\widetilde{K}(x)}\varphi(x)\,dx$，
+易见$\overline{\widetilde{K}}$也满足$K$满足的所有条件，并且$T^*$是$L^{r^\prime}$有界的，
+对 $T^*$ 应用之前的结论，可见其为$L^{p^\prime}$ 有界的，
+从而 $T$ 是 $L^p$ 有界的，并且$$
+\left\| T  \right\| _{L^p\to L^p}=\left\| T^*  \right\| _{L^{p^\prime }\to L^{p^\prime}}\lesssim_n  \left( \frac{1}{p^\prime-1} \right)^\frac{1}{p^\prime}\left( A+ \left\lVert T  \right\rVert _{L^r\to L^{r }} \right)  . 
+$$
+易见 $\max\{\left( \frac{1}{p-1} \right)^\frac{1}{p},\,\left( \frac{1}{p^\prime -1} \right)^\frac{1}{p^\prime}\}\leq \max\{p,\frac{1}{p-1 }\}$，故我们完成了证明。
+\end{proof}
+
+

@@ -1,0 +1,653 @@
+\chapter{小波变换理论}
+
+\section{小波变换及其逆变换}
+\begin{definition}
+    \textbf{小波}\index{xiaobo@小波}\label{xiaobo}是由一个满足条件
+$$\int_{-\infty}^{+\infty}\psi(t)\mathrm{d}t=0$$
+的函数 $\psi(t)$，通过平移和伸缩而产生的函数族
+\begin{eqnarray}
+    \psi_{a,b}(t)=|a|^{-1/2}\psi\left(\frac{t-b}{a}\right), \quad a,b\in\mathbb{R}, \quad a\neq 0.\label{4-1-2}
+\end{eqnarray}
+其中，$\psi(t)$ 称为\textbf{基小波}\index{jixiaobo@基小波}\label{jixiaobo}或\textbf{母小波}，$a$ 为\textbf{伸缩因子}（也称为\textbf{尺度因子}），$b$ 为\textbf{平移因子}。式\eqref{4-1-2} 称为基小波 $\psi(t)$ 生成的连续小波。
+\end{definition}
+
+\begin{definition}
+若函数 $\psi(t)$ 满足
+$$C_{\psi}:=\int_{-\infty}^{+\infty}\frac{|\hat{\psi}(\omega)|^2}{|\omega|}\mathrm{d}\omega<\infty$$
+则称 $\psi$ 满足\textbf{允许性条件}\index{yunxuxingtiaojian@允许性条件}\label{yunxuxingtiaojian}，并称相应的小波为\textbf{允许小波}\index{yunxuxiaobo@允许小波}\label{yunxuxiaobo}。
+\end{definition}
+
+允许小波的平均值一定是0，因为 $\hat{\psi}(0)=0$.
+
+\begin{definition}
+任意函数$f(t)\in L^{2}(\mathbb{R})$ 的\textbf{小波变换}\index{xiaobobianhuan@小波变换}\label{xiaobobianhuan}定义为
+\begin{eqnarray}
+    Wf(a,b)=|a|^{-\frac12}\int_{-\infty}^{+\infty}f(t)\psi^{*}\left(\frac{t-b}{a}\right)\,dt,\label{4-1-6}
+\end{eqnarray}
+其中 $\psi$ 是小波。
+\end{definition}
+
+该定义又称为连续小波变换（continuous wavelet transform, CWT）。
+
+\begin{remark}
+    \begin{enumerate}
+        \item 如果将小波变换定义式\ref{4-1-6}与短时傅里叶变换定义式比较可以看出，连续小波
+$$\psi_{a,b}(t):=|a|^{-\frac12}\psi(\frac{t-b}{a})$$ 的作用与短时傅里叶变换中函数$h_{\omega,\tau}(t)=h^*(\tau-t)e^{\mathrm{i}\omega \tau}$ 相似，都起到窗函数的作用，其中参数$b$ 和$\tau$ 都起平移作用。
+\item 
+    若将连续小波变换定义式写成内积形式
+$$Wf(a,b)=\langle f(t),\psi_{a,b}(t)\rangle, $$
+则连续小波变换可看成是函数$f(t)\in L^{2}(\mathbb{R})$ 在函数族$\{\psi_{a,b}(t)\}$ 上的投影分解过程。
+\item 设 $$\psi_{a}(t)=\frac{\psi(\frac{t }{a})}{\sqrt a},\,\tilde{\psi}_{a}(t)=\psi_{a}(-t),$$
+则连续小波变换定义式可改写为
+\begin{eqnarray}
+    \begin{aligned}
+            Wf(a,b)&=\left|a\right|^{-1/2}\int_{-\infty}^{+\infty}f(t)\psi^{*}\left(\frac{t-b}{a}\right)\,dt\\ &=\left|a\right|^{-1/2}\int_{-\infty}^{+\infty}f(t)\widetilde{\psi}^{*}\left(\frac{b-t}{a}\right)\,dt=[f*\widetilde{\psi}_{a}^*](b).
+    \end{aligned}
+\end{eqnarray}
+在频域上即
+\begin{eqnarray}
+    \widehat{Wf(a,\omega)}=\left|a\right|^{1/2}\hat{\psi}^{*}(-a\omega)\hat{f}(\omega).
+\end{eqnarray}
+其中Fourier变换是关于变量 $b$. 特别地，如果 $\hat{\psi}$ 是实偶函数，则
+\begin{eqnarray}
+    \widehat{Wf(a,\omega)}=\left|a\right|^{1/2}\hat{\psi}(a\omega)\hat{f}(\omega).
+\end{eqnarray}
+由此可见，小波变换事实上是将原始信号$f(t)$ 用一组不同尺度的带通滤波器进行滤波，从而将信号分解到一系列频带上进行分析处理。
+    \end{enumerate}
+\end{remark}
+
+
+为了分析方便，不妨假设所选基小波$\psi(t)$ 和$\hat{\psi}(\omega)$ 都满足窗函数的要求，因此$\psi_{a,b}(t)$ 和$\hat{\psi}_{a,b}(\omega)$ 也就满足窗函数的要求。
+
+记基小波$\psi(t)$ 的平均时间和时宽分别为$\langle t \rangle_{\psi}$ 和$\Delta_{\psi}$ ，中心频率和带宽分别为$\langle \omega \rangle_{\psi}$ 和$\Delta_{\hat{\psi}}$， $\psi_{a,b}(t)$ 的平均时间和时宽分别为$\langle t \rangle_{\psi_{a,b}}$ 和$\Delta_{\psi_{a,b}}$ ， $\hat{\psi}_{a,b}(\omega)$ 的平均频率和带宽分别为$\langle \omega \rangle_{\psi_{a,b}}$ 和$\Delta_{\hat{\psi}_{a,b}}$。由时频分析一章的定义可见
+$$\begin{aligned}&\Delta_{\psi_{a,b}}=\left(\int_{-\infty}^{+\infty}(t-\langle t \rangle_{\psi_{a,b}})^{2}|\psi_{a,b}(t)|^{2}\,dt\right)^{1/2},\\&\langle t \rangle_{\psi_{a,b}}=\frac{\int_{-\infty}^{+\infty}t|\psi_{a,b}(t)|^{2}\,dt}{\int_{-\infty}^{+\infty}|\psi_{a,b}(t)|^{2}\,dt}.\end{aligned}$$
+由于$\hat{\psi}(0)=0$ ，根据傅里叶变换性质可知$\hat{\psi}_{a,b}(0)=0$ ，因此
+$$\langle \omega \rangle_{\psi_{a,b}}=\frac{\int^{\infty}_0\omega|\hat{\psi}_{a,b}(\omega)|^{2}\,d\omega}{\int^{\infty}_0|\hat{\psi}_{a,b}(\omega)|^{2}\,dt},$$
+$$\Delta_{\hat{\psi}_{ob}}=\left(\int^{\infty}_0\left(\omega-\langle \omega \rangle_{\psi_{a,b}}\right)^{2}\left|\hat{\psi}(\omega)\right|^{2}\,d\omega\right)^{1/2}.$$
+
+利用命题\ref{shensuo}可见， $\Delta_{\psi}$,$\Delta_{\hat{\psi}}$ 以及$\langle t \rangle_{\psi}$ 与$A_{\psi_{a,b}}$,$\langle t \rangle_{\psi_{a,b}}$ 有如下的关系式：
+\begin{align}
+        \langle t \rangle_{\psi_{a,b}}&=a\langle t \rangle_{\psi}+b, \\
+    \Delta_{\psi_{a,b}}&=a\Delta_{\psi}, \\
+    \langle \omega \rangle_{\psi_{a,b}}&=\frac{\langle \omega \rangle_{\psi}}{a},\\
+    \Delta_{\hat\psi_{a,b}}&=\frac{\Delta_{\hat\psi}}{a}.
+\end{align}
+在相空间（时频空间）中，围绕点$(\langle t \rangle_{\psi_{a,b}},\langle \omega \rangle_{\psi_{a,b}})$ 的小波变换的时窗宽为$2a\Delta_{\psi}$ ，而频宽为 $2\Delta_{\hat{\psi } }/ a$ ，时频窗口的面积大小为
+$$S=4\Delta_{\psi}\Delta_{\hat{\psi}}.$$
+这表明在小波变换中，时频窗口的面积仍然与尺度参数$a$ 和平移参数$b$ 无关。但时频窗口的形状却随着尺度参数$a$ 改变而变化。对于检测高频分量，尺度参数$a>0$ 相应变小，这时时窗自动变窄，频率窗口高度增加，中心频率变大：分析检测低频率特性时，尺度参数$a>0$ 相应增大，时间窗口自动变宽，频率窗口高度减小，中心频率变低。换句话说，相空间中分辨元胞的宽度（时间窗口长度）与高度（频率窗口长度）在各处不一样，它是尺度参数$a$ 的函数，这实现了时频窗口的自适应变化。
+
+从滤波的观点来看，小波函数$\psi_{a,b}(t)$ 的频率$\hat{\psi}_{a,b}(\omega)$ 具有带通特性，中心频率$\langle \omega \rangle_{\psi_{a,b}}$ ，带宽BW$=2\Delta _{\hat{\psi } _{a, b}}$ ，那么带通滤波特性的品质因数$Q$ 则为
+$$Q=\frac{\omega_{0}}{\mathrm{BW}}=\frac{a\langle \omega \rangle_{\psi}}{a\Delta_{\hat{\psi}}}=\frac{\langle \omega \rangle_{\psi}}{\Delta_{\hat{\psi}}}=\text{Const.}$$
+
+即带通滤波特性的品质因数$Q$ 为一恒常数。
+
+
+\,\par
+对连续小波变换$Wf(a,b)$ ，有如下重构$f(t)$ 的小波逆变换表达式：
+\begin{theorem}[小波逆变换]\label{xiaobonibianhuan}\index{xiaobonibianhuan@小波逆变换}
+     设函数$\psi(t)$ 为小波，则对一切函数$f(t),g(t)\in L^{2}(\mathbb{R})$ ，有
+\begin{align}
+    C_{\psi}\langle f,g\rangle &=\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}Wf(a,b)(Wg(a,b))^*\frac{\,da\,db}{a^{2}},\label{4-1-17} \\ f(t) &=\frac{1}{C_{\psi}}\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}Wf(a,b)\psi_{a,b}^*(t)\frac{\,da\,db}{a^{2}}.\label{4-1-18}
+\end{align}
+其中$C_{\psi}:=\int_{-\infty}^\infty \frac{|\hat \psi (\omega)|^2}{|\omega|}\,d\omega$. 这说明小波变换\textbf{不会损失任何信号信息}。
+\end{theorem}
+\begin{proof}
+    由于$Wf(a,b)=\langle f,\psi_{a,b}\rangle$ ，因此由Parseval恒等式有
+$$\begin{gathered}
+Wf(a,b) =\frac{1}{2\pi}\langle\hat{f},\hat{\psi}_{a,b}\rangle=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\hat{f}(\omega)\hat{\psi}^{*}_{a,b}(\omega)\,d\omega  \\
+=\frac{| a|^{1/2}}{2\pi}\int_{-\infty}^{+\infty}\hat{f}(\omega)e^{\mathrm{i}b\omega}\hat{\psi}^{*}(a\omega)\,d\omega. 
+\end{gathered}$$
+因此
+$$\begin{aligned}
+&\iint_{\mathbb R^2}Wf(a,b)(Wg(a,b))^*\frac{\,da}{a^{2}}\,db \\
+&=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\frac{\,da}{a^{2}}\,db\int_{-\infty}^{+\infty}\hat{f}(\omega)e^{\mathrm{i}\omega b}\hat{\psi}^{*}(a\omega)\,d\omega\int_{-\infty}^{+\infty}g^{*}(t)\psi\left(\frac{t-b}{a}\right)\,dt \\
+&=\frac{1}{2\pi}\iiint_{\mathbb R^3}\left[\int_{-\infty}^{+\infty}\psi\left(\frac{t-b}{a}\right)e^{\mathrm{i}\omega t}\,db\right]\hat{\psi}^{*}(a\omega)\hat{f}(\omega)g^{*}(t)\,dt\frac{\,da}{a^{2}}\,d\omega  \\
+&=\frac{1}{2\pi}\iiint_{\mathbb R^3}\Bigl|\hat{\psi}(a\omega)\Bigr|^{2}\frac{\,da}{|a|}e^{\mathrm{i}\omega t}\:\hat{f}(\omega)g^{*}(t)\,dt\,d\omega  \\
+&=\int_{-\infty}^{+\infty}\frac{\left|\hat{\psi}(a)\right|^{2}}{\left|a\right|}\,da\int_{-\infty}^{+\infty}g^{*}(t)\left(\frac{1}{2\pi}\int_{-\infty}^{+\infty}\hat{f}(\omega)e^{\mathrm{i}\omega t}\,d\omega\right)\,dt=C_{\psi}\langle f,g\rangle. 
+\end{aligned}$$
+不失一般性，可以令$g(t)$ 为Gauss函数$g_{\sigma,t_0}(t):=\frac{1}{2\sqrt{\pi\sigma}}e^{-(t-t_0)^{2}/4\sigma}$ 并使
+$\sigma\rightarrow0^{+}$ ，则有$g_{\sigma,t_0}(t)\to\delta(t-t_0)$（严格论证参见Fourier变换理论的恒等逼近一节），即
+$$\lim_{\sigma\to0^{+}}\langle f,g_{\sigma}\rangle=\langle f,\lim_{\sigma\to 0^{+}}g_{\sigma}\rangle=\langle f,\delta(\cdot-t_0)\rangle=f(t_0).$$
+由$t_0$的任意性，不妨用$t$替换$t_0$：
+$$\lim_{\sigma\to0^{+}}C_{\psi}\langle f,g_{\sigma}\rangle=C_{\psi}\lim_{\sigma\to0^{+}}\langle f,g_{\sigma}\rangle=C_{\psi}\langle f,\delta(\cdot-t)\rangle=C_{\psi}f(t),$$
+$$\lim_{\sigma\to0^{+}}(Wg(a,b))^*=\lim_{\sigma\to0^{+}}\langle g_{\sigma},\psi_{a,b}\rangle^{*}=\langle\delta(\cdot-t),\psi_{a,b}\rangle^*=\psi_{a,b}(t)^*.$$
+将上述结果代入式\ref{4-1-17}即可证得式\ref{4-1-18}成立。
+\end{proof}
+
+值得说明的是，下面的定义也被称为小波变换：
+\begin{definition}
+称
+\begin{eqnarray}
+    Wf_{s}(x)=f*\psi_{s}(x)=\frac{1}{s}\int_{-\infty}^{+\infty}f(t)\psi\left(\frac{x-t}{s}\right)\,dt\label{4-1-29}
+\end{eqnarray}
+为$f(t)\in L^{2}(\mathbb{R})$ 的\textbf{小波变换}\index{xiaobobianhuan@小波变换}\label{xiaobobianhuan}，
+其中$s$ 为伸缩因子，
+$$\psi_s=\frac{1}{s}\psi\left(\frac{t}{s}\right),$$
+而它的逆变换为
+$$f(t)=\frac{1}{C_{\psi}}\iint_{\mathbb R^2}Wf_{s}(u)\psi_{s}(t-u)\frac{ds}{s}\,du$$
+\end{definition}
+
+小波变换定义式\ref{4-1-29}把小波$\psi(t)$ 描述为一带通滤波器的脉冲响应，使其物理意义更明显。两种小波变换的定义的本质是一致的。
+事实上，在之前的定义中，让$h$为小波，由于
+$$Wf(a,b)=\left|a\right|^{-1/2}\int_{-\infty}^{+\infty}f(t)h^{*}\left(\frac{t-b}{a}\right)\,dt$$
+所以取$\psi(t)=h^{*}(-t)$ 则有$Wf_{s}(x)=|s|^{-1/2}$sgn$(s)Wf(s,x)$.
+
+
+\section{小波变换的性质}
+
+\begin{property}
+      连续小波变换具有以下性质：
+
+1.\textbf{线性性}：连续小波变换是线性变换，即一个函数的连续小波变换等价于该函数各分量的连续小波变换。
+
+2.\textbf{平移和伸缩性质}：即若$f(t)\leftrightarrow Wf(a,b)$，则
+$$f(t-b_0)\leftrightarrow Wf(a,b-b_0),\,\,f(a_0t)\leftrightarrow |a_0|^{-\frac12}Wf(a_0a,a_0b).$$
+
+ 3.\textbf{微分性质}：
+用$W_{\psi_{a,b}}f(t)$ 代替标准形式$Wf(a,b)$ ，则
+$$W_{\psi_{a,b}}\Bigg(\frac{\partial^{m}f(t)}{\partial t^{m}}\Bigg)=(-1)^{m}\int_{-\infty}^{+\infty}f(t)\frac{\partial^{m}}{\partial t^{m}}\Big[\psi_{a,\:b}^{*}(t)\Big]\,dt.$$
+
+4.\textbf{能量守恒}：
+$$\int_{-\infty}^{+\infty}\left|f(t)\right|^{2}\,dt=\frac{1}{C_{\psi}}\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}\left|Wf(a,b)\right|^{2}\frac{\,da\,db}{a^{2}}.$$
+\end{property}
+
+通过小波变换系数$Wf(a,b)$ 重构原信号$f(t)$ 的重建公式不只一个，而是存在许多个。信号$f(t)$ 的小波变换与其逆变换之间不是一一对应，这时小波函数族$a^{-1/2}\psi[(t-b)/a]$ 是超完备基函数，它们之间并不是线性无关的，而是彼此存在某种关联，这表明基函数有“富余量”，连续小波变换在二维小波空间的$(a_{\mathrm{l}},b_{\mathrm{l}})$ 与$(a_2,b_2)$ 两点之间存在的关联性大小，通常可用小波$\psi_{a,b}(t)$ 所确定的\textbf{再生核函数}\index{zaishenghehanshu@再生核函数}\label{zaishenghehanshu}(reproducingkernel)来度量：
+$$K_{\psi}(a_{1},a_{2};b_{1},b_{2})=\frac{1}{C_{\psi}}\int_{-\infty}^{+\infty}a_{1}^{-1/2}\psi\biggl(\frac{t-b_{1}}{a_{1}}\biggr)a_{2}^{-1/2}\psi^{*}\biggl(\frac{t-b_{2}}{a_{2}}\biggr)\,dt,$$
+再生核$K_{\varphi}$ 其实是刻画二维小波空间两点$(a_1,b_1)$ 与$(a_2,b_2)$ 之间的自相关函数。
+
+\begin{proposition}
+    设 $\psi$ 为小波，将$W(a',b')$ 与$K_\psi(a',a,b',b)/(a')^2$ 做内积仍然得到$Wf(a,b)$.
+\end{proposition}
+\begin{proof}
+$$\begin{aligned}
+Wf(a,b)& =a^{-1/2}\int_{-\infty}^{+\infty}f(t)\psi^{*}\biggl(\frac{t-b}{a}\biggr)\:\,dt \\
+&=a^{-1/2}\int_{-\infty}^{+\infty}\biggl[\frac{1}{C_{\psi}}\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}Wf(a^{\prime},b^{\prime})\psi^*\biggl(\frac{t-b^{\prime}}{a^{\prime}}\biggr)\frac{\,da^{\prime}db^{\prime}}{(a^{\prime})^{5/2}}\biggr]\psi^{*}\biggl(\frac{t-b}{a}\biggr)\,dt \\
+&=a^{-1/2}\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}Wf(a^{\prime},b^{\prime})\left[\frac{1}{C_{\psi}}\int_{-\infty}^{+\infty}\psi\biggl(\frac{t-b^{\prime}}{a^{\prime}}\biggr)\psi^{*}\biggl(\frac{t-b}{a}\biggr)\,dt\right]\frac{\,da^{\prime}db^{\prime}}{(a^{\prime})^{5/2}} \\
+&=\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}Wf(a^{\prime},b^{\prime})K_{\psi}(a^{\prime},a;b^{\prime},b)\frac{\,da^{\prime}db^{\prime}}{({a^{\prime}})^{2}}.
+\end{aligned}$$
+\end{proof}
+
+下面的命题给出了小波变换与Wigner-Ville分布的关系：
+\begin{proposition}
+    设 WVD$_f(t,\omega)\text{ 和 WVD}_\psi(t,\omega)$分别为信号$f(t)$和小波$\psi(t)$的Wigner-Ville分布，$Wf(a,b)$为信号$f(t)$关于小波$\psi(t)$的连续小波变换，则$\mathrm{WVD}_f(t,\omega)\text{, WVD}_\psi(t,\omega)$ 和$Wf(a,b)$满足仿射变换(affine correlation)关系，即
+    \begin{eqnarray}
+        \left|Wf(a,b)\right|^2=\frac1{2\pi}\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}\mathrm{WVD}_f(x,y)\mathrm{WVD}_\psi\biggl(\frac{x-b}a,ay\biggr)\,{dxdy}\label{4-4-1}
+    \end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+    右边等于
+    \begin{align*}
+        &\frac{1}{2\pi}\int_{\mathbb{R}^4}f\left(x+\frac{m}{2}\right)f^*\left(x-\frac{m}{2}\right)\psi\left(\frac{x-b}{a}+\frac{n}{2}\right)\psi^*\left(\frac{x-b}{a}-\frac{n}{2}\right)e^{-\mathrm{i}(m+an)y}\,dxdydmdn\\
+        &=\int_{\mathbb{R}^3}f\left(x+\frac{m}{2}\right)f^*\left(x-\frac{m}{2}\right)\psi\left(\frac{x-b}{a}+\frac{n}{2}\right)\psi^*\left(\frac{x-b}{a}-\frac{n}{2}\right)\delta(m+an)\,dxdmdn\\
+        &=\int_{\mathbb{R}^2}f\left(x+\frac{an}{2}\right)f^*\left(x-\frac{an}{2}\right)\psi\left(\frac{x-b}{a}+\frac{n}{2}\right)\psi^*\left(\frac{x-b}{a}-\frac{n}{2}\right)\,dxdn.\end{align*}
+        令 $u=x+\frac{an}{2},v=x-\frac{an}{2}$,则Jacobi行列式
+        $$
+        J=\begin{vmatrix}\frac{\partial x}{\partial u}&\frac{\partial x}{\partial\nu}\\\frac{\partial n}{\partial u}&\frac{\partial n}{\partial\nu}\end{vmatrix}=\begin{vmatrix}0.5&0.5\\\frac{1}{a}&-\frac{1}{a}\end{vmatrix}=-\frac{1}{a}.
+        $$
+        从而上一式子等于
+$$\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}f(u)\psi\biggl(\frac{u-b}a\biggr)f^*(\nu)\psi^*\biggl(\frac{\nu-b}a\biggr)\frac{\mathrm{d}u\mathrm{d}\nu}a=\biggl|Wf(a,b)\biggr|^2$$
+证毕.
+\end{proof}
+
+\section{小波的构造}
+\begin{definition}
+\textbf{尺度函度}\index{chiduhanshu@尺度函度}\label{chiduhanshu} 
+$\varphi(t)$ 是满足下列要求的函数：
+
+（1）平均值为1，即$\hat{\varphi}(0)=1$. 
+
+（2） $\|\varphi(t)\|_2=1$ .
+
+（3）尺度函数对所有小波是正交的，即
+$$\int_{-\infty}^{+\infty}\varphi_{m,n}(t)\psi_{m^{\prime},n^{\prime}}(t)\mathrm{d}t=0\:,\quad\forall\, m,n,m^{\prime},n^{\prime}\in\mathbb{Z}$$
+这里 $\varphi_{m,n}(t):=2^{-m/2}\varphi(2^{-m}t-n)$.
+
+（4）尺度函数对以任何固定尺度平移的尺度函数是正交的，即
+$$\int_{-\infty}^{+\infty}\varphi_{m,n}(t)\varphi_{m,n^{\prime}}(t)\mathrm{d}t=0\:,\quad\forall m,n,n^{\prime}\in\mathbb{Z}$$
+应当注意，与小波不同的是尺度函数对伸缩指标$m$ 不是正交的。
+
+（5）满足双尺度差分方程，即存在函数 $h$ 使得
+$$\varphi(t)=\sqrt{2}\sum_{n\in\mathbb{Z}}h(n)\varphi(2t-n)$$
+这表明某一尺度上的尺度函数可以从其自身在下一尺度上的线性组合得出。
+
+（6）满足小波尺度关系，即存在函数 $g$ 使得
+$$\psi(t)=\sqrt{2}\sum_{n\in\mathbb{Z}}g(n)\varphi(2t-n)$$
+这表明小波可以由尺度函数的伸缩和平移的线性组合获得。
+
+（7）若尺度函数$\varphi(t)$ 与$\psi(t-n)$ 满足正交性，则序列$\left\{h_n\right\}_{n\in\mathbb{Z}}$ 和$\left\{g_n\right\}_{n\in\mathbb{Z}}$ 有关系式$g(n)=(-1)^{n}h^{*}(1-n)$.
+\end{definition}
+
+
+因此，要构造一个$L^{2}(\mathbb{R})$ 空间中的正交小波基，关键在于找到它相应的多分辨分析（MRA）的生成元$\varphi(t)$ ，即尺度函数。只要能构造一个正交尺度函数$\varphi(t)$ ， 则对应的正交小波$\psi(t)$ 便可很容易得到。
+
+\begin{example}[Haar小波]
+\label{ex:haar}
+Haar小波是小波分析中最简单的小波，其尺度函数和小波函数定义如下：
+
+尺度函数（父小波）：
+\[
+\phi(t) = 
+\begin{cases} 
+1 & 0 \leq t < 1 \\
+0 & \text{else}
+\end{cases}
+\]
+
+小波函数（母小波）：
+\[
+\psi(t) = 
+\begin{cases} 
+1 & 0 \leq t < 1/2 \\
+-1 & 1/2 \leq t < 1 \\
+0 & \text{else}
+\end{cases}
+\]
+
+\begin{itemize}
+\item 支撑性：支撑区间为$[0,1]$
+\item 对称性：$\psi(t)$是反对称的
+\item 正交性：Haar小波系构成$L^2(\mathbb{R})$的正交基
+\item 正则性：不连续（$C^0$连续），正则性指数为0
+\item 消失矩：具有1阶消失矩（可表示常数）
+\end{itemize}
+\end{example}
+
+\begin{example}[Daubechies小波]
+\label{ex:daubechies}
+Daubechies小波是一族紧支撑正交小波，db$N$表示具有$N$个消失矩的小波（支撑长度为$2N-1$）。通过尺度函数$\phi(t)$的双尺度方程定义：
+\[
+\phi(t) = \sqrt{2} \sum_{k=0}^{2N-1} h_k \phi(2t - k)
+.\]
+小波函数$\psi(t)$由尺度函数导出：
+\[
+\psi(t) = \sqrt{2} \sum_{k=0}^{2N-1} g_k \phi(2t - k)
+.\]
+其中$g_k = (-1)^k h_{2N-1-k}$，滤波器系数$h_k$通过消失矩和正交条件计算得到。
+
+以db2（$N=2$）为例，滤波器系数为：
+\[
+\begin{aligned}
+h_0 &= \frac{1+\sqrt{3}}{4\sqrt{2}}, \quad 
+h_1 = \frac{3+\sqrt{3}}{4\sqrt{2}}, \\
+h_2 &= \frac{3-\sqrt{3}}{4\sqrt{2}}, \quad 
+h_3 = \frac{1-\sqrt{3}}{4\sqrt{2}}.
+\end{aligned}
+\]
+\begin{itemize}
+\item 支撑性：支撑区间为$[0, 2N-1]$
+\item 正交性：小波系构成$L^2(\mathbb{R})$的正交基
+\item 正则性：随$N$增大而提高（db2约$C^{0.5}$ Hölder连续）
+\item 消失矩：具有$N$阶消失矩（对多项式次数$<N$的部分产生零系数）
+\item 不对称性：除Haar外均不对称（Haar即db1）
+\end{itemize}
+\end{example}
+
+\begin{example}[Mexican Hat小波]
+\label{ex:mexican-hat}
+Mexican Hat小波（Ricker小波）是高斯函数的二阶导数：
+\[
+\psi(t) = \frac{2}{\sqrt{3\sigma}\pi^{1/4}} \left(1 - \frac{t^2}{\sigma^2}\right) e^{-t^2/(2\sigma^2)}
+.\]
+常取$\sigma=1$简化形式：
+\[
+\psi(t) = \frac{2}{\sqrt{3}}\pi^{-1/4} (1 - t^2) e^{-t^2/2}
+.\]
+\begin{itemize}
+\item 支撑性：非紧支撑但指数衰减（有效支撑约$[-5,5]$）
+\item 对称性：偶函数
+\item 正交性：非正交但满足容许条件
+\item 正则性：无限次可微
+\item 消失矩：具有2阶消失矩（对线性多项式产生零系数）
+\end{itemize}
+\end{example}
+
+\begin{example}[Morlet小波]
+\label{ex:morlet}
+Morlet小波由复指数与高斯窗调制而成：
+\[
+\psi(t) = \pi^{-1/4} \left( e^{i\omega_0 t} - e^{-\omega_0^2/2} \right) e^{-t^2/2}
+.\]
+实数形式（取实部）为：
+\[
+\psi(t) = \pi^{-1/4} \cos(\omega_0 t) e^{-t^2/2}
+.\]
+其中中心频率$\omega_0$常取5-6（满足容许条件近似）。
+\begin{itemize}
+\item 支撑性：非紧支撑但指数衰减（有效支撑约$[-4,4]$）
+\item 对称性：复形式Hermitian对称，实部为偶函数
+\item 正交性：非正交
+\item 频率局部化：在时频域均有良好局部化（近似Gabor函数）
+\item 容许条件：当$\omega_0 \geq 5$时近似满足$\int_{\mathbb{R}} \psi(t)dt=0$
+\end{itemize}
+\end{example}
+
+\begin{example}[Shannon小波]
+\label{ex:shannon}
+Shannon小波（又称Sinc小波）与Shannon采样定理紧密相关。尺度函数（父小波）的频域表达式为：
+\[
+\Phi(\omega) = 
+\begin{cases} 
+\frac{1}{\sqrt{2\pi}} &  |\omega| \leq \pi \\
+0 & \text{else}
+\end{cases}
+\]
+其时域表达式为sinc函数：
+\[
+\phi(t) = \frac{\sin(\pi t)}{\pi t} = \operatorname{sinc}(t)
+.\]
+
+小波函数（母小波）的频域表达式为：
+\[
+\Psi(\omega) = 
+\begin{cases} 
+\frac{1}{\sqrt{2\pi}} e^{-i\omega/2} &  \pi \leq |\omega| \leq 2\pi \\
+0 & \text{else}
+\end{cases}
+\]
+其时域表达式为：
+\[
+\psi(t) = 2 \operatorname{sinc}(2t - 1) - \operatorname{sinc}(t) = \frac{\sin(2\pi (t - 1/2))}{2\pi (t - 1/2)} - \frac{\sin(\pi t)}{\pi t}
+.\]
+\begin{itemize}
+\item 支撑性：在时域上具有无限支撑，但在频域上是紧支撑的
+\item 正交性：Shannon小波系构成$L^2(\mathbb{R})$的一个正交基
+\item 对称性：尺度函数$\phi(t)$是偶函数，小波函数$\psi(t)$不是对称的
+\item 正则性：在时域无限次可微（$C^\infty$）
+\item 消失矩：具有无限阶消失矩
+\item 局部化特性：具有最优的频率局部化特性，但时间局部化特性很差
+\end{itemize}
+\end{example}
+
+
+
+\section{离散小波变换}
+对连续小波 $\psi_{a,b}(t)=|a|^{-\frac12}\psi(a^{-1}(t-b))$
+进行离散处理，最常用的离散方式是
+$$\begin{cases}a=a_0^m\\b=nb_0a_0^m\end{cases},\quad a_0>1\:,\quad b_0\neq0\:,\quad m,n\in\mathbb{Z}.$$
+这时连续小波函数$\psi_{a,b}(t)$ 即可写成离散小波函数
+$$\psi_{m,n}(t)=a_{0}^{-m/2}\psi\Big(a_{0}^{-m}t-b_{0}n\Big),$$
+我们记
+$$Wf_{m,n}=\langle f(t),\psi_{m,n}(t)\rangle=a_{0}^{-m/2}\int_{-\infty}^{+\infty}f(t)\psi^{*}(a_{0}^{-m}t-nb_{0})\,dt\:,\quad m,n\in\mathbb{Z}.$$
+
+\begin{remark}
+    
+由框架理论（见定义\ref{kuangjia}）可知，信号$f(t)$ 是否能由离散小波变换$Wf_{m,}$ 来重构，完全取决于离散小波族$\left\{\psi_{m,n}(t)\right\}_{m,n\in\mathbb{Z}}$ 是否能形成一个框架。只有当离散小波族$\left\{\psi_{m,n}(t)\right\}_{m,n\in\mathbb{Z}}$ 构成一紧框架或几乎紧框架，即
+$$A\|f\|^2\leqslant\sum_{m,n\in\mathbb{Z}}\Bigl|\langle f,\psi_{m,n}\rangle\Bigr|^2<B\|f\|^2,$$
+离散小波变换系数$Wf_{m,n}=\langle f,\psi_{m,n}\rangle$ 才能充分刻画函数$f(t)$ 的特征或信号的过程， 这时才能由离散小波变换$Wf_{m,n}=\langle f,\psi_{m,n}\rangle$ 重构$f(t)$ ，即
+$$f(t)=\frac{2}{A+B}\sum_{m,n\in\mathbb{Z}}\psi_{m,n}\langle f,\psi_{m,n}\rangle+R.$$
+其中， $R$ 称为误差项，满足$\|R\|\leqslant O(B/A-1)\|f\|$ 。当$B/A$ 趋于或等于1时，误差项$R$ 也就趋于或等于零。
+\end{remark}
+
+在上面的离散化方法中，令$a=2^{j}\,(j\in\mathbb{Z})$ ，即对尺度因子$a$ 按倍频程（octave）方式离散化，而平移因子仍为连续情况，这就是\textbf{二进（dyadic）离散方法}。我们令
+$$\psi_{_{2^{j}}}(t)=2^{-j/2}\psi\biggl(\frac{t}{2^{j}}\biggr)\:,\:j\in\mathbb{Z}$$
+$$W_{2^{j}}f=f*\psi_{2^{j}}(b)=\frac{1}{2^{j}}\int_{-\infty}^{+\infty}f(t)\psi^{*}\biggl(\frac{b-t}{2^{j}}\biggr)\,dt\:,\:j\in\mathbb{Z}$$
+这里采用卷积的形式，和之前的定义略有区别（相当于把$\psi(-t)$看成新的$\psi(t)$）。
+
+\begin{definition}
+    若存在两常数$0<A\leqslant B<\infty$ 使得函数$\psi(t)$ 的傅里叶变换$\hat{\psi}(\omega)$ 满足
+\begin{eqnarray}
+    A\leqslant\sum_{j\in\mathbb{Z}}\Bigl|\hat{\psi}(2^{-j}\omega)\Bigr|^{2}\leqslant B,\label{5-2-5}
+\end{eqnarray}
+则函数$\psi(t)$ 称为\textbf{二进小波}\index{erjinxiaobo@二进小波}\label{erjinxiaobo}(dyadic wavelet)。函数序列$\left\{W_{2^{i}}f\right\}_{j\in\mathbb{Z}}$ 称为函数$f(t)$ 的二进小波变换（dyadic wavelet transform, DWT）。式\eqref{5-2-5}被称为\textbf{稳定条件}\index{wendingtiaojian@稳定条件}\label{wendingtiaojian}，当$A=B$ 时，称为\textbf{最稳定条件}\index{zuiwendingtiaojian@最稳定条件}\label{zuiwendingtiaojian}。
+\end{definition}
+
+\begin{proposition}
+    设$\psi(t)$ 是二进小波，则它是一允许小波，且
+\begin{eqnarray}
+    \begin{aligned}
+ A\ln2\leqslant\int_{0}^{+\infty}\frac{\left|\hat{\psi}(\omega)\right|^{2}}{\omega}\,d\omega,\\\int_{0}^{+\infty}\frac{\left|\hat{\psi}(-\omega)\right|^{2}}{\omega}\,d\omega\leqslant B\mathrm{ln}2.
+\end{aligned}\label{5-2-6}
+\end{eqnarray}
+\end{proposition}
+\begin{proof}
+由于
+$$\int_{1}^{2}\frac{\left|\hat{\psi}(2^{-j}\omega)\right|^{2}}{\omega}\,d\omega=\int_{2^{-j}}^{2^{-j+1}}\frac{\left|\hat{\psi}(z)\right|^{2}}{z}\,dz=\int_{2^{-j}}^{2^{-j+1}}\frac{\left|\hat{\psi}(\omega)\right|^{2}}{\omega}\,d\omega, $$
+对式\eqref{5-2-5}两边同乘以$1/\omega$ 并在区间(1,2)上对$\omega$ 积分即得
+$$A\mathrm{ln}2\leqslant\int_{0}^{+\infty}\frac{\left|\hat{\psi}(\omega)\right|^{2}}{\omega}\,d\omega\leqslant B\mathrm{ln}2,$$
+同样，式\eqref{5-2-5}两边同乘以$-1/\omega$ 并在区间(-2,-1) 上对$\omega$ 积分即得
+$$A\mathrm{ln}2\leqslant\int_{0}^{+\infty}\frac{\left|\hat{\psi}(-\omega)\right|^{2}}{\omega}\,d\omega\leqslant B\mathrm{ln}2.$$
+由此证得式\eqref{5-2-6}成立。
+\end{proof}
+
+\begin{remark}
+关于信号或函数$f(t)\in L^{2}(\mathbb{R})$ 的重构，根据卷积性质，有
+$$\widehat{W_{2^j}f}(\omega)=\hat{f}(\omega)\hat{\psi}(2^j\omega),$$
+从而稳定条件式\eqref{5-2-5}等价于
+$$A\|f\|^{2}\leqslant\sum_{j\in\mathbb{Z}}\left\|W_{2^{j}}f\right\|^{2}\leqslant B\|f\|^{2}.$$
+其中， $\left\|f\right\|^2=\int_{-\infty}^{+\infty}\left|f(t)\right|^2\,dt$ 为$f(t)$ 的范数。因此，由框架理论可知离散二进小波$\left\{\psi_{2^j}(t)\right\}_{j\in\mathbb{Z}}$ 构成一框架，信号$f(t)$ 可以由二进小波变换系数$W_{2^j}f$ 重建。
+
+为了重构$f(t)$ ，由定理\ref{1-9}可知，需要寻找到离散二进小波$\left\{\psi_{2^j}(t)\right\}_{j\in\mathbb{Z}}$ 的对偶框架。类似地，这里我们需要再引入另一小波$\tilde{\psi}(t)$ ，即引入一个二进对偶小波。
+\end{remark}
+
+\begin{proposition}
+存在函数$\tilde\psi(t)$ 使得每一个$f(t)\in L^{2}(\mathbb{R})$ 都可展开为
+\begin{eqnarray}
+    f(t)=\sum_{j\in\mathbb{Z}}\int_{-\infty}^{+\infty}W_{2^{-j}}f(b)\Big(2^{j}\widetilde{\psi}(2^{j}t-b)\Big)\,db.\label{5-2-20}
+\end{eqnarray}
+        事实上，此时$\tilde{\psi}$满足
+\begin{eqnarray}
+    \hat{\tilde{\psi}}(\omega)=\frac{\hat{\psi}^{*}(\omega)}{\sum_{k\in\mathbb{Z}}\left|\hat{\psi}(2^{k}\omega)\right|^{2}},\label{5-2-18}
+\end{eqnarray}
+此时称小波$\tilde{\psi}(t)$ 为\textbf{重构小波}\index{chonggouxiaobo@重构小波}\label{chonggouxiaobo}，或者为 $\psi$的\textbf{二进对偶}\index{erjinduiou@二进对偶}\label{erjinduiou}。
+\end{proposition}
+\begin{proof}
+观察到
+$$
+\sum_{k\in\mathbb{Z}}\left|\hat{\psi}(2^{k}2^j\omega)\right|^{2}=\sum_{k\in\mathbb{Z}}\left|\hat{\psi}(2^{k}\omega)\right|^{2},
+$$
+于是在式\eqref{5-2-18}可得两边令 $\omega$取 $2^j\omega$后，同时乘上 $\hat\psi(2^j\omega)$，再对 $j$求和得
+$$\sum_{j\in\mathbb{Z}}\hat{\psi}(2^{j}\omega)\hat{\tilde{\psi}}(2^{j}\omega)=1.$$ 
+对任意$f(t)\in L^{2}(\mathbb{R})$ ，我们有
+\begin{eqnarray*}
+    \begin{aligned}
+&\sum_{j\in\mathbb{Z}}\int_{-\infty}^{+\infty}W_{2^{-j}}f(b)\Big(2^{j}\widetilde{\psi}(2^{j}t-b)\Big)\:\,db \\
+&=\sum_{j\in\mathbb{Z}}\frac{1}{2\:\pi}\int_{-\infty}^{+\infty}\hat{f}(\omega)\hat{\psi}(2^{-j}\omega)\hat{\tilde{\psi}}(2^{-j}\omega)\mathrm{e}^{\mathrm{i}\omega t}\,d\omega \\
+&=\frac{1}{2\:\pi}\int_{-\infty}^{+\infty}\hat{f}(\omega)\mathrm{e}^{\mathrm{i}\omega t}\,d\omega=f(t)
+\end{aligned}
+\end{eqnarray*}
+\end{proof}
+
+\begin{remark}
+    式\eqref{5-2-20}也可以写为
+\begin{eqnarray}
+    \begin{aligned}
+f(t)=\sum_{j\in\mathbb{Z}}(W_{2^{-j}}f)*\tilde{\psi
+}_{2^{-j}}=\sum_{j\in\mathbb{Z}}f*\psi_{2^{-j}}*\tilde{\psi}_{2^{-j}}.
+    \end{aligned}
+\end{eqnarray}
+\end{remark}
+
+
+\begin{proposition}
+    若函数$\tilde{\psi}(t)\in L^{2}(\mathbb{R})$ 为二进小波$\psi(t)$ 的二进对偶，则$\tilde{\psi}(t)$ 也是一个二进小波，且有
+$$\frac{1}{B}\leqslant\sum_{j\in\mathbb{Z}}\Bigl|\hat{\tilde{\psi}}(2^{-j}\omega)\Bigr|^{2}\leqslant\frac{1}{A}.$$
+\end{proposition}
+
+
+
+\section{小波系与小波集}
+下面我们给出一类定义更严格的小波，它不仅满足允许性条件和Parseval不等式，而且构成 $L^2$ 上的正交基。
+
+我们定义
+\begin{enumerate}
+    \item \textbf{平移算子}\index{pingyisuanzi@平移算子}\label{pingyisuanzi} $T_a:f(x)\mapsto g(x)=f(x-a)$；
+    \item \textbf{伸缩算子}\index{shensuosuanzi@伸缩算子}\label{shensuosuanzi} $D_a:f( x) \mapsto g(x)=| a| ^{\frac 12}f( ax)$, $( a\neq 0)$.
+\end{enumerate}
+并让 $\psi_{a,b}(t)=|a|^{-\frac12}\psi(\frac{t-b }{a})$. 
+对给定的$\psi\in L^2(\mathbb{R})$, 利用$T_a$ 和$D_{a}$ 可得函数族：
+$$\{\psi_{2^{-j},2^{-j}k}(x)| j,k\in\mathbb{Z}\}=\{2^{\frac{j}{2}}\psi(2^{j}x-k)| j,k\in\mathbb{Z}\}=\{D_{2^{j}}T_{k}\psi(x)| j,k\in\mathbb{Z}\}.$$
+
+\begin{definition}
+    给定$\psi\in L^2(\mathbb{R}),\left\{\psi_{2^{-j},2^{-j}k}(x)| j,k\in\mathbb{Z}\right\}$ 称为\textbf{小波系}\index{xiaoboxi@小波系}\label{xiaoboxi}或\textbf{仿射系}，相应地，$\psi$ 称为\textbf{生成子}\index{shengchengzi@生成子}\label{shengchengzi}。
+    如果$\{\psi_{2^{-j},2^{-j}k}(x)| j,k\in\mathbb{Z}\}$ 为$L^2(\mathbb{R})$ 上的标准正交基，则称$\left\{\psi_{2^{-j},2^{-j}k}(x)| j,k\in\mathbb{Z}\right\}$ 为$L^2(\mathbb{R})$ 上的\textbf{标准正交小波基}\index{biaozhunzhengjiaoxiaoboji@标准正交小波基}\label{biaozhunzhengjiaoxiaoboji}，相应地， $\psi$ 称为\textbf{母小波}\index{muxiaobo@母小波}\label{muxiaobo}，简称小波。
+\end{definition}
+
+\begin{remark}
+    之所以这么定义小波系，是因为我们常对小波变换采用二进离散化方法，详见离散小波变换一节。上述定义的小波也被称为\textbf{二进小波}。
+\end{remark}
+
+\begin{example}
+    设$\psi(x)=\chi_{[0,\frac12)}(x)-\chi_{[\frac12,1]}(x)$, 则容易证明，$\{\psi_{2^{-j},2^{-j}k}(x)\}_{j,k\in\mathbb{Z}}$ 为标准正交系（注意到supp $\psi=[0,1]$ 即可），同时也是$L^2(\mathbb{R})$ 的基. 因此 $\psi$ 是一个母小波，称为\textbf{Harr小波}\index{harrxiaobo@Harr小波}\label{harrxiaobo}。
+\end{example}
+
+\begin{example}
+设$\psi\in L^2(\mathbb{R})$ 且$\hat{\psi}(\xi)=\chi_{\mathbb{K}}(\xi)$, 其中$\mathbb{K}=[-2\pi,-\pi]\cup[\pi,2\pi]$, 则
+$\{\psi_{2^{-j},2^{-j}k}(x)\}_{j,k\in\mathbb{Z}}$ 为$L^2(\mathbb{R})$ 上的标准正交基， $\psi$ 称为\textbf{Shannon小波}\index{shannonxiaobo@Shannon小波}\label{shannonxiaobo}。容易看出，
+$$
+\psi(x)=\frac{\sin 2\pi x-\sin \pi x }{\pi x}.
+$$
+\end{example}
+
+% \input{shannon_wavelet.tex}
+\begin{figure}[!h] \centering
+    \includegraphics[height=8cm]{image/1.png}
+    \caption{Shannon小波时域图像}
+\end{figure}
+
+下面我们将给出函数成为小波的充要条件。
+
+\begin{theorem}[小波的刻画]\label{3.1.1}
+      设$\psi\in L^2(\mathbb{R})$ 且$\|\psi\|_2=1$, 那么$\psi$是小波当且仅当
+\begin{align}&\sum_{j\in\mathbb{Z}}|\hat{\psi}(2^{j}\xi)|^{2}=1,\quad\mathrm{a.~e.~}\xi\in\mathbb{R},\label{3.1}
+    \\&\sum_{j=0}^{+\infty}\hat{\psi}(2^{j}\xi)\hat{\psi}^*(2^{j}(\xi+2m\pi))=0,\quad\mathrm{a.e.~}\xi\in\mathbb{R},\quad m\in2\mathbb{Z}+1.\label{3.2}\end{align}
+\end{theorem}
+
+如果缺少假设$\|\psi\|_2=1$，等式\eqref{3.1}和\eqref{3.2}仅能刻画Parseval等式，即下面性质中的 (I) 或者 (II).
+\begin{theorem}
+      设$\psi\in L^2(\mathbb{R})$, 则下列三条等价：
+
+$(\mathrm{I})\forall f\in L^2(\mathbb{R}),\sum_{j,k\in\mathbb{Z}}|\langle f,\psi_{2^{-j},2^{-j}k}\rangle|^2=\|f\|_2^2;$
+
+(II) $\forall f\in L^2( \mathbb{R} )$ $, f= \sum _{j, k\in \mathbb{Z} }\langle f, \psi _{j, k}\rangle \psi _{j, k}$, 其中求和收敛是在$L^2(\mathbb{R})$ 意义下；
+
+(III) $\psi$ 满足式\eqref{3.1}和\eqref{3.2}.
+\end{theorem}
+
+此外，(I) 和 (II) 的等价性是一般的：
+\begin{lemma}
+    设$H$ 为 Hilbert 空间， $\{e_j\}_{j=1}^{+\infty}$ 是$H$ 的点列，那么下面两条等价：
+
+$(1)\forall f\in H,\|f\|^2=\sum_{j=1}^{+\infty}|\langle f,e_j\rangle|^2;$
+
+(2) $\forall f\in H$, $f= \sum _{j= 1}^{+ \infty }\langle f, e_j\rangle e_j$, 其中级数的求和在$H$中收敛。
+\end{lemma}
+\begin{proof}
+    见李登峰著《小波变换的数学理论》3.2节。
+\end{proof}
+
+
+\begin{corollary}
+    若$\psi$ 是小波，则
+    $$\int^{\infty}_0\frac{|\hat{\psi}(\xi)|^2}\xi d\xi=\ln2.$$
+\end{corollary}
+
+\begin{proof}
+    因为$\psi$ 是小波，所以由定理\ref{3.1.1}知，
+    $$\sum_{j\in\mathbb{Z}}|\hat{\psi}(2^j\xi)|^2=1,\quad\text{a. e.}\xi\in\mathbb{R},$$
+    从而
+    $$
+    \int_1^2\frac{\sum_{j\in\mathbb{Z}}|\hat{\psi}(2^j\xi)|^2}{\xi}d\xi=\ln2.
+    $$
+    注意到
+    $$\int_1^2\frac{\sum_{j\in\mathbb{Z}}|\hat{\psi}(2^j\xi)|^2}{\xi}d\xi=\int^{\infty}_0\frac{|\hat{\psi}(\xi)|^2}{\xi}d\xi,$$
+    就完成了证明。
+\end{proof}
+
+\begin{corollary}
+    若$\psi$ 是小波且$|\widehat{\psi}|$ 在0点处连续，则$\widehat{\psi}(0)=0.$
+\end{corollary}
+\begin{proof}
+    如果$\widehat{\psi}(0)=c\neq0$, 则存在$\varepsilon>0$ 使得对$\xi\in(0,\varepsilon),|\hat{\psi}(\xi)|\geqslant\frac12|c|$, 进而有
+    
+    $$\int^{\infty}_0\frac{|\hat{\psi}(\xi)|^2}{\xi}d\xi\geqslant\int^{\varepsilon}_0\frac{|c|^2}{4\xi}d\xi=+\infty.$$
+    
+    矛盾，证毕.
+\end{proof}
+\begin{corollary}
+    设$\psi$ 是小波且$\alpha(\xi)$ 是$\mathbb{R}$ 上以$2\pi$ 为周期的实值可测函数.若定义$\widetilde{\psi}:\widetilde{\psi}(\xi)=e^{i\alpha(\xi)}\widehat{\psi}(\xi)$, à.e. $\xi\in\mathbb{R}$, 则$\tilde{\psi}$ 也是一个小波。
+\end{corollary}
+
+\begin{definition}
+    设$K$是$\mathbb{R}$的有限测度子集，如果由$\widehat{\psi}(\xi)=\chi_{\mathbb{K}}(\xi)$ 定义的$\psi$ 是$L^2(\mathbb{R})$的小波，则称$\mathbb{K}$ 是\textbf{小波集}\index{xiaoboji@小波集}\label{xiaoboji}。
+\end{definition}
+
+首先我们给出$\psi(x)\in L^2(\mathbb{R})$ 的整数平移$\psi(x-k)(k\in\mathbb{Z})$ 是$L^2(\mathbb{R})$ 的标准正交系的条件：
+
+\begin{proposition}\label{3.2.1}
+    设$\psi\in L^2(\mathbb{R})$ 那么下面三个条件等价：
+
+(1) $\{ \psi ( x- k) | k\in \mathbb{Z} \}$ 是$L^2(\mathbb{R})$ 的标准正交系，即
+$$\langle\psi(\cdot-k),\psi(\cdot-l)\rangle=\delta_{k,l};$$
+
+(2)
+$$\frac{1}{2\pi}\int_{\mathbb{R}}|\hat{\psi}(\xi)|^2e^{-in\xi}\,d\xi=\delta_{n,0};$$
+
+(3)
+$$\sum_{k\in\mathbb{Z}}|\hat{\psi}(\xi+2k\pi)|^2=1,\quad\text{a.e.}\,\,\xi\in\mathbb{R}.$$
+\end{proposition}
+\begin{hint}
+         由$\psi(\xi)\in L^2(\mathbb{R})$ 可见 $|\hat{\psi}(\xi)|^2\in L^1(\mathbb{R})$, 所以
+$$\Psi(\xi):=\sum_{k\in\mathbb{Z}}|\hat{\psi}(\xi+2k\pi)|^2\in L^1([0,2\pi]).$$
+从而$\Psi(\xi)$ 的Fourier系数为
+$$\begin{aligned}
+\hat{\Psi}(n)& =\frac{1}{2\pi}\int^{2\pi}_0\Psi(\xi)e^{-in\xi}\,d\xi \\
+&=\frac1{2\pi}\sum_{k\in\mathbb{Z}}\int^{2\pi}_0|\hat{\psi}(\xi+2k\pi)|^2e^{-in\xi}\,d\xi \\
+&=\frac{1}{2\pi}\int_{\mathbb{R}}|\hat{\psi}(\xi)|^{2}e^{-in\xi}\,d\xi,
+\end{aligned}$$
+那么
+$$\begin{aligned}
+\Psi(\xi)& =\sum_{n\in\mathbb{Z}}\hat{\Psi}(n)e^{in\xi} \\
+&=\sum_{n\in\mathbb{Z}}\left[\frac{1}{2\pi}\int_{\mathbb{R}}|\hat{\psi}(t)|^{2}e^{-int}\,dt\right]e^{in\xi}.
+\end{aligned}$$
+由Parseval定理知，
+$$\langle\psi(\cdot-k),\psi(\cdot-l)\rangle=\frac{1}{2\pi}\int_{\mathbb{R}}|\hat{\psi}(\xi)|^{2}e^{-i(k-l)\xi}\,d\xi.$$
+结合以上式子易见欲证结论。 
+\end{hint}
+
+\begin{corollary}
+    设$g\in L^2(\mathbb{R})$ 且$\{g(x-k)| k\in\mathbb{Z}\}$ 为标准正交系，那么|supp $\hat{g}|\geqslant 2\pi$ 且等式成立当且仅当$|\hat{g}|=\chi_{\mathbb{K}}$, 其中$\mathbb{K}$ 为$\mathbb{R}$ 的可测子集且$|\mathbb{K}|=2\pi$.
+\end{corollary}
+\begin{proof}
+    因为$\|g\|^2=1$, 所以$\| \hat{g} \| ^2$ = $2\pi .$ 定理3.2.1告诉我们， $|\hat{g}(\xi)|\leqslant1$, a.e. $\xi\in\mathbb{R}$, 因此
+    $$|\mathrm{supp}\:\hat{g}|=\int_{\mathrm{supp}\:\hat{g}}\,d\xi\geqslant\int_{\mathrm{supp}\:\hat{g}}\left|\hat{g}(\xi)\right|^2\,d\xi=\|\hat{g}\|^2=2\pi.$$
+    若|supp $\hat{g}|=2\pi$ 且在正测度集$\mathbb{E}(\subset$supp $\hat{g})$ 上有$0<|\hat{g}(\xi)|<1$, 则
+    $$\begin{aligned}
+    2\pi=\|\hat{g}\|^{2}& =\int_{\mathrm{Supp~}\hat{g}}|\hat{g}(\xi)|^2\,d\xi   \\
+    &=\int_{\mathrm{Supp~}\tilde{g}-\mathbb{E}}|\hat{g}(\xi)|^{2}\,d\xi+\int_{\mathbb{E}}|\hat{g}(\xi)|^{2}\,d\xi  \\
+    &<|\mathrm{supp~}\hat{g}-\mathbb{E}|+|\mathbb{E}| \\
+    &=|\mathrm{supp~}\hat{g}| \\
+    &=2\pi,
+    \end{aligned}$$
+    矛盾.这表明在supp $\hat{g}$ 上$|\hat{g}(\xi)|=1$, 即$|\hat{g}(\xi)|=\chi\text{supp }_{\hat{g}}(\xi)$ ，反过来， $|\hat{g}|=\chi_{\mathbb{K}}$ 蕴涵$|\mathbb{K}|=|$supp $\hat{g}|=\|\hat{g}\|^2=2\pi.$ 证毕.
+\end{proof}
+
+根据该推论，由小波集生成的小波也称为\textbf{最小频域支集小波}。
+
+\begin{theorem}[小波集的刻画]\label{xiaobojidekehua}
+     设$\psi\in L^2(\mathbb{R})$ 且存在可测集$\mathbb{K}\subset\mathbb{R}$ 满足$\widehat{\psi}=\chi_{K}$, 则$K$是小波集当且仅当
+     \begin{eqnarray}
+        \sum_{j\in\mathbb{Z}}|\hat{\psi}(2^{j}\xi)|^{2}=1,\quad\mathrm{a.~e.~}\xi\in\mathbb{R},\label{3.1a}
+     \end{eqnarray}
+\begin{eqnarray}
+    \sum_{k\in\mathbb{Z}}|\hat{\psi}(\xi+2k\pi)|^2=1,\quad\text{a.e.}\,\,\xi\in\mathbb{R}.\label{3.18}
+\end{eqnarray}
+\end{theorem}
+\begin{proof}
+    $K$ 是小波集，所以$\psi$ 是小波，从而由定理\ref{3.1.1}知，式\eqref{3.1a}成立.因为$\{\psi(x-k)| k\in\mathbb{Z}\}$ 是标准正交的，所以命题\ref{3.2.1}表明式\eqref{3.18}成立.因此，根据定理\ref{3.1.1}，只需说明式\eqref{3.1a}和式\eqref{3.18}隐含式\eqref{3.2}. 事实上，若$2^j\xi\in$ supp $\widehat{\psi}$, 则$|\widehat{\psi}(2^j\xi)|=1$, 从而由式\eqref{3.18}知，
+$$\forall k\in\mathbb{Z},\quad k\neq0,\quad|\widehat{\psi}(2^j\xi+2k\pi)|=0.$$
+特别地，对$m\in2\mathbb{Z}+1,\widehat{\psi}(2^j(\xi+2m\pi))=0$. 因此式\eqref{3.2}成立. 证毕。
+\end{proof}
+
+\begin{remark}
+    如果$\psi:\widehat{\psi}=\chi_{K}$ 是小波且$\beta$ 是定义在$\mathbb{R}$ 上的实值可测函数，那么由$\widetilde{\psi}(\xi)=e^{i\beta(\xi)}\widehat{\psi}(\xi)$ 定义的$\tilde{\psi}$ 也是小波.特别，这里并不需要$\beta$ 是以$2\pi$ 为周期的函数
+\end{remark}
+
+\begin{corollary}
+    设可测集$\mathbb{K}\subset\mathbb{R}$ 满足$\widehat{\psi}=\chi_{\mathbb{K}}$, 则$\mathbb{K}$ 是小波集当且仅当：
+
+(1) $\{2^j\mathbb{K}| j\in\mathbb{Z}\}$ 是$\mathbb{R}$的一个剖分（几乎处处意义下）;
+
+(2) $\{\mathbb{K}+2l\pi| l\in\mathbb{Z}\}$ 是$\mathbb{R}$ 的一个剖分（几乎处处意义下）.
+\end{corollary}
+

@@ -1,0 +1,331 @@
+\chapter{连续时间变换的离散化}
+\section{离散Fourier变换}
+\subsection*{离散Fourier变换}
+\subsection*{快速Fourier变换}
+
+\subsection*{离散短时Fourier变换}
+
+
+\section{z变换}
+
+\section{离散Hilbert变换}
+
+\section{离散Gabor变换}
+
+ 2.4.2离散Gabor展开
+
+从上述讨论可以看出，连续Gabor展开中计算Gabor变换是一个复杂的问题。首先要求解双正交方程，得到窗函数对应的对偶函数，然后才能通过内积得到连续Gabor变换。但是对于一般窗函数而言，求解对偶函数比较困难，同时在实际应用中，信号的表示往往采用离散的形式，因此，人们在应用Gabor展开处理实际问题时，往往采用离散形式，即离散Gabor展开[59.60]
+
+ 1.周期信号的离散Gabor展开
+
+设周期离散时间信号$\tilde{s}(k)$ 的周期为$L$ ，则周期信号的离散Gabor展开的定义为
+
+$$\widetilde{s}(k)=\sum_{m=0}^{M-1}\sum_{n=0}^{N-1}\widetilde{c}_{m,n}\widetilde{h}(k-mT)\mathrm{e}^{\frac{\mathrm{i}2\pi\Omega}{L}nk}$$
+
+其中，Gabor系数$\tilde{c}_{m.n}$ 由短时傅里叶变换的采样获取，即
+$$\widetilde{c}_{m,n}=\sum_{k=0}^{L-1}\widetilde{s}(k)\widetilde{\gamma}^{*}(k-mT)\mathrm{e}^{\frac{-\mathrm{i}2\pi\Omega}{L}nk}$$
+
+其中， $T$ 和$Q$ 分别代表时域和频域的采样间隔（或采样周期）， $M$ 和$N$ 分别是时间采样点数和频率采样点，显然
+
+$$TM=\Omega N=L$$
+
+也就是说，信号的时间和频率周期$L$ 是时间网格的$M$ 倍和频率网格的$N$ 倍。注意，在周期离散Gabor展开中，信号$\tilde{s}(k)$ 、分析函数$\tilde{\gamma}(k)$ 以及重构函数$\tilde{h}(k)$ 都为周期函数，并且具有相同的周期$L$ ，窗函数$\tilde{h}(k)$ 能量归一化，即
+
+$$\sum_{k=0}^{L-1}\Bigl|\widetilde{h}(k)\Bigr|^{2}=1$$
+
+周期离散Gabor展开的Gabor采样格点如图2-9所示，为了重构原信号，通常要求时域采样间隔$T$ （时间网格）和频域的采样间隔$\Omega$ （频率网格）必须满足以下关系式
+
+$$a=\frac{L}{T\Omega}\geqslant1$$
+
+------------------------------------------------------------------
+
+其中， $a$ 称为过采样率，当$a=1$ 时称为临界采样，当$a>1$ 时称为过采样。临界采样意味着Gabor系数的数目与时频采样格点数相同，过采样意味着Gabor系数的数目大于时频采样格点数，这时表明Gabor展开具有冗余性。
+
+![](https://storage.simpletex.cn/view/fDniU40Yr3h2NA6KsLILuO7WvqLEo1O51)
+
+图2-9离散Gabor采样格点示意图
+
+若设$\Omega N=L$ ，则式（2-4-16）和式（2-4-17）可改写为
+
+$$\tilde{s}(k)=\sum_{m=0}^{M-1}\sum_{n=0}^{N-1}\tilde{c}_{m,n}\tilde{h}(k-mT)\mathrm{e}^{\frac{\mathrm{i}2\pi}{N}nk}$$
+
+$$\tilde{c}_{m,n}=\sum_{k=0}^{L-1}\tilde{s}(k)\tilde{\gamma}^{*}(k-mT)\mathrm{e}^{\frac{-\mathrm{i}2\pi}{N}nk}$$
+
+式（2-4-22）表明，Gabor系数具有周期性，即
+
+$$\widetilde{c}_{m,n}=\widetilde{c}_{m,n+lN}\:,\quad\forall l\in\mathbb{Z}$$
+
+若将$QN=L$ 代入式（2-4-20）可得
+
+$$a=\frac{N}{T}\geqslant1$$
+
+式（2-4-24）表明，为了信号的重构，时间采样间隔$T$ 必须小于或等于频带数。事实上，离散Gabor变换式（2-4-21）和Gabor展开式（2-4-22）也可看成$N$ 频带的数字滤波器系统。由于我们关心的是在给定$h(k)$ 以及采样间隔$T$ 和$\Omega$ 的情况下，如何计算相应的对偶函数$\gamma(k)$ ，因此，这里对离散Gabor变换和Gabor展开作数字滤波系统的解释不作详细介绍，感兴趣的读者可阅读参考文献[58]。
+
+将式（2-4-22）代入式（2-4-21）可得
+$$\tilde{s}(k)=\sum_{k^{\prime}=0}^{L-1}\tilde{s}(k^{\prime})\sum_{m=0}^{M-1}\sum_{n=0}^{N-1}\tilde{\gamma}^{*}(k^{\prime}-mT)\tilde{h}(k-mT)\mathrm{e}^{\frac{\mathrm{i}2\pi}{N}n(k-k^{\prime})}$$
+
+从式（2-4-25）可以看出，周期离散Gabor展开成立的充分必要条件为
+
+$$\sum_{m=0}^{M-1}\sum_{n=0}^{N-1}\tilde{\gamma}^{*}(k'-mT)\tilde{h}(k-mT)\mathrm{e}^{\frac{\mathrm{i}2\pi}{N}n(k-k')}=\delta(k-k')$$
+
+利用离散泊松求和公式可以证明，式（2-4-26）的充分必要条件可改写为
+
+------------------------------------------------------------------
+
+$$\sum_{k=0}^{L-1}\widetilde{h}(k+qN)\mathrm{e}^{\frac{-\mathrm{i}2\pi}{T}pk}\widetilde{\gamma}^{*}(k)=\frac{T}{N}\delta(p)\delta(q)\:,\quad0\leqslant p\leqslant T\:,\quad0\leqslant q\leqslant\Omega $$
+式（2-4-27）称为Wexler-Raz离散恒等式。若用矩阵形式表示，可写为
+
+$$H\gamma^{*}=\mu $$
+
+其中， $H$ 为$TQ\times L$ 阶矩阵，其元素大小为
+
+$$h_{pT+q,\:k}=\tilde{h}(k+qN)\mathrm{e}^{\frac{-\mathrm{i}2\pi}{T}pk}$$
+
+$\mu$ 为$T\Omega$ 大小的列向量$\mu=(T/N,0,0,\ldots)^{\mathrm{T}}$ 。因此，从式（2-4-28）可以看出，对偶函数$\gamma(k)$ 与线性方程组的解密切相关。
+
+在临界采样情况， $TQ=L$ ， $MN=L$ ， $H$ 为$L\times L$ 的方阵， $H$ 的逆矩阵$H^{-1}$ 存在，这时Gabor函数元之间是线性独立的且形成一组基，因此，对偶函数$\gamma(k)$ 是唯一的且与$h(k)$ 双正交。显然，在临界采样条件下，对周期为$L$ 的周期序列进行精确描述需要$L$ 个Gabor系数。同时，对于给定的$L$ ，由于满足$TQ=L$ 或$MN=L$ 的任何分解都是允许的，所以式（2-4-16）定义的离散Gabor展开一般不是唯一的。当过采样时， $TQ\leqslant L$ 时，式（2-4-28）将成为一欠定方程，其解不是唯一的，而是最小范数解$\gamma^{*}=H^{\mathrm{T}}(HH^{\mathrm{T}})\mu$ 。
+
+虽然式（2-4-28）给出如何求解对偶函数$\gamma(k)$ ，但是，从该式可以看出，对偶函数$\gamma(k)$ 是线性复方程组，因此，运算效率较低。为此，文献[59]、[60]提出了将复运算转换成实数运算的有效快速计算方法。
+
+首先对式（2-4-27）的两边作逆DFT变换，即
+$$\sum_{k=0}^{L-1}\widetilde{h}(k+qN)\widetilde{\gamma}^{*}(k)\frac{1}{T}\sum_{p=0}^{T-1}\mathrm{e}^{\frac{-\mathrm{i}2\pi}{T}p(k-k^{*})}=\frac{T}{N}\delta(q)\frac{1}{T}\sum_{p=0}^{T-1}\delta(p)\mathrm{e}^{\frac{-\mathrm{i}2\pi}{T}pk^{*}}$$
+
+其中， $0\leqslant p\leqslant T$ ， $0\leqslant q\leqslant\Omega$ 。由于
+
+$$\frac{1}{T}\sum_{p=0}^{T-1}\mathrm{e}^{\frac{-\mathrm{i}2\pi}{T}p(k-k)}=\delta(k-k'-lT)$$
+
+因此，式（2-4-30）就简化为$T$ 个子方程组，即
+
+$$\sum_{p=0}^{M-1}\widetilde{h}(k+pT+qN)\widetilde{\gamma}^{*}(k+pT)=\frac{1}{T}\delta(q)$$
+
+其中， $0\leqslant k\leqslant T$ ， $0\leqslant q\leqslant\Omega$ 。式（2-4-32）表明对偶函数$\gamma(k)$ 可由$T$ 个独立的实数线性方程组来计算，即
+$$H_{_k}\gamma_{_k}^{*}=\mu_{_k}$$
+
+其中， $H_{k}$ 为$Q\times M$ 阶的矩阵，其矩阵元为$h_{q,\:p}(k)=\widetilde{h}\left(k+pT+qN\right)$ ： $\gamma_{k}$ 为$M$ 维向量，其向量元素为$\gamma_{_p}(k)=\gamma(k+pT)$ ； $\mu_{k}$ 为$\Omega$ 大小的列向量$\mu_{k}=(T,0,0,\cdots)^{\mathrm{T}}$ 品
+
+------------------------------------------------------------------
+
+由于式（2-4-28）为$TQ\times L$ 维的线性复方程组，式（2-4-33）为$T$ 个$Q\times M$ 维的线性实数方程组，因此，利用式（2-4-33）可以大大提高运算效率，而且$\gamma_{k}$ 之间是互相独立的。因此，式（2-4-28）的最小范数解的计算可由计算互相独立的线性方程组（2-4-33）的最小范数解来实现。
+
+ 2.非周期信号的离散Gabor展开
+
+在周期离散Gabor展开中，强调了信号、分析函数和重构函数应具有相同的周期，然而在实际应用中，信号的长度往往较长，从而求解对偶函数的计算量非常大。为了克服这一不足，通常采用分段处理的方法来实现对信号的离散Gabor展开。
+
+设离散时间信号$s(k)$ 的长度为$L_{s}$ ，Gabor基函数$h(k)$ 和对偶函数$\gamma(k)$ 的长度为$L$ ，因此，可构造具有周期为$L_{0}=L_{s}+L-T$ 的如下周期序列
+
+$$\begin{aligned}&\tilde{s}(k)=\tilde{s}(k+jL_{0})=\begin{cases}0&\quad-(L-T)\leqslant k<0\\s(k)&\quad0\leqslant k<L_{s}\end{cases}\\&\tilde{h}(k)=\tilde{h}(k+jL_{0})=\begin{cases}h(k)&\quad0\leqslant k<L\\0&\quad L\leqslant k<(L_{0}-T)\end{cases}\\&\tilde{\gamma}(k)=\tilde{\gamma}(k+jL_{0})=\begin{cases}\gamma(k)&\quad0\leqslant k<L\\0&\quad L\leqslant k<(L_{0}-T)\end{cases}\end{aligned}$$
+
+其中， $j\in\mathbb{Z}$ 。因此，利用周期信号的离散Gabor展开关系式（2-4-16）和式（2-4-17） 有
+
+$$\begin{gathered}
+\tilde{c}_{m,n}=\sum_{k-T-L}^{L_{i}-1}\hat{s}(k)\tilde{\gamma}^{*}(k-mT)\mathrm{e}^{\frac{-\mathrm{i}2\pi}{N}nk} \\
+\hat{s}(k)=\sum_{m=m_{0}}^{M-1}\sum_{n=0}^{N-1}\tilde{c}_{m,n}\tilde{h}(k-mT)\mathrm{e}^{\frac{\mathrm{i}2\pi}{N}nk} 
+\end{gathered}$$
+
+其中， $m_{0}=(T-L)/T$ 。为了完全重构，时间采样间隔$T$ 必须小于或等于频带数$N$ ， 即过采样率$a=N/T\geqslant1$ ，时间采样的总点数则为大于或等于$L_0/T$ 的最小整数。
+
+若保持$L$ 为有限长，让$:L_s\to\infty$ ，则$L_0\to\infty$ ，由式（2-4-37）和式（2-4-38） 可直接获得无限长信号的Gabor展开，即
+
+$$\tilde{c}_{m,n}=\sum_{k=0}^{\infty}\hat{s}(k)\gamma^{*}(k-mT)\mathrm{e}^{\frac{-\mathrm{i}2\pi}{N}nk}$$
+
+$$\hat{s}(k)=\sum_{m=m_0}^{\infty}\sum_{n=0}^{N-1}\widetilde{c}_{m,n}h(k-mT)\mathrm{e}^{\frac{\mathrm{i}2\pi}{N}nk}$$
+
+关于对偶函数$\gamma(k)$ 的计算，可用周期Gabor展开的类似方法得
+$$H\gamma_0^{*}=\mu_0$$
+
+其中， $\gamma_{0}$ 为$L_0\times1$ 大小的向量， $\boldsymbol{\mu}_{0}=(T/N,0,0,\cdots)^{\mathrm{T}}$ ， $H$ 为$(TL_{0}/N)\times L_{0}$ 大小的
+
+------------------------------------------------------------------
+
+矩阵，即
+
+![](https://storage.simpletex.cn/view/fNyyFe84r7CxxhiDgE1LCQfgb5SsPfwCh)
+
+其中， $H_{j}$ 为$T\times N$ 大小的矩阵，其矩阵元大小为
+$$h_{p,\:k}(j)=h_{p,\:k}(q+l)\equiv\hat{h}\Big[(q+l)N+k\Big]\:\mathrm{e}^{\frac{-\mathrm{i}2\pi pk}{T}}$$
+
+由于$QN=L$ ，因此，当$j=(p+l)\geqslant Q$ 时， $h_{p,k}(j)=0$ ，即$H_{j}=\mathbf{0}$ 。为了使对偶函数$\gamma(k)$ 与$h(k)$ 具有相同的时间支撑区间，可令向量$\gamma_0$ 的最后$L_{s}-T$ 个元素为零，即
+$$\gamma_0=\begin{bmatrix}\gamma\\\mathbf{0}\end{bmatrix}$$
+
+其中，y为$L$ 维向量， $\mathbf{0} = ( 0, 0, \cdots , 0) ^{\mathrm{T} }$ 为$(L_s-T)$ 维向量。利用式（2-4-44)，式（2-4-41）可改写为
+$$\begin{bmatrix}H_{0}&H_{1}&\cdots&H_{\Delta N-1}\\H_{1}&\cdots&H_{\Delta N-1}&0\\\cdots&H_{\Delta N-1}&0&\cdots\\H_{\Delta N-1}&0&\cdots&0\\0&\cdots&0&H_{0}\\\cdots&&\cdots&\\0&H_{0}&\cdots&H_{\Delta N-2}\end{bmatrix}\gamma^{*}=H\mu^{*}=\mu $$
+
+若定义一辅助的周期序列
+
+$$\overline h(k)=\overline h(k+l(2L-N))=\begin{cases}h(k)&\quad0\leqslant k<L\\0&\quad L\leqslant k<2L-N\end{cases}$$
+
+因此，可用周期离散Gabor展开相同的方法确定矩阵$\overline{H}$ 的矩阵元大小，即
+
+$$\bar{h}_{pT+q,\:k}=\bar{h}(k+qN)\mathrm{e}^{\frac{-\mathrm{i}2\pi}{T}pk}$$
+
+这样，式（2-4-45）可改写为
+
+$$\sum_{k=0}^{L-1}\overline{h}(k+qN)\mathrm{e}^{\frac{-\mathrm{i}2\pi pk}{T}}\gamma^{*}(k)=\frac{T}{N}\delta(p)\delta(q)$$
+
+------------------------------------------------------------------
+
+其中， $0\leqslant p<T$ ， $0\leqslant q<2Q-1$ 。式（2-4-48）表明与信号长度无关，这样保证了对偶函数$\gamma(k)$ 和$h(k)$ 具有相同的时间支撑区间。由式（2-4-48）所定义的矩阵元构成的矩阵$\overline{H}$ 的阶数为$K\times L$ ，其中
+
+$$K=T(2\Omega^-\:1)=2L\frac{T}{N}\:T=\frac{2L}{a}\:T$$
+
+$a=N/T$ 为过采样率。因此，当$2L/a-T<L$ 时，即$a>2L/(L+T)$ 时，式（2-4-46为一不定方程组。
+
+值得注意的是，离散Gabor展开计算对偶函数的式（2-4-48）与周期离散Gabor展开计算对偶函数的式（2-4-27）基本相同，只是序列不同，其中序列$\tilde{h}(k)$ 直接由$h(k)$ 构成，而$\overline{h}(k)$ 则由窗函数$h(k)$ 按式（2-4-46）的方式补零构成。因此，周期离散Gabor展开所获得的结果可直接推广到离散Gabo 展开。例如，在周期离散Gabor展开中，式（2-4-33）中$H_{k}$ 的阶数为$(2\Omega-1)\times M$ ， $0\leqslant q<2Q-1$ ，因此，对离散Gabor展开，求对偶函数为$T$ 个$(2Q-1)\times M$ 线性独立实数方程组。
+
+总之，对于给定的窗函数h(i)( $0\leqslant i<L$ )，计算对偶函数的一般方法归纳如下
+$$H\gamma_{_k}^{*}=\mu_{_k}\:,\quad0\leqslant k<T$$
+
+其中， $H_{k}$ 为$\Delta n\times M$ 阶矩阵， $\Delta n=L_{a}/N$ ， $L_{a}$ 定义为
+
+$$L_a=\begin{cases}L&\text{周期}\\2L-N&\text{非周期}\end{cases}$$
+
+$H_{k}$ 的矩阵元定义为
+
+$$h_{k}(q,p)=\widetilde{a}(k+pT+qN)\:,\quad0\leqslant p<L/T\:,\quad0\leqslant q<L_{a}/N$$
+
+其中， $\tilde{a}(k)$ 为辅助周期函数。对于周期离散Gabor展开， $\tilde{a}(k)$ 满足
+$$\widetilde{a}(j+nL_{a})=h(j)\:,\quad n=0,\pm1,\pm2,\cdots,\quad L_{a}=L$$
+
+对于非周期离散Gabor展开， $\tilde{a}(k)$ 满足
+$$\widetilde{a}(j+nL_a)=\begin{cases}h(j)&\quad0\le j<L\\0&\quad L\le j<L_a\end{cases},\quad n=0,\pm1,\pm2,\cdots,\quad L_a=2L-N$$
+
+式（2-4-50）中的$\gamma_k$ 为$M$ 维向量，其向量元大小为
+$$\gamma_p(k)=\gamma(k+pT)$$
+
+$\mu_{k}$ 为$\Delta n$ 维向量$\mu_{k}=(T^{-1},0,0,\cdots)^{\mathrm{T}}$ 。因此根据不同的辅助函数$\tilde{a}(k)$ ，利用式（2-4-50）就可求得周期或非周期离散Gabor展开中的对偶函数。
+
+例 2-6计算归一化序列$h=\frac{1}{\sqrt{60}}(1,2,3,4,4,3,2,1)$ 的对偶函数，其中频带
+
+数$N=4$ ，时间采样间隔$T=2$ 。因此，系统过采样率$a=2$ ，对偶函数为$T=2$ 个式（2-4-50）所描述的独立线性方程组的求解，其中， $k=0,1$ ， $p=0,1,2,3$ 口
+
+------------------------------------------------------------------
+
+对于周期离散Gabor展开， $q=0,1$ ，有
+
+$$\begin{aligned}&\frac{1}{\sqrt{60}}\begin{bmatrix}1&3&4&2\\4&2&1&3\end{bmatrix}\begin{bmatrix}\gamma(0)\\\gamma(2)\\\gamma(4)\\\gamma(6)\end{bmatrix}=\begin{bmatrix}\frac{1}{4}\\0\end{bmatrix}\\&\frac{1}{\sqrt{60}}\begin{bmatrix}2&4&3&1\\3&1&2&4\end{bmatrix}\begin{bmatrix}\gamma(1)\\\gamma(3)\\\gamma(5)\\\gamma(7)\end{bmatrix}=\begin{bmatrix}\frac{1}{4}\\0\end{bmatrix}\end{aligned}$$
+
+因此，式（2-4-56）和式（2-4-57）的最小均方误差（LMS）解为最优对偶函数$\gamma_\mathrm{opt}$
+
+对于非周期离散Gabor展开， $q=0,1,2$ ，且辅助函数为
+
+$$\overline{\boldsymbol{h}}=\frac{1}{\sqrt{60}}(1,2,3,4,4,3,2,1,0,0,0,0)$$
+
+因此，当$k=0$ 时，有
+
+$$\frac{1}{\sqrt{60}}\begin{bmatrix}1&3&4&2\\4&2&0&0\\0&0&1&3\end{bmatrix}\begin{bmatrix}\gamma(0)\\\gamma(2)\\\gamma(4)\\\gamma(6)\end{bmatrix}=\begin{bmatrix}\frac{1}{4}\\0\\0\end{bmatrix}$$
+
+当$k=1$ 时，有
+
+$$\frac{1}{\sqrt{60}}\begin{bmatrix}2&4&3&1\\3&1&0&0\\0&0&2&4\end{bmatrix}\begin{bmatrix}\gamma(1)\\\gamma(3)\\\gamma(5)\\\gamma(7)\end{bmatrix}=\begin{bmatrix}\frac{1}{4}\\0\\0\end{bmatrix}$$
+
+因此，式（2-4-59）和式（2-4-60）的最小均方误差（LMS）解则为最优对偶函数： $r_{\mathrm{opt}}$
+
+ 2.5时频局部化与窗函数选取
+
+短时傅里叶变换，在传统傅里叶变换的基础上，利用窗函数实现了对信号的时频分析，为非平移信号的分析提供了较好的时频局部化特性。然而，在短时傅里叶变换中，时间分辨率、频率分辨率与窗函数的选取是否有关？其二，窗函数对应的窗口是不是越小越好？下面我们通过一实例来说明短时傅里叶变换的频率分辨率与窗函数的关系。
+
+
+\section{离散小波变换}
+对连续小波 $\psi_{a,b}(t)=|a|^{-\frac12}\psi(a^{-1}(t-b))$
+进行离散处理，最常用的离散方式是
+$$\begin{cases}a=a_0^m\\b=nb_0a_0^m\end{cases},\quad a_0>1\:,\quad b_0\neq0\:,\quad m,n\in\mathbb{Z}.$$
+这时连续小波函数$\psi_{a,b}(t)$ 即可写成离散小波函数
+$$\psi_{m,n}(t)=a_{0}^{-m/2}\psi\Big(a_{0}^{-m}t-b_{0}n\Big),$$
+我们记
+$$Wf_{m,n}=\langle f(t),\psi_{m,n}(t)\rangle=a_{0}^{-m/2}\int_{-\infty}^{+\infty}f(t)\psi^{*}(a_{0}^{-m}t-nb_{0})\,dt\:,\quad m,n\in\mathbb{Z}.$$
+
+\begin{remark}
+    
+由框架理论（见定义\ref{kuangjia}）可知，信号$f(t)$ 是否能由离散小波变换$Wf_{m,}$ 来重构，完全取决于离散小波族$\left\{\psi_{m,n}(t)\right\}_{m,n\in\mathbb{Z}}$ 是否能形成一个框架。只有当离散小波族$\left\{\psi_{m,n}(t)\right\}_{m,n\in\mathbb{Z}}$ 构成一紧框架或几乎紧框架，即
+$$A\|f\|^2\leqslant\sum_{m,n\in\mathbb{Z}}\Bigl|\langle f,\psi_{m,n}\rangle\Bigr|^2<B\|f\|^2,$$
+离散小波变换系数$Wf_{m,n}=\langle f,\psi_{m,n}\rangle$ 才能充分刻画函数$f(t)$ 的特征或信号的过程， 这时才能由离散小波变换$Wf_{m,n}=\langle f,\psi_{m,n}\rangle$ 重构$f(t)$ ，即
+$$f(t)=\frac{2}{A+B}\sum_{m,n\in\mathbb{Z}}\psi_{m,n}\langle f,\psi_{m,n}\rangle+R.$$
+其中， $R$ 称为误差项，满足$\|R\|\leqslant O(B/A-1)\|f\|$ 。当$B/A$ 趋于或等于1时，误差项$R$ 也就趋于或等于零。
+\end{remark}
+
+在上面的离散化方法中，令$a=2^{j}\,(j\in\mathbb{Z})$ ，即对尺度因子$a$ 按倍频程（octave）方式离散化，而平移因子仍为连续情况，这就是\textbf{二进（dyadic）离散方法}。我们令
+$$\psi_{_{2^{j}}}(t)=2^{-j/2}\psi\biggl(\frac{t}{2^{j}}\biggr)\:,\:j\in\mathbb{Z}$$
+$$W_{2^{j}}f=f*\psi_{2^{j}}(b)=\frac{1}{2^{j}}\int_{-\infty}^{+\infty}f(t)\psi^{*}\biggl(\frac{b-t}{2^{j}}\biggr)\,dt\:,\:j\in\mathbb{Z}$$
+这里采用卷积的形式，和之前的定义略有区别（相当于把$\psi(-t)$看成新的$\psi(t)$）。
+
+\begin{definition}
+    若存在两常数$0<A\leqslant B<\infty$ 使得函数$\psi(t)$ 的傅里叶变换$\hat{\psi}(\omega)$ 满足
+\begin{eqnarray}
+    A\leqslant\sum_{j\in\mathbb{Z}}\Bigl|\hat{\psi}(2^{-j}\omega)\Bigr|^{2}\leqslant B,\label{5-2-5}
+\end{eqnarray}
+则函数$\psi(t)$ 称为\textbf{二进小波}\index{erjinxiaobo@二进小波}\label{erjinxiaobo}(dyadic wavelet)。函数序列$\left\{W_{2^{i}}f\right\}_{j\in\mathbb{Z}}$ 称为函数$f(t)$ 的二进小波变换（dyadic wavelet transform, DWT）。式\eqref{5-2-5}被称为\textbf{稳定条件}\index{wendingtiaojian@稳定条件}\label{wendingtiaojian}，当$A=B$ 时，称为\textbf{最稳定条件}\index{zuiwendingtiaojian@最稳定条件}\label{zuiwendingtiaojian}。
+\end{definition}
+
+\begin{proposition}
+    设$\psi(t)$ 是二进小波，则它是一允许小波，且
+\begin{eqnarray}
+    \begin{aligned}
+ A\ln2\leqslant\int_{0}^{+\infty}\frac{\left|\hat{\psi}(\omega)\right|^{2}}{\omega}\,d\omega,\\\int_{0}^{+\infty}\frac{\left|\hat{\psi}(-\omega)\right|^{2}}{\omega}\,d\omega\leqslant B\mathrm{ln}2.
+\end{aligned}\label{5-2-6}
+\end{eqnarray}
+\end{proposition}
+\begin{proof}
+由于
+$$\int_{1}^{2}\frac{\left|\hat{\psi}(2^{-j}\omega)\right|^{2}}{\omega}\,d\omega=\int_{2^{-j}}^{2^{-j+1}}\frac{\left|\hat{\psi}(z)\right|^{2}}{z}\,dz=\int_{2^{-j}}^{2^{-j+1}}\frac{\left|\hat{\psi}(\omega)\right|^{2}}{\omega}\,d\omega, $$
+对式\eqref{5-2-5}两边同乘以$1/\omega$ 并在区间(1,2)上对$\omega$ 积分即得
+$$A\mathrm{ln}2\leqslant\int_{0}^{+\infty}\frac{\left|\hat{\psi}(\omega)\right|^{2}}{\omega}\,d\omega\leqslant B\mathrm{ln}2,$$
+同样，式\eqref{5-2-5}两边同乘以$-1/\omega$ 并在区间(-2,-1) 上对$\omega$ 积分即得
+$$A\mathrm{ln}2\leqslant\int_{0}^{+\infty}\frac{\left|\hat{\psi}(-\omega)\right|^{2}}{\omega}\,d\omega\leqslant B\mathrm{ln}2.$$
+由此证得式\eqref{5-2-6}成立。
+\end{proof}
+
+\begin{remark}
+关于信号或函数$f(t)\in L^{2}(\mathbb{R})$ 的重构，根据卷积性质，有
+$$\widehat{W_{2^j}f}(\omega)=\hat{f}(\omega)\hat{\psi}(2^j\omega),$$
+从而稳定条件式\eqref{5-2-5}等价于
+$$A\|f\|^{2}\leqslant\sum_{j\in\mathbb{Z}}\left\|W_{2^{j}}f\right\|^{2}\leqslant B\|f\|^{2}.$$
+其中， $\left\|f\right\|^2=\int_{-\infty}^{+\infty}\left|f(t)\right|^2\,dt$ 为$f(t)$ 的范数。因此，由框架理论可知离散二进小波$\left\{\psi_{2^j}(t)\right\}_{j\in\mathbb{Z}}$ 构成一框架，信号$f(t)$ 可以由二进小波变换系数$W_{2^j}f$ 重建。
+
+为了重构$f(t)$ ，由定理\ref{1-9}可知，需要寻找到离散二进小波$\left\{\psi_{2^j}(t)\right\}_{j\in\mathbb{Z}}$ 的对偶框架。类似地，这里我们需要再引入另一小波$\tilde{\psi}(t)$ ，即引入一个二进对偶小波。
+\end{remark}
+
+\begin{proposition}
+存在函数$\tilde\psi(t)$ 使得每一个$f(t)\in L^{2}(\mathbb{R})$ 都可展开为
+\begin{eqnarray}
+    f(t)=\sum_{j\in\mathbb{Z}}\int_{-\infty}^{+\infty}W_{2^{-j}}f(b)\Big(2^{j}\widetilde{\psi}(2^{j}t-b)\Big)\,db.\label{5-2-20}
+\end{eqnarray}
+        事实上，此时$\tilde{\psi}$满足
+\begin{eqnarray}
+    \hat{\tilde{\psi}}(\omega)=\frac{\hat{\psi}^{*}(\omega)}{\sum_{k\in\mathbb{Z}}\left|\hat{\psi}(2^{k}\omega)\right|^{2}},\label{5-2-18}
+\end{eqnarray}
+此时称小波$\tilde{\psi}(t)$ 为\textbf{重构小波}\index{chonggouxiaobo@重构小波}\label{chonggouxiaobo}，或者为 $\psi$的\textbf{二进对偶}\index{erjinduiou@二进对偶}\label{erjinduiou}。
+\end{proposition}
+\begin{proof}
+观察到
+$$
+\sum_{k\in\mathbb{Z}}\left|\hat{\psi}(2^{k}2^j\omega)\right|^{2}=\sum_{k\in\mathbb{Z}}\left|\hat{\psi}(2^{k}\omega)\right|^{2},
+$$
+于是在式\eqref{5-2-18}可得两边令 $\omega$取 $2^j\omega$后，同时乘上 $\hat\psi(2^j\omega)$，再对 $j$求和得
+$$\sum_{j\in\mathbb{Z}}\hat{\psi}(2^{j}\omega)\hat{\tilde{\psi}}(2^{j}\omega)=1.$$ 
+对任意$f(t)\in L^{2}(\mathbb{R})$ ，利用式\eqref{5-2-4}有
+\begin{eqnarray*}
+    \begin{aligned}
+&\sum_{j\in\mathbb{Z}}\int_{-\infty}^{+\infty}W_{2^{-j}}f(b)\Big(2^{j}\widetilde{\psi}(2^{j}t-b)\Big)\:\,db \\
+&=\sum_{j\in\mathbb{Z}}\frac{1}{2\:\pi}\int_{-\infty}^{+\infty}\hat{f}(\omega)\hat{\psi}(2^{-j}\omega)\hat{\tilde{\psi}}(2^{-j}\omega)\mathrm{e}^{\mathrm{i}\omega t}\,d\omega \\
+&=\frac{1}{2\:\pi}\int_{-\infty}^{+\infty}\hat{f}(\omega)\mathrm{e}^{\mathrm{i}\omega t}\,d\omega=f(t)
+\end{aligned}
+\end{eqnarray*}
+\end{proof}
+
+\begin{remark}
+    式\eqref{5-2-20}也可以写为
+\begin{eqnarray}
+    \begin{aligned}
+f(t)=\sum_{j\in\mathbb{Z}}(W_{2^{-j}}f)*\tilde{\psi
+}_{2^{-j}}=\sum_{j\in\mathbb{Z}}f*\psi_{2^{-j}}*\tilde{\psi}_{2^{-j}}.
+    \end{aligned}
+\end{eqnarray}
+\end{remark}
+
+
+\begin{proposition}
+    若函数$\tilde{\psi}(t)\in L^{2}(\mathbb{R})$ 为二进小波$\psi(t)$ 的二进对偶，则$\tilde{\psi}(t)$ 也是一个二进小波，且有
+$$\frac{1}{B}\leqslant\sum_{j\in\mathbb{Z}}\Bigl|\hat{\tilde{\psi}}(2^{-j}\omega)\Bigr|^{2}\leqslant\frac{1}{A}.$$
+\end{proposition}
+
+

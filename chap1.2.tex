@@ -1,0 +1,869 @@
+
+\chapter{Fourier变换理论}
+本章我们介绍$L^p\,(1\leq p\leq 2)$ 上的 $n$ 维 Fourier 变换理论，并简单介绍Fourier级数理论。作为应用，我们证明了工程中常用的采样定理。最后，我们补充介绍了Laplace变换，它是一维Fourier变换的推广。
+\section{伸展函数族与恒等逼近}
+本节介绍的结果可以推导出Fourier变换的反演公式等结论，同时本节的结果证明也
+需要利用Fourier变换的性质。按照证明的逻辑，本节应该穿插在Fourier变换一节中，
+但这样会让章节显得凌乱。
+\begin{definition}
+   记$S(n)=\frac{2\pi^{\frac{n+1}{2}}}{\Gamma(\frac{n+1}{2})}$为$n$维球面的面积，我们称
+   \begin{equation*}
+      P(x,\ee)=\frac{2}{S(n)}\frac{\ee}{(\ee^2+|x|^2)^\frac{n+1}{2}}=\frac{\Gamma(\frac{n+1}{2})}{\pi^{\frac{n+1}{2}}}\frac{\ee}{(\ee^2+|x|^2)^\frac{n+1}{2}}
+   .\end{equation*}
+   为\textbf{Possion核}\index{Poisson核@Possion核}\label{Poisson核}，称\begin{equation*}
+      W(x,\ee)=\frac{e^{-\frac{|x|^2}{4\ee}}}{(4\pi \ee)^{\frac{n }{2}}}
+   .\end{equation*}
+   为\textbf{Weierstrass核}\index{weierstrasshe@Weierstrass核}\label{weierstrasshe}。
+\end{definition}
+
+\begin{definition}
+   满足下面三条性质的函数族$\{K_\ee\}$称为\textbf{恒等逼近}\index{hengdengbijin@恒等逼近}\label{hengdengbijin}：
+   \begin{enumerate}
+      \item 一致可积：$\any \ee>0,\,\left\lVert K_\ee  \right\rVert _1\leq C<\infty$；
+      \item 积分相等：$\any \ee>0,\,\int_{\RN} K_\ee(x)\,dx=1$；
+      \item 积分集中于原点：对任一不包含原点的某一邻域的集合$E\subset \RN$，有
+      \begin{equation*}\lim_{\ee\to 0 }\int_{E}|K_\ee(x) |\,dx=0.\end{equation*}
+   \end{enumerate}
+   \end{definition}
+
+%下面我们常常会用到一种``使积分集中于某一点''的技巧。
+下面我们考虑一种特殊的恒等逼近。对于$\RN$上可积函数
+$\varphi$，考虑函数
+$$\varphi_\ee(x):=\frac{\varphi(\frac{x }{\ee})}{\ee^n},$$
+$\{\varphi_\ee\}$称为 $\varphi$的\bi{伸展函数族}{shenzhanhanshuzu}。$\varphi_\ee$在$\RN$上的积分与$\varphi$相等，
+但函数图像变得``高耸''，并且积分值集中到0附近。事实上，
+\begin{equation*}
+   \lim_{\ee  \to 0 } \int_{\mathbb{R}^{n}\backslash B_\delta(0) }\varphi_\ee (x)\,dx=0,\,\,\any \delta>0
+\end{equation*}
+容易料想，对于另一函数$f$，$(f*\varphi_\ee)(x)=\int_{\RN}f(t)\frac{\varphi(\frac{t-x }{\ee})}{\ee^n}\,dt$
+在$\ee\to 0$时应当很接近$f(x)\int_{\RN}\varphi(x)\,dx$.\,下面的一些命题也是基于这种观察。
+
+\begin{proposition}
+   \begin{enumerate}
+      \item $W(x,\ee)$和$P(x,\ee)$都是关于$x$径向对称，关于$|x|$单调递减的光滑函数。
+     \item $P(x,\ee)$ 是关于 $(x,\ee)$ 的调和函数；
+      \item $W(x,\ee^2)=W_\ee(x,1)=\frac{W(\frac{x}{\ee}),1 }{\ee^n},\,P(x,\ee)=P_\ee(x,1)=\frac{P(\frac{x }{\ee},1)}{\ee^n}$，之后我们可以将$P(x,1)$直接写为$P(x)$，而将$P(x,\ee)$直接写为$P_\ee(x)$；
+      \item  $\int_{\RN}W(x,\ee)\,dx=\int_{\RN}P(x,\ee)\,dx=1$；
+      \item 设$x$为$f\in L^p\,(1\leq p\leq \infty)$的Lebesgue点，则
+      \begin{equation*}\lim_{t\to 0}(f(x)*W(x,t))(x)=f(x),\,\,\,\lim_{t\to 0}(f*P_t)(x)=f(x).\end{equation*}
+      \item 设$f\in L^p \,(1\leq p<\infty)$，或者$f\in L^\infty\cap C_0$，那么
+      $\ee\to 0$时 \begin{equation*}
+         (f*P_\ee)(x)\xrightarrow{L^1}f(x),\quad (f(x)*W(x,\ee))(x)\xrightarrow{L^1}f(x)
+      .\end{equation*}
+   \end{enumerate}
+\end{proposition}
+\begin{proof}
+   (4)参考 \textit{Introduction of Fourier Analysis on Euclidean Spaces} \ -\ Elias\ M.\ Stein,\ Guido\ Weiss \,
+   P9；\\ (5)由命题\ref{juanjishoulian}可见；\\ (6)由命题\ref{juanjil1shoulian}可见。
+\end{proof}
+
+\begin{proposition}\label{Poissonheshifourierbianhuan}
+   $e^{-2\pi\ee|x|}$的Fourier变换为$P(\lambda,\ee)$，
+   $e^{-4\pi^2\ee|x|^2}$的Fourier变换为$W(\lambda,\ee)$.
+\end{proposition}
+\begin{proof}
+   见 \textit{Introduction of Fourier Analysis on Euclidean Spaces} \ -\ Elias\ M.\ Stein,\ Guido\ Weiss \,
+   P6-7.
+\end{proof}
+
+\begin{definition}
+   若$\Phi\in C_0,\,\Phi(0)=1$，我们将积分$\int_{\RN}\Phi(\ee x)f(x)\,dx$称为积分$\int_{\RN}f(x)\,dx$的\bi{$\Phi$-形式}{phixingshi}；
+   若极限$\lim_{\ee\to 0}\int_{\RN}\Phi(\ee x)f(x)\,dx $存在，我们称积分$\int_{\RN}f(x)\,dx$是\bi{$\Phi$-可和}{phikehe}的。
+   
+   
+   特别地，$\Phi(x)$为$e^{-|x|},\,e^{-|x|^2}$时的$\Phi$-可和，分别称为\textbf{Abel可和}\index{abelkehe@Abel可和}\label{abelkehe}和\textbf{Gauss可和}\index{gausskehe@Gauss可和}\label{gausskehe}。
+\end{definition}
+
+\begin{proposition}\label{145}
+   若$f,\Phi\in L^1$，设$\varphi=\hat{\Phi}$，$\varphi_\ee(x):=\frac{\varphi(\frac{x }{\ee})}{\ee^n}$，
+则积分$\int_{\mathbb{R}^{n}}\hat{f}(\lambda)e^{2\pi i\lambda \cdot x}\,d\lambda$的$\Phi$-形式
+\begin{equation*}
+   \int_{\mathbb{R}^{n}}\hat{f}(\lambda)e^{2\pi i\lambda \cdot x}\Phi(\ee \lambda)\,d\lambda  =(f*\widehat{\delta_\ee(\Phi)})(x)
+   =\int_{\mathbb{R}^{n}} f(\lambda)\varphi_\ee(x-\lambda)\,d\lambda = (f*\hat{\Phi}_\ee)(x).
+\end{equation*}
+特别地，取$\Phi(x)$分别为$e^{-2\pi \varepsilon |x|}$和$e^{-4\pi^2 \ee|x|^2}$，此时
+等式右边的$\hat{\Phi}_\ee$就是$P(\cdot,\ee)$和$W(\cdot,\ee)$.
+\end{proposition}
+
+\begin{proposition}\label{juanjil1shoulian}
+   设$\varphi\in L^1,\,\int_{\RN}\varphi(x) \,dx=1,\,f\in L^p\, (1\leq p<\infty)$，或者
+   $f\in L^\infty\cap C_0$，那么\begin{equation*}
+      \lim_{\ee\to 0}\normp{\left( f*\varphi_\ee \right) (x)-f(x)}{p}= \lim_{\ee\to 0}\normp{\left( f(x)*\frac{\varphi(\frac{x }{\ee})}{\ee^n}  \right) (x)-f(x)}{p}=0
+   .\end{equation*}
+   特别地，当$\varphi(x)=P(x,1)$或$W(x,1)$时，不难看出\begin{equation*}
+      \lim_{\ee\to 0}\normp{f*P_\ee(x)-f(x)}{p}= \lim_{\ee\to 0}\normp{\left( f(x)*W(x,\ee)  \right) (x)-f(x)}{p}=0
+   .\end{equation*}
+\end{proposition}
+\begin{proof}
+   由广义Minkowski不等式不难得出\begin{equation*}
+      \begin{aligned}
+         \normp{\left( f(x)*\frac{\varphi(\frac{x }{\ee})}{\ee^n} \right)(x) -f(x)}{p}&\leq \normp{ \int_{\RN}|f(x-t)-f(x)|\cdot \left|\frac{\varphi(\frac{t }{\ee})}{\ee^n}\right| \,dt }{p}\\ 
+         &=\normp{ \int_{\RN}|f(x-\ee t)-f(x)|\cdot \left|\varphi(t)\right| \,dt }{p}\\ 
+         &\leq \normp{ \normp{f(x-\ee t)-f(x)}{L^p_x} \left|\varphi(t)\right|}{1}
+      .\end{aligned}
+   .\end{equation*}
+   其中下标$L_x^p$表示取关于$x$的$L^p$范数。当$f\in L^p\, (1\leq p<\infty)$，根据平均连续性，我们有$\lim_{\ee\to 0} \normp{f(x-\ee t)-f(x)}{L^p_x} =0$，
+当$f\in L^\infty\cap C_0$，利用函数的连续性也可见$\lim_{\ee\to 0} \normp{f(x-\ee t)-f(x)}{L^p_x} =0$.\ 另一方面，
+$  \normp{f(x-\ee t)-f(x)}{L^p_x} \left|\varphi(t)\right|\leq 2\left\lVert f  \right\rVert _p |\varphi(t)|\in L^1$，
+根据Lebesgue控制收敛定理，积分与求极限可以交换顺序，从而不难得到欲证结论。
+\end{proof}
+
+\begin{corollary}
+   设$f\in L^p$，则存在一列具有紧支集的光滑函数$\{f_n\}$，使得$f_n\xrightarrow{L^p}f,\,f_n\xrightarrow{a.e.} f$.
+\end{corollary}
+\begin{hint}
+    取$f_k=(\chi_{|x|\leq k}f)*(\varphi_{1/k})$，其中$\varphi_{1/k}(x)=k^n\varphi(kx)$，且$\varphi(x)$为具有紧支集的光滑函数，在$\RN$积分为1.\  
+\end{hint}
+
+\begin{corollary}\label{148}
+   设$\Phi,\,\varphi:=\hat{\Phi}\in L^1,\,\left\lVert \varphi  \right\rVert _1=1$，则$\ee\to 0$时，积分$\int_{\RN}\hat{f}(\lambda)e^{2\pi i\lambda\cdot x}\,d\lambda$的$\Phi$-形式
+   $\int_{\RN}\hat{f}(\lambda)e^{2\pi i\lambda\cdot x}\Phi(\ee \lambda)\,d\lambda$在$L^1$意义下收敛到$f(x)$.
+\end{corollary}
+% \begin{hint}
+%    利用命题\,\ref{145}\,和命题\ref{juanjil1shoulian}.
+% \end{hint}
+% \begin{proof}
+%    利用Fourier变换的自伴性可见\begin{equation*}
+%       \int_{\RN}\hat{f}(\lambda)e^{i\lambda\cdot t}\Phi(\ee \lambda)\,d\lambda= \int_{\RN}f(\lambda)\left(e^{ix\cdot t}\Phi(\ee x)\right)^\wedge(\lambda)\,d\lambda=\int_{\RN}f(\lambda)\frac{\varphi(\frac{\lambda-t }{\ee})}{\ee^n}\,d\lambda
+%    .\end{equation*}
+%    根据命题\ref{juanjil1shoulian}容易看出，$\ee\to 0$时
+%    \begin{equation*}\int_{\RN}f(\lambda)\frac{\varphi(\frac{\lambda-t }{\ee})}{\ee^n}\,d\lambda=\left(f(\lambda)*\frac{\varphi(\frac{\lambda }{\ee})}{\ee^n}\right)(t)\xrightarrow{L^1}f(t).\end{equation*}
+%    \ 
+% \end{proof}
+
+\begin{proposition}\label{juanjishoulian}
+   设$\varphi\in L^1$，且$\varphi$的径向对称控制函数$\psi(x):=\operatorname{esssup}_{|t|\geq |x|} |\varphi(t)|\in L^1,\,f\in L^p\,(1\leq p\leq \infty)$，
+   则当$x$为$f$的Lebesgue点时，成立\begin{equation*}
+      \lim_{\ee\to 0}\left( f*\varphi_\ee \right) (x)= \lim_{\ee\to 0}\left( f(\cdot)*\frac{\varphi(\frac{\cdot }{\ee})}{\ee^n}  \right) (x)=f(x)\int_{\RN}\varphi(t)\,dt
+   .\end{equation*}
+   特别地，分别取
+   \begin{align*}\varphi(x)&=\widehat{e^{-2\pi|t|}}(x)=P(x,1)=\frac{\Gamma(\frac{n+1}{2})}{\pi^{\frac{n+1}{2}}}\frac{1}{(1+|x|^2)^\frac{n+1}{2}},\\ 
+      \varphi(x)&=\widehat{e^{-4\pi^2|t|^2}}(x)=W(x,1)=\frac{e^{-\frac{|x|^2}{4}}}{(4\pi)^{\frac{n }{2}}},\end{align*}
+   可见
+   ，只要$x$为$f$的Lebesgue点时，就有
+   \begin{equation*}
+      \lim_{\ee\to 0}(f(\cdot)*P(\cdot,\ee))(x)=f(x),\quad \lim_{\ee\to 0}(f(\cdot)*W(\cdot,\ee))(x)=f(x)
+   .\end{equation*}
+   而$f$在$\RN$中几乎处处是Lebesgue点，故上面结论几乎处处成立。
+\end{proposition}
+\begin{proof}
+   见\textit{Introduction of Fourier Analysis on Euclidean Spaces} \ -\ Elias\ M.\ Stein,\ Guido\ Weiss \,
+   P13-15.
+\end{proof}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{$L^p\,(1\leq p\leq 2)$空间上的Fourier变换}
+%在本节中，若无特别说明，测度空间都是$(\RN,\mathfrak{M},m)$.\ 
+% 本节从$L^1$上的Fourier变换出发，
+% 逐步给出$L^p$空间$(1\leq p\leq 2)$上的Fourier变换的定义和性质。
+\subsection{$L^1$上的Fourier变换}
+\begin{definition}
+   对于$f\in L^1$，称
+   \begin{equation*}
+      \mathcal{F}(f)(\lambda)=\hat{f}(\lambda)=\int_{\RN} f(x)e^{-2\pi i x\cdot \lambda}\,dx
+   \end{equation*}
+   或者
+   \begin{equation*}
+      \mathcal{F}(f)(\lambda)=\hat{f}(\lambda)=\int_{\RN} f(x)e^{-i x\cdot \lambda}\,dx
+   .\end{equation*}
+   为$f$的\textbf{Fourier变换}\index{fourierbianhuan@Fourier变换}\label{fourierbianhuan}，以及
+   \begin{equation*}
+      \check{f}(x):=\int_{\RN}f(\lambda)e^{2\pi i\lambda \cdot x} \, d \lambda
+   \end{equation*}
+   或者
+   \begin{equation*}
+      %\mathcal{F}^{-1}(f)(x)= 
+      \check{f}(x)=\int_{\RN}f(\lambda)e^{i\lambda \cdot x} \, \delta \lambda:=\int_{\RN}f(\lambda)e^{i\lambda \cdot x} \, d (2\pi)^{-n}\lambda
+   .\end{equation*}
+   为$f$的\textbf{Fourier逆变换}\index{fouriernibianhuan@Fourier逆变换}\label{fouriernibianhuan}。
+\end{definition}
+
+在后文中，我们通常采取前一种定义。
+% \begin{remark}
+%    这里的记号与某些参考书中不同。另一种定义方式是
+%    \begin{equation*}
+%       \mathcal{F}(f)(\lambda)=\hat{f}(\lambda)=\int_{\RN} f(x)e^{-2\pi i x\cdot \lambda}\,dx,\,      \check{f}(x)=\int_{\RN}f(\lambda)e^{2\pi i\lambda \cdot x} \, d \lambda
+%    .\end{equation*}
+% \end{remark}
+
+\begin{proposition}
+   \begin{enumerate}
+      \item $\mathcal{F}$为$L^1\to L^\infty$的有界线性算子；
+      \item 若$f\in L^1$，则$\hat{f}$一致连续；
+      \item \bi{Riemann-Lebesgue引理}{riemannlebesgueyinli}：\,若$f\in L^1$，则$$\hat{f}\in C_0:=\{f\in C(\RR^n)\,:\,\lim_{|x|\to\infty}f(x)= 0\}.$$
+   \end{enumerate}
+\end{proposition}
+\begin{proposition}
+   $f(x)=e^{-\pi|x|^2}$是第一种定义下Fourier变换的不动点。
+\end{proposition}
+
+\begin{property}\label{fourierbianhuandexingzhi}
+   （第一种定义）设$f,g\in L^1,\,h\in \RN,\,a\in \RR$，则
+   \begin{enumerate}
+      \item \textbf{平移性质}：$(\tau_hf)^\wedge =(f(x-h))^\wedge(\lambda)=e^{-2\pi ih\cdot \lambda}\hat{f}(\lambda) $；
+      \item \textbf{伸缩性质}：$(\delta_af)^\wedge=(f(ax))^\wedge(\lambda)=|a|^{-n}\hat{f}(\frac{\lambda}{a })=\hat{f}_a$，
+   特别地，$\widehat{\varphi_{\ee}}(\xi)=\hat{\varphi}(\ee \xi )$，其中$\varphi_{\ee}(x)=|\ee|^{-n }\varphi(\frac{x }{\ee })$；
+   \item \textbf{对称性质}：$\hat{f}(-\lambda)=\check{f}(\lambda)$；  
+   \item \textbf{共轭性质}（求共轭与求Fourier变换交换后，函数需要反射）： 
+$$\bar{\hat{f}}=\hat{\bar{\tilde{f}}},\,\bar{\check{f}}=\check{\bar{\tilde{f}}},$$
+即$\overline{\hat{f }(\lambda)}=(\overline{f (-x)})^\wedge(\lambda),\,\overline{\check{f }(x)}=(\overline{f (-\lambda)})^\vee(x)$.%$\overline{\mathcal{F}(f)(\lambda)}=\mathcal{F}(\overline{\tilde{f }})(\lambda),\,\mathrm{i.e.}\,\,\overline{\hat{f }(\lambda)}=(\overline{\tilde{f }(x)})^\wedge(\lambda)$. 
+   \item \textbf{乘多项式}（频域微分对应时域乘上$-2\pi ix$）：记$x=(x_1,\cdots,x_n),\,\lambda=(\lambda_1,\cdots,\lambda_n)$，则$x_kf(x)\in L^1$时$(-2\pi ix_kf(x))^\wedge(\lambda)= \frac{\partial \hat{f}(\lambda)}{\partial \lambda_k}$；
+      \item \textbf{微分性质}（时域微分对应频域乘上$2\pi i \lambda$）：$f$可微时，$\left( \frac{\partial f(x)}{\partial x_k} \right)^\wedge(\lambda)=2\pi i\lambda_k\hat{f}(\lambda) $；
+      \item \textbf{卷积性质}：$f*g\in L^1$，且(几乎处处有)：%$\hat{f},\,\hat{g},\,\hat{f}\hat{g}\in L^1$时有
+      $$\begin{aligned}
+         & (f*g)^\wedge=\hat{f}\hat{g},\quad &&(f*g)^\vee=\check{f}\check{g}, \\
+          &(fg)^\wedge=\hat{f}*\hat{g}, \quad &&(fg)^\vee=\check{f}*\check{g}
+       .\end{aligned}$$
+       【注】第二行公式成立时一般要求$\hat{f},\,\hat{g},\,\hat{f}\hat{g}\in L^1$，此时反演公式成立；
+      \item \textbf{自转置性}(self-transpose)：$\int_{\RN}\hat{f}(\lambda)g(\lambda)\,d\lambda=\int_{\RN}f(\lambda)\hat{g}(\lambda)\,d\lambda$；
+      \item \textbf{旋转性质}：设$A$为正交矩阵，$x$视为列向量，那么$(f(Ax))^\wedge(\lambda)=\hat{f}(A\lambda)$.\ 
+      设$\mathcal{O}$为使得$(\mathcal{O}(f))(x)=f(Ax)$的旋转算子，则$(\mathcal{O}(f))^\wedge=\mathcal{O }(\hat{f})$；
+     % \item 
+   \end{enumerate}
+\end{property}
+
+如果采用Fourier变换的第二种定义，则平移性质、对称性质、乘多项式、微分性质、卷积性质都要修改：
+
+\begin{property}(第二种定义的不同之处)\label{fourierbianhuandexingzhidierzhongdingyi}
+   设$f,g\in L^1,\,h\in \RN,\,a\in \RR$，则
+   \begin{enumerate}
+   \item \textbf{对称性质}：$\hat{f}(-\lambda)=(2\pi)^n\check{f}(\lambda)$； 
+   \item \textbf{乘多项式}（频域微分对应时域乘上$-ix$）：记$x=(x_1,\cdots,x_n),\,\lambda=(\lambda_1,\cdots,\lambda_n)$，则$x_kf(x)\in L^1$时$(-ix_kf(x))^\wedge(\lambda)= \frac{\partial \hat{f}(\lambda)}{\partial \lambda_k}$；
+      \item \textbf{微分性质}（时域微分对应频域乘上$i\lambda$）：$f$可微时，$\left( \frac{\partial f(x)}{\partial x_k} \right)^\wedge(\lambda)= i\lambda_k\hat{f}(\lambda) $；
+      \item \textbf{卷积性质}：$f*g\in L^1$，且(几乎处处有)：%$\hat{f},\,\hat{g},\,\hat{f}\hat{g}\in L^1$时有
+      $$\begin{aligned}
+         & (f*g)^\wedge=\hat{f}\hat{g},\quad &&(f*g)^\vee=(2\pi)^n \check{f}\check{g}, \\
+          &(2\pi)^n(fg)^\wedge=\hat{f}*\hat{g}, \quad &&(fg)^\vee=\check{f}*\check{g}
+       .\end{aligned}$$
+   \end{enumerate}
+\end{property}
+
+\begin{remark}
+   对向量$x=(x_1,\cdots,x_n),\,a=(a_1,\cdots,a_n)$，用$x^a$表示$x_1^{a_1}x_2^{a_2}\cdots x_n^{a_n}$.\ 
+(此时我们称$a$为\textbf{多重指标}\index{duochongzhibiao@多重指标}\label{duochongzhibiao}，
+更多性质详见附录\ref{duochongzhibiaodexingzhi})，我们可以将微分性质写成更一般的形式。
+设$x=(x_1,\cdots,x_n),a^i=(a^i_1,\cdots,a^i_n)\in \NN^n\,(i\in \NN)$，则一个多元多项式$P(x)=P(x_1,\cdots,x_n)$可以表示为
+\begin{equation*}
+   P(x)=\sum_{j=1}^{k}c_j x^{a^j}=\sum_{j=1}^{k}c_j \prod_{i=1}^{n}x_i^{a^j_i}
+.\end{equation*}
+那么第一种定义下的Fourier变换的微分性质、乘多项式性质分别可以写成
+\begin{equation*}
+   (P(\nabla)f(x))^\wedge(\lambda)=P(2\pi i\lambda)\hat{f}(\lambda),\quad (P(-2\pi i x)f(x))^\wedge(\lambda)=P(\nabla)\hat{f}(\lambda)
+.\end{equation*}
+\end{remark}
+%下面的定义和命题主要是为证明Fourier反演公式做准备。
+
+
+
+\begin{theorem}[Fourier反演公式]\label{fourierfanyangongshi}\index{fourierfanyangongshi@Fourier反演公式}
+    设$f,\,\hat{f}\in L^1$，则几乎处处有\begin{equation*}
+      f(x)=\int_{\RN}\hat{f}(\lambda)e^{2\pi i\lambda\cdot x}\,d \lambda
+    .\end{equation*} 
+\end{theorem}
+\begin{proof}
+   令$\Phi(x)=e^{-2\pi |x|}$，由命题\ref{Poissonheshifourierbianhuan}有$\hat{\Phi}(x)=P(x,1)$，由推论\ref{148}可见
+   \begin{equation*}
+      \int_{\RN}\hat{f}(\lambda)e^{2\pi i\lambda\cdot x}e^{-2\pi |\varepsilon| |x|}\,d\lambda=
+      \int_{\RN}\hat{f}(\lambda)e^{2\pi i\lambda\cdot x}\Phi(\ee \lambda)\,d\lambda \xrightarrow{L^1} f(x) \quad (\ee\to 0)
+   .\end{equation*}
+   注意到$L^1$收敛必有子列几乎处处收敛，设正数序列$\ee_n \to 0$使得
+   \begin{equation*}  \lim_{n\to\infty} \int_{\RN}\hat{f}(\lambda)e^{2\pi i\lambda\cdot x}e^{-2\pi \ee_n |\lambda|}\,d\lambda = f(x) \quad \mathrm{a.e.}\,\,.\end{equation*}
+    根据Lebesgue控制收敛定理，左边的极限可与积分换序，从而证毕。
+\end{proof}
+
+事实上，我们有进一步的结论：在$f$的Lebesgue点处，反演公式成立。这是命题\ref{juanjishoulian}(证明较为困难)的直接推论。
+
+\begin{corollary}
+   \begin{enumerate}
+      \item    对于$L^1$中Fourier变换可积的函数而言，
+      其Fouier逆变换就是Fourier变换作为线性算子的逆算子。
+      \item 若两可积函数的Fourier变换相等且可积，则它们几乎处处相等。
+      \item  若$\hat{f}=0 \,\,\,a.e.$，则$f=0\,\,\,a.e.\,$.
+   \end{enumerate}
+\end{corollary}
+
+
+\begin{proposition}\label{158}
+   若$f\in L^1,\,\hat{f}\geq 0,\,f$在0处连续，则$\hat{f}\in L^1$，从而$f(x)=\int_{\RN}\hat{f}(\lambda)e^{2\pi ix\cdot \lambda} \,d \lambda$.\ 
+   特别地，$f(0)=\left\lVert \hat{f } \right\rVert _1$.
+\end{proposition}
+\begin{proof}
+   设$\Phi(x)=e^{-2\pi |x|}$，由于连续点是Lebesgue点，由命题\,\ref{145}\,和\,\ref{juanjishoulian}\,可见
+   \begin{equation*}
+      \lim_{\ee \to 0}  \int_{\mathbb{R}^{n}}\hat{f}(\lambda)e^{-2\pi |\ee\lambda|}\,d\lambda=
+     \lim_{\ee \to 0}  \int_{\mathbb{R}^{n}}\hat{f}(\lambda)e^{2\pi i\lambda \cdot 0}\Phi(\ee \lambda)\,d\lambda % =(f*\widehat{\delta_\ee(\Phi)})(x)
+      %=\int_{\mathbb{R}^{n}} f(\lambda)\varphi_\ee(x-\lambda)\,d\lambda 
+      =  \lim_{\ee \to 0}(f*\hat{\Phi}_\ee)(0)=f(0)
+   .\end{equation*}
+   另一方面，由于$\hat{f}\geq 0$，由单调收敛定理可见
+   \begin{equation*}
+      \lim_{\ee \to 0}  \int_{\mathbb{R}^{n}}\hat{f}(\lambda)e^{-2\pi |\ee\lambda|}\,d\lambda=
+      \int_{\mathbb{R}^{n}} \lim_{\ee \to 0} \hat{f}(\lambda)e^{-2\pi |\ee\lambda|}\,d\lambda = \left\| \hat{f} \right\|_1,
+   \end{equation*}
+   故$\hat{f}\in L^1$，从而反演公式成立。
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \section{$L^p\,(1\leq p\leq 2)$空间上的Fourier变换}
+\subsection{$L^2$上的Fourier变换}
+下面我们介绍$L^2$空间上的Fourier变换。
+首先我们指出，$f\in L^1$是平方可积函数时，$\hat{f}$也平方可积。
+\begin{theorem}[Plancherel定理]\label{planchereldingli}\index{planchereldingli@Plancherel定理}
+   若$f_1\in L^1\cap L^2$，则\begin{equation*}
+      \left\lVert \hat{f}  \right\rVert _2=\left\lVert f \right\rVert _2
+   .\end{equation*} 
+\end{theorem}
+\begin{proof}
+   设$h=f*\bar{\tilde{f}}$，其中$\tilde{f}(x):=f(-x)$.\,那么$\hat{h}=\hat{f}\hat{\bar{\tilde{f}}}=|f|^2\geq 0$. 
+   易证$h$在原点连续，由命题\,\ref{158}\,知
+$
+     \left\| f \right\|_2^2=  (f*\bar{\tilde{f}})(0)=h(0)=\int_{\mathbb{R}^{n}}\hat{h}(\lambda)\,d\lambda=\| \hat{f} \|_2 ^2.
+     $
+\end{proof}
+
+对于$f\in L^2$，容易证明$f_k=\chi_{\{|x|\leq k\}}f\in L^1,\,f_k\xrightarrow{L^2}f$，故$\overline{L^1\cap L^2}=L^2$，
+据此可以给出下面的定义：
+\begin{definition}
+   设$f\in L^2,\,\{f_n\}\subset L^1\cap L^2,\, f_n\xrightarrow{L^2}f \quad(n\to\infty)$，定义
+   \begin{equation*}
+      \mathcal{F}(f)(\lambda):=\hat{f}(\lambda)\ \sothat\, \hat{f_n}(\lambda)\xrightarrow{L^2}\hat{f}(\lambda)
+   .\end{equation*}
+   这里$f_n$可取$\chi_{\{|x|\leq n\}}f$.
+\end{definition}
+
+%注意$L^2$收敛必有子列几乎处处收敛，故可不妨设$\hat{f}(\lambda)=\lim_{n \to \infty} \hat{f_n }(\lambda)$.
+这里我们并未给出Fourier逆变换的定义，事实上$L^2$中函数$f$的Fourier逆变换也可以定义为
+$L^1\cap L^2$中函数$f_n\,(=\chi_{\{|x|\leq n\}}f\xrightarrow{L^2}f)$的Fourier逆变换的$L^2$极限，该定义与Fourier变换作为线性算子的逆算子定义相容
+(即反演公式成立).
+
+\begin{property}\label{fourierbianhuandexingzhi2}
+   设$f\in L^2,\,h\in \RN,\,a\in \RR$，则
+   \begin{enumerate}
+      \item 性质\,\ref{fourierbianhuandexingzhi}\,中的结论大都可以沿用；
+      % \item 平移性质：$(\tau_hf)^\wedge =(f(x-h))^\wedge(\lambda)=e^{-ih\cdot \lambda}\hat{f}(\lambda) $；
+      % \item 伸缩性质：$(\delta_af)^\wedge=(f(ax))^\wedge(\lambda)=a^{-n}\hat{f}(\frac{\lambda}{a })$；
+      % 特别地，$\widehat{\varphi_{\ee}}(\xi)=\hat{\varphi}(\ee \xi )$，其中$\varphi_{\ee}(x)=\ee^{-n }\varphi(\frac{x }{\ee })$；
+      %   \item 乘多项式：记$x=(x_1,\cdots,x_n),\,\lambda=(\lambda_1,\cdots,\lambda_n)$，当$x_kf(x)\in L^2$，有$(x_kf(x))^\wedge(\lambda)=i \frac{\partial \hat{f}(\lambda)}{\partial \lambda_k}$；
+   %   \item 微分性质：$\left( \frac{\partial f(x)}{\partial x_k} \right)^\wedge(\lambda)=i\lambda_k\hat{f}(\lambda) $；
+   % \item 自转置性(self-transpose)：$\int_{\RN}\mathcal{F}(f)(\lambda)g(\lambda)\,d\lambda=\int_{\RN}f(\lambda)\mathcal{F}(g)(\lambda)\,d\lambda$；
+   %    \item 卷积性质：设$g\in L^1$，则$f*g\in L^2$\,(Minkowski不等式)，且
+   %    %$(f*g)^\wedge(\lambda)=\hat{f}(\lambda)\hat{g}(\lambda)$；
+   % %   \item 旋转性质：设$A$为正交矩阵，$x$视为列向量，那么$(f(Ax))^\wedge(\lambda)=\hat{f}(A\lambda)$.
+   % $$\begin{aligned}
+   %    & (f*g)^\wedge=\hat{f}\hat{g}\quad &&(f*g)^\vee=(2\pi)^n\check{f}\check{g} \\
+   %     &(fg)^\wedge=(2\pi)^{-n}\hat{f}*\hat{g} \quad &&(fg)^\vee=\check{f}*\check{g}
+   %  .\end{aligned}$$
+   \item \textbf{(Plancherel定理)}\,\index{planchereldingli@Plancherel定理}\,$\hat{f}\in L^2$，且$      \left\lVert \hat{f}  \right\rVert _2=\left\lVert f  \right\rVert _2$；
+   \item $\mathcal{F}:L^2\to L^2$是线性同构（酉算子）、拓扑同胚；
+   \item \textbf{(Parseval恒等式)}\index{parsevalhengdengshi@Parseval恒等式}\, $\any f,g\in L^2,\,\int_{\RN}\hat{f}(\lambda)\overline{\hat{g}(\lambda)}\,d\lambda=\int_{\RN}f(x)\overline{g(x)}\,dx$；
+   \item 平方可积函数的Fourier逆变换$\mathcal{F}^{-1}(f(\lambda))(x)$是
+   $h_k=\int_{\RN}\chi_{\{|\lambda|\leq k\}}f(\lambda)\cdot e^{2\pi ix\cdot \lambda}\,d  \lambda$的$L^2$极限；
+   % \item 对称性质：$\mathcal{F}^{-1}(f(\lambda))(x)=(2\pi)^{-n}\hat{f}(\lambda)(-x)$；
+% \item  共轭性质：$\overline{\hat{f }(\lambda)}=(\overline{f (-x)})^\wedge(\lambda),\,\overline{\check{f }(x)}=(\overline{f (-\lambda)})^\vee(x)$.
+\end{enumerate}
+\end{property}
+\begin{hint}
+   %(4)：$(f*g)^\wedge$是\begin{equation*}h_n(\lambda)=\int_{|x|\leq n}(f*g)(x)e^{-ix\lambda}\,dx=\int_{|x|\leq n}f(x)e^{-ix\lambda}\,dx\int_{|t|\leq n}g(t)e^{-it\lambda}\,dt.\end{equation*}的$L^2$极限，
+%注意到$\int_{|t|\leq n}g(t)e^{-it\lambda}\,dt\to \hat{g}(\lambda)$，故$h_n$的$L^2$极限就是$\int_{|x|\leq n}(f*g)(x)e^{-ix\lambda}\,dx=\int_{|x|\leq n}f(x)e^{-ix\lambda}\,dx$的$L^2$极限乘上$\hat{g}$.
+   % (4)：设$f_n=\chi_{\{|x|\leq n\}}f$，根据定理\ref{planchereldingli}有\begin{equation*}\left\lVert f  \right\rVert _2=\lim_{n \to \infty} \left\lVert f_n  \right\rVert _2=\lim_{n \to \infty} (2\pi)^\frac{n }{2} \left\lVert \hat{f_n } \right\rVert _2= (2\pi)^\frac{n }{2}\left\lVert \hat{f } \right\rVert _2 .\end{equation*}
+(3)：由(2)易见$\mathcal{F}$是单射，并且值域是闭子空间。若$\mathcal{F}(L^2)\subsetneq L^2$，由于$L^2$是Hilbert空间，
+   %根据Hahn-Banach定理，设$F\in (L^2)^{*},\,F|_{\mathcal{F}(L^2)}=0,\,g\in L^2-\mathcal{F}(L^2),\, F(g)\ne 0$
+   设$0\ne g\in \mathcal{F}(L^2)^\perp$，则
+   $\any f\in L^2,\,0=\int_{\RN}\hat{f}(x)g(x)\,dx=\int_{\RN}\hat{g}(x)f(x)\,dx$，故$\hat{g}=0$，
+   从而$g=0$，矛盾，这说明$\mathcal{F}$是双射。由(2)易见$\mathcal{F},\,\mathcal{F}^{-1}$的连续性。\\
+   (4)：考虑内积$\left\langle f  , g  \right\rangle=\int_{\RN}f(x)\overline{g(x)}\,dx$，根据极化恒等式可见， $ \left\langle \mathcal{F}(f),\mathcal{F }(g) \right\rangle$等于
+   \begin{equation*}
+      \begin{aligned}
+        &\frac{1}{4}\left( \left\lVert \mathcal{F}(f+g) \right\rVert ^2_2 -\left\lVert \mathcal{F}(f-g)  \right\rVert ^2_2  \right) +\frac{i }{4}\left( \left\lVert \mathcal{F}(f+ig)  \right\rVert ^2_2 -\left\lVert \mathcal{F}(f-ig) \right\rVert ^2_2 \right) \\ 
+         &=\left(\frac{1}{4}\left( \left\lVert f+g  \right\rVert ^2_2 -\left\lVert f-g  \right\rVert ^2_2  \right) +\frac{i }{4}\left( \left\lVert f+ig  \right\rVert ^2_2 -\left\lVert f-ig \right\rVert ^2_2 \right)   \right)= \left\langle f  , g  \right\rangle
+      .\end{aligned}
+   \end{equation*}
+\end{hint}
+
+% \begin{remark}
+% %    根据定理\ref{planchereldingli}，设$f_n\in L^1\cap L^2,\,f_n\xrightarrow{L^2} f\in L^2$，则$\hat{f_n}$是平方可积的，故其$L^2$极限$\hat{f}$也平方可积。
+% %    这说明上面定义的$\mathcal{F}$给出了
+% % $L^2\to L^2$的一个映射。
+% % 事实上$\mathcal{F}$还是同构。由于
+% ，
+% 故
+% \end{remark}
+% 由命题\ref{fourierbianhuandexingzhi2}的(6)直接可见：
+% \begin{theorem}[Fourier反演公式]\label{fourierfanyangongshi2}\index{fourierfanyangongshi@Fourier反演公式}
+%      若$f\in L^2$，则$\hat{f}\in L^2,\,(\hat{f})^{\vee}=f$.
+% \end{theorem}
+\begin{corollary}
+   函数$f,g\in L^2$的Fourier变换几乎处处相等，则$f,g$几乎处处相等。
+\end{corollary}
+
+\begin{theorem}[Paley-Wiener定理]\label{paleywienerdingli}\index{paleywienerdingli@Paley-Wiener定理}
+    若函数 \(f(x)\) 在 \(\mathbb{R}^n\) 上具有紧支集，则其 Fourier 变换 \(\hat{f}(\lambda)\) 可解析延拓为整个复空间 \(\mathbb{C}^n\) 上的整函数，且满足以下指数型增长条件：存在常数 \(C, T > 0\) 使得
+\[
+|\hat{f}(z)| \leq C e^{T |\operatorname{Im} z|}, \quad \forall z \in \mathbb{C}^n,
+\]
+其中 \(|\operatorname{Im} z|\) 表示虚部向量的欧几里得范数。
+\end{theorem}
+
+\begin{proposition}\label{1-6-15}
+   一个函数和它的Fourier变换都具有紧支集，则该函数必为零。
+\end{proposition}
+\begin{proof}
+   根据Paley-Wiener定理，Fourier变换将具有紧支集的函数映射为整函数。若该整函数在$\mathbb{R}^{n}$上有紧支集，根据零点孤立性定理，该整函数必为零。
+   由Fourier反演公式可见，原函数也必为零。
+\end{proof}
+
+\subsection{$L^p\,(1\leq p\leq 2)$上的Fourier变换}
+
+最后介绍一般的$L^p\,(1\leq p\leq 2)$空间上的Fourier变换。
+
+\begin{definition}
+   任给$f\in L^p\,(1\leq p\leq 2)$，可见$f\chi_{|f|>1}\in L^1,\,f\chi_{|f|\leq 1}\in L^2$，故
+$L^p\subset L^1+L^2$.\ 那么我们可以定义
+$$ \hat{f}=\hat{f_1}+\hat{f_2},$$
+其中$f=f_1+f_2,\,f_1\in L^1,\,f_2\in L^2$.\, 
+这里$f$的分解方式有无数种，但最终得到的$\hat{f}$都是相同的。
+\end{definition}
+
+在该定义下我们可以得到$\mathcal{F}:f\mapsto \hat{f}$是$(p,p^{'})$型的线性算子：
+\begin{theorem}[Hausdorff-Young定理]\label{hausdorffyoungdingli}\index{hausdorffyoungdingli@Hausdorff-Young定理}
+     设$1\leq p\leq 2,\,f\in L^p,\,\frac{1}{p^{'}}+\frac{1}{p}=1$，那么\begin{equation*}
+      \mathcal{F}(f)=\hat{f}\in L^{p^{'}},\,\left\lVert \hat{f } \right\rVert _{p^{'}}\lesssim \left\lVert f  \right\rVert _p
+     .\end{equation*}
+\end{theorem}
+\begin{proof}
+   $p=1$时$\left\lVert \mathcal{F}(f) \right\rVert _{\infty} \leq \left\lVert f  \right\rVert _1$，
+   $p=2$时$\left\lVert \mathcal{F }(f)  \right\rVert _2=\left\lVert f  \right\rVert _2$，
+   故$\mathcal{F}$是$(1,\infty),\,(2,2)$型算子，由Riesz-Thorin插值定理，
+   $\mathcal{F}$是$(p,p^{'})$型算子(因为$\frac{1}{p}=\frac{2p^{-1}-1}{1}+\frac{2-2p^{-1}}{2},\,\frac{1}{p^{'}}=\frac{2p^{-1}-1}{\infty}+\frac{2-2p^{-1}}{2}$)，
+   并且$\left\lVert \hat{f } \right\rVert _{p^{'}}\leq \left\lVert f  \right\rVert _p$.
+\end{proof}
+
+\section{环面上的Fourier变换}
+本节只做结论的罗列，证明过程详见\booka Chap 3-4.
+
+\begin{definition}
+   称
+$$
+    \mathbb{T}^n = \mathbb{R}^n / \mathbb{Z}^n
+    $$
+    为$n$维\textbf{环面}\index{huanmian@环面}\label{huanmian}。
+\end{definition}
+1维环面就是一个圆周（可看成$[0,1]$两端粘合），2维环面就是甜甜圈的表面。
+
+
+定义在n维环面 $\mathbb{T}^n$ 上的函数 $f: \mathbb{T}^n \to \mathbb{C}$，可以被等价地看作是定义在 $\mathbb{R}^n$ 上的函数 $F: \mathbb{R}^n \to \mathbb{C}$，并且这个函数在每个坐标方向上都以 $1$ 为周期:
+$$F(x_1, \dots, x_j + 1, \dots, x_n) = F(x_1, \dots, x_n) \quad \forall j=1, \dots, n.$$
+
+\begin{definition}
+   函数 $f$ 在 $T^n$ 上的积分定义为 
+$$\int_{\mathbb{T}^n} f(x) dx = \int_{[0, 1]^n} f(x) dx.$$
+\end{definition}
+
+相应地，我们可以定义$L^p(\mathbb{T}^n)$ 空间 $(1 \leq p < \infty)$及其范数：
+  $$
+  \|f\|_{L^p} = \left( \int_{\mathbb{T}^n} |f(x)|^p  dx \right)^{1/p} < \infty.
+  $$
+
+\begin{remark}
+   对于一个在环面 $\mathbb{T}^n$ 上的可积函数 $f \in L^1(\mathbb{T}^n)$，其Fourier变换的结果是一系列离散的\textbf{Fourier系数}，而不是一个连续的函数。对于每个频率 $k \in \mathbb{Z}^n$，对应的Fourier系数 $\hat{f}(k)$ 定义为：
+$$\hat{f}(k) = \int_{\mathbb{T}^n} f(x) e^{-2\pi i k \cdot x} dx.$$
+下面的表达式称为函数 $f$ 的 \textbf{Fourier级数}\index{fourierjishu@Fourier级数}\label{fourierjishu}：
+$$
+S[f](x) = \sum_{k \in \mathbb{Z}^n} \hat{f}(k) e^{2\pi i k \cdot x}
+$$
+\end{remark}
+
+\begin{remark}
+   完全类似地，我们可以证明Fourier系数（环面上Fourier变换）的线性性质、平移性质、微分性质等。
+\end{remark}
+
+\begin{proposition}[卷积性质]
+   两个函数 $f, g \in L^1(\mathbb{T}^n)$ 的 卷积 定义为：
+$$
+(f * g)(x) = \int_{[0,1]^n} f(y) g(x - y)  dy,
+$$
+对 $f, g \in L^1(\mathbb{T}^n)$，有：
+$$
+\widehat{(f * g)}(k) = \hat{f}(k) \hat{g}(k).
+$$
+\end{proposition}
+
+\begin{remark}
+   关于Fourier级数的收敛性，我们有下面的结论：
+   \begin{enumerate}
+      \item \textbf{Dirichlet定理}：若 $f$ 在 $\mathbb{T}$ 上分段光滑，则其 Fourier 级数在每点收敛于 $\frac{1}{2}[f(x^+) + f(x^-)]$;
+      \item  \textbf{Carleson-Hunt 定理}：若 $f \in L^p(\mathbb{T})$ $(p > 1)$，则其 Fourier 级数几乎处处收敛于 $f$.
+      \item 若 $f \in C(\mathbb{T}^n)$ 且 $\sum_{k \in \mathbb{Z}^n} |\hat{f}(k)| < \infty$，则其 Fourier 级数绝对且一致收敛于 $f$.
+      \item  若 $f \in L^p(\mathbb{T}^n)$ $(1 < p < \infty)$，则其 Fourier 级数部分和在 $L^p$ 范数下收敛于 $f$，但对于 $p = 1$，上述结论不成立。
+      \item （\textbf{平均收敛性}）定义 Fourier 级数的 Cesàro 平均：
+$$
+\sigma_N f(x) = \frac{1}{N} \sum_{m=0}^{N-1} S_m f(x)
+$$
+其中 $S_m f$ 是 Fourier 级数的部分和 $\sum_{|k_1|,\cdots,|k_n|\leq m}\hat{f}(k)e^{2\pi ik\cdot x}  $. 若 $f \in L^p(\mathbb{T}^n)$ $(1 \leq p < \infty)$，则 $\sigma_N f$ 在 $L^p$ 范数下收敛于 $f$。
+   \end{enumerate}
+\end{remark}
+
+\begin{theorem}[Plancherel定理]\label{planchereldingli}\index{planchereldingli@Plancherel定理}
+     若 $f \in L^2(\mathbb{T}^n)$，则：
+$$
+\sum_{k \in \mathbb{Z}^n} |\hat{f}(k)|^2 = \int_{\mathbb{T}^n} |f(x)|^2  dx
+$$
+且 Fourier 级数在 $L^2$ 范数下收敛于 $f$。
+\end{theorem}
+
+\begin{theorem}[Parseval恒等式]\label{parsevalhengdengshi}\index{parsevalhengdengshi@Parseval恒等式}
+     对 $f, g \in L^2(\mathbb{T}^n)$，有：
+$$
+\sum_{k \in \mathbb{Z}^n} \hat{f}(k) \overline{\hat{g}(k)} = \int_{\mathbb{T}^n} f(x) \overline{g(x)}  dx
+$$
+\end{theorem}
+
+\begin{proposition}[唯一性]
+   若 $f \in L^1(\mathbb{T}^n)$ 且对所有 $k \in \mathbb{Z}^n$ 有 $\hat{f}(k) = 0$，则 $f = 0$ 几乎处处成立。
+\end{proposition}
+
+
+\begin{proposition}[Poisson求和公式]
+设 $f\in C(\mathbb{R}^n)$ 且存在 $C, \delta > 0$ 使得$|f(x)| \leq C(1 + |x|)^{-n-\delta}$，且$\sum_{m \in \mathbb{Z}^n} |\hat{f}(m)| < \infty$，则
+\[
+\sum_{m \in \mathbb{Z}^n} f(x + m)=S[f](x)=
+\sum_{k \in \mathbb{Z}^n} \hat{f}(k)e^{i 2\pi  k \cdot x},
+\]
+\end{proposition}
+\begin{proof}
+   见\booka P187 Theorem 3.2.8.
+\end{proof}
+
+\subsection*{一维Fourier级数}
+本节可作为前文的推论，仅罗列重要结论。
+\begin{definition}[Fourier级数]
+设 $f$ 是以 $T$ 为周期的周期函数，且在区间 $[-\frac{T}{2}, \frac{T}{2}]$ 上绝对可积。则 $f$ 的Fourier级数为
+\[
+f(t) \sim \frac{a_0}{2} + \sum_{n=1}^{\infty} \left[ a_n \cos\left( \frac{2\pi n t}{T} \right) + b_n \sin\left( \frac{2\pi n t}{T} \right) \right],
+\]
+其中Fourier系数由下列公式给出：
+\begin{align*}
+a_0 &= \frac{2}{T} \int_{-T/2}^{T/2} f(t) dt, \\
+a_n &= \frac{2}{T} \int_{-T/2}^{T/2} f(t) \cos\left( \frac{2\pi n t}{T} \right) dt, \quad n = 1, 2, 3, \ldots \\
+b_n &= \frac{2}{T} \int_{-T/2}^{T/2} f(t) \sin\left( \frac{2\pi n t}{T} \right) dt, \quad n = 1, 2, 3, \ldots
+\end{align*}
+\end{definition}
+
+\begin{property}
+    如果 $f$ 是 $k$阶连续可微的，且$\alpha\leq k-1$阶导数$f^{(\alpha)}$满足 $f^{(\alpha)}(\frac{T }{2})=f^{(\alpha)}(-\frac{T }{2})$ ，则 $a_n,b_n=o(n^{-k})$.
+\end{property}
+
+\begin{theorem}[逐项积分和微分]
+设 $f$ 是以 $T$ 为周期的分段连续函数，则其Fourier级数可以逐项积分；若 $f'$ 分段可微且导函数可积，则 $f$ 的Fourier级数可以逐项微分，且微分后的级数一致收敛于 $f'$。
+\end{theorem}
+
+\begin{theorem}[Paserval恒等式]
+设 $f,g$ 是以 $T$ 为周期的平方可积函数，且其Fourier系数为 $a_n^f,b_n^f$ 和 $a_n^g,b_n^g$，则有
+\[
+\frac{1}{T} \int_{-T/2}^{T/2} f(t)g(t) dt = \frac{a_0^fa_0^g}{4} + \frac{1}{2} \sum_{n=1}^{\infty} (a_n^fa_n^g + b_n^fb_n^g).
+\]
+\end{theorem}
+
+\begin{corollary}
+   \begin{enumerate}
+      \item 如果 $f$ 和 $g$ 的Fourier系数相同，则 $f$和$g$几乎处处相等。
+      \item 如果$f$的Fourier级数一致收敛，则几乎处处收敛到 $f$.
+   \end{enumerate}
+\end{corollary}
+
+\begin{proposition}[$L^2$ 收敛性]
+设 $f$ 是以 $T$ 为周期的平方可积函数，则 $f$ 的Fourier级数在 $L^2$ 意义下收敛于 $f$.
+\end{proposition}
+
+\begin{theorem}[Dirichelet收敛定理]
+设 $f$ 是以 $T$ 为周期的周期函数，且在 $[-\frac{T}{2}, \frac{T}{2}]$ 上分段可微，则 $f$ 的Fourier级数处处收敛，且收敛于：
+\[
+\frac{f(t^+) + f(t^-)}{2},
+\]
+其中 $f(t^+)$ 和 $f(t^-)$ 分别表示 $f$ 在 $t$ 处的右极限和左极限。
+\end{theorem}
+
+\begin{theorem}[一致收敛性]
+如果 $f$ 是以 $T$ 为周期，$f(\frac T2)=f(-\frac{T}{2})$，且其导数 $f'$ 分段连续且Riemaan可积，则 $f$ 的Fourier级数一致收敛于 $f$.
+\end{theorem}
+
+\begin{remark}
+   对于具有跳跃间断点的周期函数，其Fourier级数的部分和在间断点附近会出现振荡，并且最大超调量不会随着项数的增加而消失，而是趋于一个常数（大约为跳跃值的 8.95\%），这个现象称为吉布斯现象。
+\end{remark}
+
+
+
+\section{Poisson求和公式与采样定理}
+
+作为Fourier变换的典型应用，我们证明如下的Poisson求和公式 Nyquist-Shannon 采样定理。
+
+\begin{proposition}[Poisson求和公式]\index{poissonqiuheshu@Poisson求和公式}\label{poissonqiuheshu}
+   若 $f \in C(\mathbb{R})$，且存在$C,\delta>0$ 使得 $|f(x)| \leq C(1 + |x|)^{-1-\delta}$，且 $\sum_{n=1}^{\infty}|\hat f(n)|<\infty  $，则
+\[
+\sum_{n \in \mathbb{Z}} f(x + n) = \sum_{k \in \mathbb{Z}} \hat{f}(k) e^{i2\pi k x}.
+\]
+特别地，当 $x = 0$ 时，$\sum_{n \in \mathbb{Z}} f(n) = \sum_{k \in \mathbb{Z}} \hat{f}(k)$.
+\end{proposition}
+
+\begin{proof}
+定义函数
+\[
+F(x) = \sum_{n \in \mathbb{Z}} f(x + n).
+\]
+由于 $f \in L^1(\mathbb{R})$，该级数几乎处处收敛。易见 $F(x)$ 周期为 1，其Fourier级数为
+\[
+F(x) = \sum_{k \in \mathbb{Z}} c_k e^{i2\pi k x},\quad
+c_k = \int_0^1 F(x) e^{-i2\pi k x}  dx.
+\]
+根据 $f$ 的衰减条件，可交换求和与积分：
+\[
+c_k = \sum_{n \in \mathbb{Z}} \int_0^1 f(x + n) e^{-i2\pi k x}  dx.
+\]
+注意到
+\[
+\int_0^1 f(x + n) e^{-i2\pi k x}  dx = \int_n^{n+1} f(y) e^{-i2\pi k (y - n)}  dy = \int_n^{n+1} f(y) e^{-i2\pi k y}   dy.
+\]
+因此
+\[
+c_k = \sum_{n \in \mathbb{Z}} \int_n^{n+1} f(y) e^{-i2\pi k y}  dy = \int_{-\infty}^{\infty} f(y) e^{-i2\pi k y}  dy = \hat{f}(k).
+\]
+代入Fourier级数，得
+\[
+F(x) = \sum_{k \in \mathbb{Z}} \hat{f}(k) e^{i2\pi k x},
+\]
+\end{proof}
+
+\begin{proposition}[Poisson求和公式*]
+设 $f\in C(\mathbb{R}^n)$ 且存在 $C, \delta > 0$ 使得$|f(x)| \leq C(1 + |x|)^{-n-\delta}$，且$\sum_{m \in \mathbb{Z}^n} |\hat{f}(m)| < \infty$，则
+\[
+\sum_{m \in \mathbb{Z}^n} f(x + m)=
+\sum_{k \in \mathbb{Z}^n} \hat{f}(k)e^{i 2\pi  k \cdot x},
+\]
+特别地，$\sum_{m \in \mathbb{Z}^n} \hat{f}(m) = \sum_{k \in \mathbb{Z}^n} f(k)$.
+\end{proposition}
+\begin{proof}
+   见\booka P187 Theorem 3.2.8.
+\end{proof}
+
+\begin{corollary}\label{poissontuilun}
+   在上述命题的条件下，
+   $$
+   \sum_{m \in \mathbb{Z}^n} f(x + \frac{m}{T})=
+\sum_{k \in \mathbb{Z}^n} T^n\hat{f}(Tk)e^{i 2\pi T  k \cdot x}.
+   $$
+   其中 $T>0$ 代表周期。或者通过 $F=1/T$ 改写为
+   $$
+   \sum_{m \in \mathbb{Z}^n} f(x + mF)=
+\sum_{k \in \mathbb{Z}^n} \frac{1}{F^n}\hat{f}(\frac{k}{F})e^{i 2\pi \frac{k}{F} \cdot x}.
+   $$
+\end{corollary}
+
+该推论可以通过简单的换元进行证明。
+
+
+\begin{theorem}[Shannon-Nyquist 采样定理]\index{shannon-nyquistcaoyangdingli@Shannon-Nyquist 采样定理}\label{shannon-nyquistcaoyangdingli}
+设存在 $C, \delta > 0$ 使得连续信号 $f$ 满足衰减条件 $|f(x)| \leq C(1 + |x|)^{-1-\delta}$，且在 $|\xi|\geq \frac{1}{2T}$  时 $\hat{f}(\xi) \equiv 0$（即信号 $f$ 的最高频率分量严格小于 $\frac{1}{2T}$ ），则
+$f$ 在任意点 $x$ 处的值可以根据其在采样点 $x_n = nT$（$n \in \mathbb{Z}$）处的值重新恢复：
+\[
+f(x) = \sum_{n \in \mathbb{Z}} f\left(nT\right)\mathrm{sinc}\left(\frac\pi T (x - nT)\right).
+\]
+这里$$\mathrm{sinc}\,x:=\frac{\sin x}{x}$$ 
+是采样函数，在 $x=0$ 时的值通过极限定义为 1. 
+\end{theorem}
+
+
+\begin{proof}
+   任给 $|x|<\frac{1}{2T}$，
+对 $\check{f}$ 应用 Poisson 求和公式（推论 \ref{poissontuilun}），得
+\begin{eqnarray}
+   \sum_{m \in \mathbb{Z}} \check{f}(x + \frac{m}{T}) = \sum_{k \in \mathbb{Z}} Tf(kT) e^{i2\pi kT x}.\label{pos}
+\end{eqnarray}
+注意到 $\check{f}(x) = \hat f(-x)$（Fourier变换定义不同时相差系数 $\frac{1}{2\pi}$），因此左边的求和项只有 $|x + \frac{m}{T}|< \frac{1}{2T}$ 时非零，这要求 $m=0$. 故左边式子就是 $\check{f}(x)$. 因此
+\[\check{f}(x)=\check{f}(x)\chi_{(-\frac{1}{2T},\frac{1}{2T})}(x) = \sum_{k \in \mathbb{Z}} Tf(kT) e^{i2\pi kT x}\chi_{(-\frac{1}{2T},\frac{1}{2T})}(x).
+\]
+等式两边同时进行 Fourier 变换。由 Fourier 变换的 $L^2$ 有界性以及 $f$ 的衰减条件，可交换无穷求和与积分：
+\[f(\xi) = \sum_{k \in \mathbb{Z}} Tf(kT) \int_{-\frac{1}{2T}}^{\frac{1}{2T}} e^{i2\pi (kT-\xi)x} dx = \sum_{k \in \mathbb{Z}} f(kT) \frac{\sin(\pi (\frac{\xi}{T} - k))}{\pi (\frac{\xi}{T} - k)}.
+\]
+
+\end{proof}
+
+\begin{remark}
+   当 $f$ 最高频率分量不小于采样频率 $\frac{1}{T}$ 的$\frac{1}{2}$，即 $\hat{f}(\xi)$ 在 $|\xi|\geq \frac{1}{2T}$ 上不恒为0，那么式\eqref{pos}的左端不止一项非零。此时我们不能分离出 $\hat{f}(\xi)=\check{f}(-\xi)$. 这个现象称为频谱的\textbf{混叠}\index{hunxie@混叠}\label{hunxie}。
+\end{remark}
+
+% 假设 $\text{supp } \hat{f} \subset [-1, 1]$（带宽 $B = 1$). 采样间隔为 $T = 1/(2B) = 1/2$，采样点为 $x_n = nT = n/2$（$n \in \mathbb{Z}$). 目标是证明：
+% \[
+% f(x) = \sum_{n \in \mathbb{Z}} f\left(\frac{n}{2}\right) \frac{\sin(2\pi (x - n/2))}{2\pi (x - n/2)}.
+% \]
+
+% 证明：
+% 由于 $\hat{f}$ 在 $[-1, 1]$ 外为零，可将 $\hat{f}$ 视为区间 $[-1, 1]$ 上的函数. 该区间长度为 $L = 2$，因此考虑 $\hat{f}$ 在 $[-1, 1]$ 上的Fourier级数展开. 基频为 $1/L = 1/2$，故指数项为 $e^{i2\pi (1/2) k \xi} = e^{i\pi k \xi}$. Fourier级数为
+% \[
+% \hat{f}(\xi) = \sum_{k \in \mathbb{Z}} c_k e^{i\pi k \xi}, \quad \xi \in [-1, 1],
+% \]
+
+% 其中系数 $c_k$ 由下式给出：
+% \[
+% c_k = \frac{1}{2} \int_{-1}^{1} \hat{f}(\xi) e^{-i\pi k \xi}  d\xi = \frac{1}{2} \int_{-1}^{1} \hat{f}(\xi) e^{-i2\pi \xi (k/2)}  d\xi.
+% \]
+
+% 根据Fourier逆变换的定义，$\int_{-\infty}^{\infty} \hat{f}(\xi) e^{i2\pi \xi t}  d\xi = f(t)$，故
+% \[
+% \int_{-1}^{1} \hat{f}(\xi) e^{-i2\pi \xi k/2}  d\xi = \int_{-\infty}^{\infty} \hat{f}(\xi) e^{-i2\pi \xi k/2}  d\xi = f(-k/2),
+% \]
+
+% 即
+% \[
+% c_k = \frac{1}{2} f\left(-\frac{k}{2}\right).
+% \]
+
+% 代入Fourier级数：
+% \[
+% \hat{f}(\xi) = \sum_{k \in \mathbb{Z}} \frac{1}{2} f\left(-\frac{k}{2}\right) e^{i\pi k \xi} = \sum_{k \in \mathbb{Z}} \frac{1}{2} f\left(-\frac{k}{2}\right) e^{i2\pi \xi (k/2)}.
+% \]
+
+
+% 根据Fourier逆变换，我们有
+% \[
+% f(x) = \int_{-\infty}^{\infty} \hat{f}(\xi) e^{i2\pi \xi x}  d\xi = \int_{-1}^{1} \hat{f}(\xi) e^{i2\pi \xi x}  d\xi 
+% \]
+
+% 将 $\hat{f}(\xi)$ 的级数表达式代入：
+% \[
+% f(x) = \int_{-1}^{1} \left( \sum_{k \in \mathbb{Z}} \frac{1}{2} f\left(-\frac{k}{2}\right) e^{i2\pi \xi (k/2)} \right) e^{i2\pi \xi x}  d\xi.
+% \]
+
+% 交换求和与积分：
+% \[
+% f(x) = \sum_{k \in \mathbb{Z}} \frac{1}{2} f\left(-\frac{k}{2}\right) \int_{-1}^{1} e^{i2\pi \xi (x + k/2)}  d\xi.
+% \]
+
+% 计算积分（设 $y = x + k/2$):
+% \[
+% \int_{-1}^{1} e^{i2\pi \xi y}  d\xi = \left[ \frac{e^{i2\pi \xi y}}{i2\pi y} \right]_{\xi=-1}^{\xi=1} = \frac{e^{i2\pi y} - e^{-i2\pi y}}{i2\pi y} = \frac{2i \sin(2\pi y)}{i2\pi y} = \frac{\sin(2\pi y)}{\pi y}.
+% \]
+
+% 因此，
+% \[
+% f(x) = \sum_{k \in \mathbb{Z}} \frac{1}{2} f\left(-\frac{k}{2}\right) \frac{\sin(2\pi (x + k/2))}{\pi (x + k/2)} = \sum_{k \in \mathbb{Z}} f\left(-\frac{k}{2}\right) \frac{\sin(2\pi (x + k/2))}{2\pi (x + k/2)}.
+% \]
+
+% 令 $n = -k$，代入得
+% \[
+% f(x) = \sum_{n \in \mathbb{Z}} f\left(\frac{n}{2}\right) \frac{\sin(2\pi (x - n/2))}{2\pi (x - n/2)}.
+% \]
+
+% 这正是采样公式. 
+
+工程中常用的采样定理表述为：
+\begin{corollary}[Nyquist-Shannon采样定理*]
+   对于满足衰减条件的连续信号 $s$，要想通过采样无失真地恢复该信号，采样频率必须严格大于信号中最高频率分量的两倍。
+\end{corollary}
+
+下面的频域采样定理是其对偶形式：
+\begin{theorem}[频域采样定理]\index{pinducaoyangdingli@频域采样定理}\label{pinducaoyangdingli}
+设存在 $C, \delta > 0$ 使得连续信号 $f$ 的Fourier变换满足衰减条件 $|\hat f(x)| \leq C(1 + |x|)^{-1-\delta}$，且在 $|x|\geq \frac{1}{2F}$  时 $f(x) \equiv 0$（即信号 $f$ 的时间域严格限制在 $[-\frac{1}{2F}, \frac{1}{2F}]$  内），则
+$\hat{f}$ 在任意点 $\xi$ 处的值可以根据其在采样点 $\xi_n = nF$（$n \in \mathbb{Z}$）处的值重新恢复：
+\[\hat{f}(\xi) = \sum_{n \in \mathbb{Z}} \hat{f}(nF)\mathrm{sinc}\left(\frac\pi F(\xi  - nF)\right).
+\]
+\end{theorem}
+
+采样公式也可看成 Gabor 展开的特殊形式，详见定义 \ref{gaborzhankai}.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%555
+
+\section{Laplace变换}
+
+\begin{definition}[Laplace变换]
+   设$f\in L^1_{loc}[0,\infty)$满足：
+\begin{enumerate}
+\item 在$t \geq 0$的任一有限区间上分段连续；
+\item 存在常数$M > 0$和$c=c_f \geq 0$，使得
+\[
+|f(t)| \leq Me^{ct}, \quad \forall t \geq 0
+\]
+\end{enumerate}
+则称
+   \begin{equation*}
+      \mathcal{L}(f)(s)=F(s)=\int_{0}^{\infty}f(t)e^{-st}\,dt
+   .\end{equation*}
+   为$f$的\textbf{Laplace变换}\index{laplacebianhuan@Laplace变换}\label{laplacebianhuan}，它在半平面$\mathrm{Re}(s) > c$上存在、解析，且一致收敛。
+\end{definition}
+
+Laplace变换与Fourier变换的关系为：
+\[\mathcal{L}(f)(i\omega) = \hat{f}(\omega),\]
+因此它可看作Fourier变换的复数推广。
+
+\begin{definition}[Laplace逆变换]
+   设$F(s)$在$\mathrm{Re}(s) > c$上解析，称
+   \begin{equation*}
+      f(t)=\mathcal{L}^{-1}(F)(t)=\frac{1}{2\pi i}\int_{c-i\infty}^{c+i\infty}F(s)e^{st}\,ds
+   .\end{equation*}
+   为$F(s)$的\textbf{Laplace逆变换}\index{laplacefanbianhuan@Laplace逆变换}\label{laplacefanbianhuan}，其中积分沿直线$\mathrm{Re}(s)=c$进行。
+\end{definition}
+
+\begin{property}
+   设$f,g$满足Laplace变换的条件，$a,b\in \RR,\,\mathrm{Re}(s) > \max\{c_f,c_g\}$，则
+   \begin{enumerate}
+      \item \textbf{线性性质}： $\mathcal{L}(af+bg)(s)=a\mathcal{L}(f)(s)+b\mathcal{L}(g)(s)$；
+      \item \textbf{时域平移}：$\mathcal{L}(f(t-a)u(t-a))(s)=e^{-as}F(s)$，其中$u(t)=\chi_{[0,\infty]}(t)$为单位阶跃函数；
+      \item  \textbf{频域平移}： $\mathcal{L}(e^{at}f(t))(s)=F(s-a)$，其中$s>c_f+a$；
+      \item \textbf{伸缩性质}： $\mathcal{L}(f(at))(s)=\frac{1}{a}F(\frac{s}{a})$，其中 $s>ac_f$；
+      \item \textbf{时域微分}： $\mathcal{L}(f^{(n)}(t))(s)=s^nF(s)-\sum_{k=0}^{n-1}s^{n-1-k}f^{(k)}(0)$；
+      \item \textbf{时域积分}： $\mathcal{L}\left(\int_0^tf(\tau)\,d\tau\right)(s)=\frac{1}{s}F(s)$；
+      \item \textbf{乘多项式}（频域微分）：  $\mathcal{L}(t^n f(t))(s)=(-1)^n\frac{d^n}{ds^n}F(s)$；
+      \item \textbf{频域积分}：
+      $\mathcal{L}\left(\frac{f(t)}{t}\right)(s)=\int_s^{\infty}F(\sigma)\,d\sigma$；
+      \item \textbf{卷积性质}： $\mathcal{L}(f*g)(s)=F(s)G(s)$，其中$(f*g)(t)=\int_0^tf(\tau)g(t-\tau)\,d\tau$ 和一般的卷积不同。
+   \end{enumerate}
+\end{property}
+
+\begin{theorem}[初值定理] \index{chuzhidingli@初值定理}\label{chuzhidingli}
+   设$f$满足Laplace变换的条件，且在$t=0$处连续，则
+   \[
+   \lim_{t \to 0^+} f(t) = \lim_{s \to +\infty} sF(s).
+   \]
+\end{theorem}
+\begin{hint}
+    $sF(s)=\mathcal{L}(f')(s)+f(0^+)$，两边取极限，根据衰减性质可得结论成立。 
+\end{hint}
+
+\begin{theorem}[终值定理]\label{zhongzhidingli}\index{zhongzhidingli@终值定理}
+   设$f$满足Laplace变换的条件，且 $sF(s)$ 所有极点严格位于左半平面，则
+   \[
+   \lim_{t \to +\infty} f(t) = \lim_{s \to 0^+} sF(s).
+   \] 
+\end{theorem}
+\begin{hint}
+    在 $sF(s)=\mathcal{L}(f')(s)+f(0^+)$ 两边取 $s\to 0$，得到
+$$
+\lim_{s \to 0} sF(s)=\int_0^\infty f'(t)\,dt +f(0^+)=f(\infty).
+$$
+这里交换了极限与积分的顺序： $\int_0^\infty f'(t)\,dt=\lim_{s  \to \infty} \int_0^\infty f'(t)e^{-st}\,dt$，合法性由控制收敛定理确保。 
+\end{hint}
+
+\begin{example}
+   设 $f(t) = \sin t$，则 $F(s) = \mathcal{L}(f)(s) = \frac{1}{s^2 + 1}$，由终值定理可见
+   \[
+   \lim_{t \to +\infty} \sin t = \lim_{s \to 0^+} sF(s) = 0.
+   \]
+   矛盾，这说明终值定理的条件中 $sF(s)$ 所有极点位于左半平面是必要的。 
+\end{example}
+
+\begin{proposition}[周期函数的Laplace变换]\label{zhouqihanshudelaplacebianhuan}
+   设$f(t)$是周期为$T$的函数，且满足Laplace变换的条件，则
+   \[
+   \mathcal{L}(f)(s) = \frac{1}{1 - e^{-sT}} \int_0^T f(t) e^{-st} dt, \quad \mathrm{Re}(s) > c_f.
+   \]
+\end{proposition}
+\begin{proof}
+   由周期性可见
+   \[
+   \mathcal{L}(f)(s) = \sum_{n=0}^{\infty} \int_{nT}^{(n+1)T} f(t) e^{-st} dt = \sum_{n=0}^{\infty} e^{-snT} \int_0^T f(t) e^{-st} dt.
+   \]
+   由于 $\mathrm{Re}(s) > c_f$，级数 $\sum_{n=0}^{\infty} e^{-snT}$ 收敛，因此
+   \[
+   \mathcal{L}(f)(s) = \frac{1}{1 - e^{-sT}} \int_0^T f(t) e^{-st} dt.
+   \] 
+\end{proof}

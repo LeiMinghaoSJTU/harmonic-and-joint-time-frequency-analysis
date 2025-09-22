@@ -1,0 +1,203 @@
+\appendix
+\section{常用的Fourier变换对}
+% \subsection{一维Fourier变换的常用性质}
+为实际应用方便，我们采用下面常用的Fourier变换定义和记号：
+\[
+\hat{f}(\omega) = \int_{-\infty}^{\infty} f(t) e^{-j\omega t} dt,\quad 
+\check{f}(t) = \frac{1}{2\pi} \int_{-\infty}^{\infty} f(\omega) e^{j\omega t} d\omega
+.\]
+设$f,g\in L^2(\mathbb{R}),\,h,a\in \mathbb{R}$，则
+   \begin{enumerate}
+      \item \textbf{平移性质}：$(\tau_h f)^\wedge = (f(t-h))^\wedge(\omega) = e^{-j h \omega} \hat{f}(\omega)$；
+      \item \textbf{伸缩性质}：$(\delta_a f)^\wedge = (f(a t))^\wedge(\omega) = |a|^{-1} \hat{f}\left(\frac{\omega}{a}\right) = \hat{f}_a$，
+   特别地，$\widehat{\varphi_{\epsilon}}(\omega) = \hat{\varphi}(\epsilon \omega)$，其中$\varphi_{\epsilon}(t) = |\epsilon|^{-1} \varphi\left(\frac{t}{\epsilon}\right)$；
+   \item \textbf{对称性质}：$\hat{f}(-\omega) = 2\pi \check{f}(\omega)$；  
+   \item \textbf{乘多项式}（频域微分对应时域乘上$-jt$）：$(-j t f(t))^\wedge(\omega) = \frac{\mathrm{d} \hat{f}(\omega)}{\mathrm{d} \omega}$；
+      \item \textbf{微分性质}（时域微分对应频域乘上$j\omega$）：$\left( \frac{\mathrm{d} f(t)}{\mathrm{d} t} \right)^\wedge(\omega) = j\omega \hat{f}(\omega)$；
+      \item \textbf{卷积性质}：$f*g\in L^1(\mathbb{R})$，且(几乎处处有)：
+      $$\begin{aligned}
+         & (f*g)^\wedge = \hat{f} \hat{g}, \quad && (f*g)^\vee = 2\pi \check{f} \check{g}, \\
+         & 2\pi (f g)^\wedge = \hat{f} * \hat{g}, \quad && (f g)^\vee = \check{f} * \check{g}
+       .\end{aligned}$$
+         \item  \textbf{Parseval恒等式}：\index{parsevalhengdengshi@Parseval恒等式}\, $\int_{-\infty}^\infty\hat{f}(\omega)\overline{\hat{g}(\omega)}\,d\omega=2\pi \int_{-\infty}^\infty f(t)\overline{g(t)}\,dx$；
+      \item \bi{Plancherel定理}{planchereldingli}：$\|\hat{f}\|_2 = \sqrt{2\pi} \|f\|_2$.
+       \item \textbf{共轭性质}（求共轭与求Fourier变换交换后，函数需要反射）： 
+$$\overline{\hat{f}} = \hat{\bar{\tilde{f}}},\quad \overline{\check{f}} = \check{\bar{\tilde{f}}},$$
+即$\overline{\hat{f}(\omega)} = (\overline{f(-t)})^\wedge(\omega),\quad \overline{\check{f}(t)} = (\overline{f(-\omega)})^\vee(t)$.
+      \item \textbf{自转置性}：$\int_{-\infty}^\infty \hat{f}(\omega) g(\omega) \, d\omega = \int_{-\infty}^\infty f(\omega) \hat{g}(\omega) \, d\omega$.
+   \end{enumerate}
+\newpage
+
+\begin{table}[h]
+\centering
+\label{tab:fourier-transforms}
+\begin{tabular}{p{3cm}p{5cm}p{6cm}}
+\toprule
+函数名称 & 时域表示 $f(t)$ & 频域表示 $\hat{f}(\omega)$ \\
+\midrule
+矩形脉冲 & $\mathrm{rect}\left(\frac{t}{\tau}\right) = \chi_{[-\frac{\tau}{2},\frac{\tau}{2}]}(t)$ & $\tau \cdot \mathrm{sinc}\left(\frac{\omega\tau}{2}\right) = \tau \cdot \frac{\sin(\omega\tau/2)}{\omega\tau/2}$ \\
+\midrule
+三角脉冲 & $\Lambda\left(\frac{t}{\tau}\right) = \begin{cases} 1 - \frac{|t|}{\tau}, & |t| < \tau \\ 0, & |t| > \tau \end{cases}$ & $\tau \cdot \mathrm{sinc}^2\left(\frac{\omega\tau}{2}\right)$ \\
+\midrule
+单位阶跃函数 & $u(t) = \chi_{[0,\infty)}(t)$ & $\pi\delta(\omega) + \frac{1}{j\omega}$ \\
+\midrule
+单位直流 & $1$ & $2\pi  \delta(\omega)$ \\
+\midrule
+Dirac delta 函数 & $\delta(t)$ & $1$ \\
+\midrule
+Gauss函数 & $e^{-at^2}$ & $\sqrt{\frac{\pi}{a}} e^{-\omega^2/(4a)}$ \\
+\midrule
+
+复指数函数 & $e^{j\omega_0 t}$ & $2\pi\delta(\omega - \omega_0)$ \\
+\midrule
+符号函数 & $\mathrm{sgn}(t) = \begin{cases} 1, & t > 0 \\ -1, & t < 0 \end{cases}$ & $\frac{2}{j\omega}$ \\
+\midrule
+
+单边指数衰减 & $e^{-at}\chi_{[0,\infty)}(t), \quad \mathrm{Re}\, a > 0$ & $\frac{1}{a + j\omega}$ \\
+\midrule
+双边指数衰减 & $e^{-a|t|}, \quad \mathrm{Re}\,a > 0$ & $\frac{2a}{a^2 + \omega^2}$ \\
+\midrule
+冲激串 & $\sum_{n=-\infty}^{\infty} \delta(t - nT)$ & $\frac{2\pi}{T} \sum_{k=-\infty}^{\infty} \delta\left(\omega - k\frac{2\pi}{T}\right)$ \\
+\midrule
+
+正弦函数 & $\sin(\omega_0 t)$ & $j\pi \left[\delta(\omega + \omega_0) - \delta(\omega - \omega_0)\right]$ \\
+\midrule
+余弦函数 & $\cos(\omega_0 t)$ & $\pi \left[\delta(\omega - \omega_0) + \delta(\omega + \omega_0)\right]$ \\
+\midrule
+
+啁啾信号 & $e^{j\alpha t^2}$ & $\sqrt{\frac{\pi}{|\alpha|}} e^{-j(\omega^2/(4\alpha) - \pi/4)}$ \\
+\midrule
+
+
+升余弦脉冲 & $\frac{1+\cos\frac{2\pi}{\tau}t }{2}\chi_{[-\frac{\tau}{2},\frac{\tau}{2}]}(t)$ & $\frac{8\pi^2\sin \frac{\tau\omega }{2}}{\omega(4\pi^2-\tau^2\omega^2)}$ \\
+\midrule
+
+双曲正割 & $\mathrm{sech}(at)$ & $\frac{\pi}{a} \mathrm{sech}\left(\frac{\pi\omega}{2a}\right)$ \\
+\bottomrule
+\end{tabular}
+\caption{常见 Fourier 变换对}
+\end{table}
+
+
+
+\section{算数常用结论}%\addcontentsline{toc}{chapter}{附录：补充知识}
+\subsection{算数不等式}
+\begin{theorem}[幂平均值不等式]\label{mipingjunzhibudengshi}\index{mipingjunzhibudengshi@幂平均值不等式}
+   设$a_1,\cdots,a_n>0,\,0\ne r<s,\,m_1,\cdots,m_n\geq 0,\,m_1+\cdots+m_n=1$，则 
+   \begin{equation*}
+     \left( m_1a_1^{r}+\cdots+m_na_n^r  \right) ^\frac{1}{r}\leq  \left( m_1a_1^{s}+\cdots+m_na_n^s  \right) ^\frac{1}{s}
+   .\end{equation*}
+\end{theorem}
+
+\begin{theorem}[Chebyshev不等式]\label{chebyshevbudengshi}\index{chebyshevbudengshi@Chebyshev不等式}
+   设$\{a_i \}_{i=1}^n,\,\{b_i \}_{i=1}^n$为单增数列，则\begin{equation*}
+     (a_1+\cdots+a_n)(b_1+\cdots+b_n)\leq n(a_1b_1+\cdots +a_nb_n)
+   .\end{equation*}
+\end{theorem}
+
+\begin{theorem}[Jensen不等式]\label{jensenbudenshi}\index{jensenbudenshi@Jensen不等式}
+   设$f$为区间$I$上的凸函数，则$\any x_i\in I,\,\lambda_i>0\,(i=1,\cdots,n)$，$\sum_{i=1 }^{n}\lambda_i=1$，有
+   \begin{equation*}
+     f(\lambda_1x_1+\cdots \lambda_nx_n)\leq \lambda_1f(x_1)+\cdots+\lambda_nf(x_n)
+   .\end{equation*} 
+\end{theorem}
+
+\begin{corollary}[加权均值不等式]
+  设$x_i>0,\,a_i\geq 0\,(i=1,\cdots,n),\,\sum_{i=1}^{n}a_i=1$，则\begin{equation*}
+     x_1^{a_1}\cdots x_n^{a_n}\leq x_1^{a_1}+\cdots+x_n^{a_n}
+  .\end{equation*}
+\end{corollary}
+
+\begin{theorem}[Young不等式]\label{youngbudengshisuanshu}\index{youngbudengshi@Young不等式}
+    设$\frac{1}{p}+\frac{1}{q}=1,\,p,q>1,\,a,b>0,\,\theta\in [0,1]$，则\begin{equation*}
+     ab\leq \frac{a^p }{p}+\frac{b^q }{q},\quad a^\theta b^{1-\theta}\leq \theta a+(1-\theta )b
+    .\end{equation*}
+    前者等号成立仅当$a^p=b^q$，后者等号成立仅当$a=b$.
+\end{theorem}
+
+\begin{theorem}[\holder 不等式]\label{holderbudengshisuanshu}\index{holderbudengshi@\holder 不等式}
+     设$a_{i,j}\,p_j\,(i= 1,\cdots,m,\,j= 1,\cdots,n)$为正实数，且$\sum_{j=1}^{n}\frac{1}{ p_{j}} =1$，则
+     \begin{equation*}
+      \sum_{i=1 }^{m}\prod_{j=1}^{n }a_{ij}\leq \prod_{j=1}^{n}\left( \sum_{i=1}^{m }a_{ij}^{p_j } \right) ^{\frac{1}{p_j}}
+     .\end{equation*}
+\end{theorem}
+
+\begin{theorem}[Minkowski不等式]\label{minkowskibudengshisuanshu}\index{minkowskibudengshi@Minkowski不等式}
+   对$p\in (0,\infty)$，成立
+   \begin{equation*}
+      \left( \sum_{n=1}^\infty |a_n+b_n|^p \right) ^\frac{1}{p} \leq \max\{1,\,2^{\frac{1}{p}-1}\}\left(\left(\sum_{n=1}^\infty \left|a_n\right| ^p\right)^\frac{1}{p}+\left(\sum_{n=1}^\infty \left|b_n\right| ^p \right)^\frac{1}{p}\right)
+   .\end{equation*} 
+\end{theorem}
+
+\begin{theorem}[反向Minkowski不等式]\label{fanxiangminkowskibudengshisuanshu}\index{fanxiangminkowskibudengshi@反向Minkowski不等式}
+   对$p\in (0,1)$，成立
+   \begin{equation*}
+      \left( \sum_{n=1}^\infty |a_n+b_n|^p \right) ^\frac{1}{p} \geq \left(\left(\sum_{n=1}^\infty \left|a_n\right| ^p\right)^\frac{1}{p}+\left(\sum_{n=1}^\infty \left|b_n\right| ^p \right)^\frac{1}{p}\right)
+   .\end{equation*}
+\end{theorem}
+
+\begin{corollary}\label{ajiabdencifang}
+   对$n\in (0,\infty)$，成立
+   \begin{equation*}
+\begin{array}{c}
+   |a+b|^n\leq  (|a|+|b|)^n \leq \max\{1,\,2^{n-1}\}\left(  |a|^{n}+|b|^n \right), \\
+   (|a|+|b|)^n \geq \min\{1,\,2^{n-1}\}\left(  |a|^{n}+|b|^n \right).
+\end{array}
+     \end{equation*}
+\end{corollary}
+
+
+\begin{corollary}
+ 若$n\geq 1$，设$\left\lVert \cdot  \right\rVert $为线性赋范空间$X$上的范数，则$f(x)=\left\lVert x  \right\rVert ^n$为$X$上的凸函数。%若$0<n<1$，则$f(x)$为凹函数。
+\end{corollary}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \subsection*{积分不等式与恒等式}
+\begin{theorem}[Jensen不等式]\label{jensenbudenshi2}\index{jensenbudenshi@Jensen不等式}
+     设$\Phi$为$(\alpha,\beta)$上的凸函数，$a<x<b$时$f(x)\in (\alpha,\beta),\,p(x)\geq 0$. 则
+     \begin{equation*}
+      \Phi\left(\frac{1}{\int_{a}^b p(x)\,dx}\int_{a }^{b }f(x)p(x)\,dx\right)\leq \frac{1}{\int_{a}^b p(x)\,dx}\int_{a }^{b }\Phi\left(f(x)\right)p(x)\,dx
+     .\end{equation*}
+\end{theorem}
+\begin{proposition}
+设$\lambda\in\RN,\,w\in \CC^n$，则
+   \begin{equation*}
+      |\lambda|= \left( \frac{\pi ^{\frac{r+1}{2}}}{\Gamma(\frac{r+1}{2})} \int_{\RN} |\lambda\cdot x|e^{-\pi |x|^2}\right) ^\frac{1}{r}\,,\quad  |w|= \left( \frac{\pi ^{\frac{r}{2}}}{\Gamma(\frac{r+2}{2})} \int_{\CC^n} |w\cdot z|e^{-\pi |z|^2}\,dz\right) ^\frac{1}{r}
+   .\end{equation*}
+\end{proposition}
+
+%%%%%%%%%%%%%%%%%%%%%%%%55
+\subsection{多重指标}\index{duochongzhibiao@多重指标}
+\begin{definition}[多重指标]
+   对于向量$x=(x_1,\cdots,x_n),\,a=(a_1,\cdots,a_n)$，用$x^a$表示$x_1^{a_1}x_2^{a_2}\cdots x_n^{a_n}$.\ 
+一般来说我们要求$a\in \NN^n$，并规定$\any x_i\in \RR,\,x_i^0=1$.\ 
+\end{definition}
+
+\begin{remark}
+   $x$也可以是算子，比如$x=\nabla=\left(\frac{\partial }{\partial x_1},\cdots,\frac{\partial }{\partial x_n}\right)$\,(有时也将$\nabla$记作
+$\partial =(\partial_1,\cdots,\partial_n)$)，规定$\nabla^a=\left( \frac{\partial }{\partial x_1}\right)^{a_1}\cdots \left(\frac{\partial }{\partial x_n}  \right)^{a_n}  $，
+以及$\left( \frac{\partial }{\partial x_i} \right)^0=1 $.
+\end{remark}
+
+
+用$x^a$表示$x_1^{a_1}x_2^{a_2}\cdots x_n^{a_n}$时，我们约定：
+\begin{equation*}
+   |x|=\sqrt{x_1^2+\cdots+x_n^2},\,|a|=a_1+\cdots+a_n,\,a!=a_1!\cdots a_n!
+.\end{equation*}
+此外，我们称向量$a<b$，如果$\any 1\leq j\leq n,\,a_j\leq b_j$.
+
+\begin{proposition}\label{duochongzhibiaodexingzhi}
+   \begin{enumerate}
+      \item $|x^a|\leq |x|^{|a|}$；
+      \item $\any k\in \NN_+,\,|x|^k\lesssim _{n,k} \sum_{|a|=k}|x^a|$；
+      \item Leibniz求导法则：$\nabla^a(fg)=\sum_{b\leq a}C_{a_1}^{b_1}\cdots C_{a_n}^{b_n}\left( \nabla^b f \right)\left( \nabla^{a-b}g \right)  $.
+   \end{enumerate}
+\end{proposition}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%55
+
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \subsection{泛函分析基础知识}
+
+

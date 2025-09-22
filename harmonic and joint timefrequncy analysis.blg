@@ -1,0 +1,15 @@
+[0] Config.pm:308> INFO - This is Biber 2.20
+[0] Config.pm:311> INFO - Logfile is 'harmonic and joint timefrequncy analysis.blg'
+[74] biber-MSWIN64:340> INFO - === 
+[102] Biber.pm:420> INFO - Reading 'harmonic and joint timefrequncy analysis.bcf'
+[173] Biber.pm:994> INFO - Found 7 citekeys in bib section 0
+[182] Biber.pm:4463> INFO - Processing section 0
+[193] Biber.pm:4654> INFO - Looking for bibtex file 'refs.bib' for section 0
+[227] bibtex.pm:1713> INFO - LaTeX decoding ...
+[235] bibtex.pm:1519> INFO - Found BibTeX data source 'refs.bib'
+[285] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[285] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[285] Biber.pm:4283> INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'en-US'
+[285] Biber.pm:4289> INFO - No sort tailoring available for locale 'en-US'
+[290] bbl.pm:676> INFO - Writing 'harmonic and joint timefrequncy analysis.bbl' with encoding 'UTF-8'
+[293] bbl.pm:779> INFO - Output to harmonic and joint timefrequncy analysis.bbl

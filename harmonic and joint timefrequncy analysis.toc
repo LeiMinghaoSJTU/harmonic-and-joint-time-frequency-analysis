@@ -1,0 +1,47 @@
+\contentsline {section}{\numberline {1}预备知识}{4}{section.1}%
+\contentsline {subsection}{\numberline {1.1}函数空间}{4}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}算子的插值定理}{7}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}卷积不等式}{10}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}极大函数与极大算子}{11}{subsection.1.4}%
+\contentsline {section}{\numberline {2}Fourier变换理论}{15}{section.2}%
+\contentsline {subsection}{\numberline {2.1}伸展函数族与恒等逼近}{15}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}$L^p\,(1\leq p\leq 2)$空间上的Fourier变换}{18}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}$L^1$上的Fourier变换}{18}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}$L^2$上的Fourier变换}{20}{subsubsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}$L^p\,(1\leq p\leq 2)$上的Fourier变换}{22}{subsubsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.3}环面上的Fourier变换}{22}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Poisson求和公式与采样定理}{25}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Laplace变换}{27}{subsection.2.5}%
+\contentsline {section}{\numberline {3}卷积型奇异积分算子}{29}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Schwartz函数空间}{29}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}缓增广义函数}{31}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Hilbert变换}{33}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Riesz变换}{39}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}卷积型齐次奇异积分算子及其$L^p\,(1<p<\infty )$有界性}{40}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.6}Calderón-Zygmund分解}{43}{subsection.3.6}%
+\contentsline {subsection}{\numberline {3.7}卷积型奇异积分算子的弱(1,1)性}{45}{subsection.3.7}%
+\contentsline {section}{\numberline {4}Littlewood-Paley理论}{47}{section.4}%
+\contentsline {subsection}{\numberline {4.1}向量值奇异积分算子}{48}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Littlewood-Paley定理}{49}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Littlewood-Paley定理的应用}{53}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}广义微分算子的估计}{53}{subsubsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.2}Mihlin 乘子定理}{54}{subsubsection.4.3.2}%
+\contentsline {subsubsection}{\numberline {4.3.3}Sobolev乘积不等式}{54}{subsubsection.4.3.3}%
+\contentsline {section}{\numberline {5}时频分析}{58}{section.5}%
+\contentsline {subsection}{\numberline {5.1}信号的时频特性}{58}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}带宽和时宽方程}{62}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}时频分布与特征函数}{64}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}不确定性原理}{68}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}短时Fourier变换}{69}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}Gabor展开}{72}{subsection.5.6}%
+\contentsline {subsection}{\numberline {5.7}Wigner-Ville分布}{75}{subsection.5.7}%
+\contentsline {section}{\numberline {6}小波变换理论}{80}{section.6}%
+\contentsline {subsection}{\numberline {6.1}小波变换及其逆变换}{80}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}小波变换的性质}{84}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}小波的构造}{85}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}离散小波变换}{88}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}小波系与小波集}{91}{subsection.6.5}%
+\contentsline {section}{\numberline {A}常用的Fourier变换对}{95}{appendix.A}%
+\contentsline {section}{\numberline {B}算数常用结论}{96}{appendix.B}%
+\contentsline {subsection}{\numberline {B.1}算数不等式}{96}{subsection.B.1}%
+\contentsline {subsection}{\numberline {B.2}多重指标}{98}{subsection.B.2}%

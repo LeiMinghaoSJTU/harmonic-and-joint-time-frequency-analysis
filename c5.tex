@@ -1,0 +1,98 @@
+\chapter{小波变换理论}
+\section{连续小波变换}
+
+\begin{definition}
+    由平均值为零 \(\int_{-\infty}^{+\infty} \psi(t) \,dt = 0\) 的\textbf{基小波}（母小波）\(\psi(t)\) 通过伸缩和平移生成的函数族：
+\[
+\psi_{a,b}(t) = |a|^{-1/2} \psi \left( \frac{t - b}{a} \right), \quad a, b \in \mathbb{R},\ a \neq 0
+\]
+称为\textbf{小波函数族}\index{xiaobohanshuzu@小波函数族}\label{xiaobohanshuzu}，其中 $a$ 为伸缩因子，$b$ 为平移因子。
+\end{definition}
+
+\begin{definition}
+若小波函数 \(\psi(t)\) 的傅里叶变换 \(\hat{\psi}(\omega)\) 满足允许性条件：
+\[
+C_{\psi} = \int_{-\infty}^{+\infty} \left| \frac{\hat{\psi}(\omega)}{\omega} \right|^2 d\omega < \infty
+\]
+则称 \(\psi(t)\) 为\bi{允许小波}{yunxuxiaobo}。
+\end{definition}
+
+\begin{remark}
+    \begin{enumerate}
+        \item 从平均值为0可以推导出 $\int_{\mathbb{R}}\psi (t)t^n\,dt=0$.
+        \item 允许小波一定是基小波，因为此时必然 $\hat{\psi}=0$.
+    \end{enumerate}
+\end{remark}
+
+\subsection{定义4-3：连续小波变换（CWT）}
+对任意 \(f(t) \in L^2(\mathbb{R})\)，其连续小波变换定义为：
+\[
+W_f(a, b) = |a|^{-1/2} \int_{-\infty}^{+\infty} f(t) \psi^* \left( \frac{t - b}{a} \right) dt
+\]
+
+\subsection{定义4-4：卷积形式的小波变换}
+另一种等价定义：
+\[
+Wf(s, x) = f * \psi_s(x) = \frac{1}{s} \int_{-\infty}^{+\infty} f(t) \psi \left( \frac{x - t}{s} \right) dt
+\]
+其中 \(\psi_s(t) = \frac{1}{s} \psi \left( \frac{t}{s} \right)\)。
+
+\section{重要结论}
+
+\subsection{时频窗口自适应特性}
+小波变换的时频窗口大小随尺度 \(a\) 变化：
+\begin{itemize}
+    \item 时窗宽度：\(2a \Delta_\psi\)
+    \item 频窗宽度：\(2 \Delta_{\hat{\psi}} / a\)
+    \item 时频窗口面积恒定：\(S = 4 \Delta_\psi \Delta_{\hat{\psi}}\)
+\end{itemize}
+高频时时间分辨率高，低频时频率分辨率高，实现“数学显微镜”效果。
+
+\subsection{恒Q滤波特性}
+小波变换相当于一个恒Q带通滤波器：
+\[
+Q = \frac{\omega_0}{BW} = \frac{\omega_v^0}{2 \Delta_{\hat{\psi}}} = \text{常数}
+\]
+
+\subsection{小波逆变换（重构公式）}
+若 \(\psi(t)\) 为允许小波，则信号可重构为：
+\[
+f(t) = \frac{1}{C_\psi} \iint_{-\infty}^{+\infty} W_f(a, b) \psi_{a,b}(t) \frac{da db}{a^2}
+\]
+
+\subsection{能量守恒}
+\[
+\int_{-\infty}^{+\infty} |f(t)|^2 dt = \frac{1}{C_\psi} \iint_{-\infty}^{+\infty} |W_f(a, b)|^2 \frac{da db}{a^2}
+\]
+
+\subsection{冗余性与再生核}
+连续小波变换存在信息冗余，再生核函数定义为：
+\[
+K_\psi(a_1, a_2; b_1, b_2) = \frac{1}{C_\psi} \int_{-\infty}^{+\infty} \psi_{a_1,b_1}(t) \psi_{a_2,b_2}^*(t) dt
+\]
+用于度量小波系数之间的相关性。
+
+\subsection{基本性质}
+\begin{itemize}
+    \item \textbf{线性}：\(W_f(a,b)\) 是线性变换
+    \item \textbf{平移共变}：\(f(t - b_0) \leftrightarrow W_f(a, b - b_0)\)
+    \item \textbf{伸缩共变}：\(f(a_0 t) \leftrightarrow \frac{1}{\sqrt{a_0}} W_f(a_0 a, a_0 b)\)
+    \item \textbf{微分运算可交换}：\(\frac{\partial}{\partial t} W_f = W_{\frac{\partial f}{\partial t}}\)
+    \item \textbf{局域正则性}：若 \(f \in C^m(t_0)\)，则 \(|W_f(a, b)| \leq a^{m+1/2}\)
+\end{itemize}
+
+\subsection{典型小波函数}
+\begin{itemize}
+    \item \textbf{Haar小波}：紧支撑、正交、对称
+    \item \textbf{Mexico草帽小波}：实值、对称、无限支撑
+    \item \textbf{Morlet小波}：复值、近似允许小波、常用于相位分析
+    \item \textbf{Shannon小波}：复值、频带有限
+    \item \textbf{复频率B-样条小波}：频带有限、阶次可调
+\end{itemize}
+
+\subsection{与维格纳-威尔分布的关系}
+连续小波变换的尺度谱与WVD满足仿射相关关系：
+\[
+|W_f(a, b)|^2 = \frac{1}{2\pi} \iint_{-\infty}^{+\infty} \text{WVD}_f(x, y) \cdot \text{WVD}_\psi\left( \frac{x - b}{a}, a y \right) dx dy
+\]
+表明CWT的尺度谱可视为WVD的平滑版本。

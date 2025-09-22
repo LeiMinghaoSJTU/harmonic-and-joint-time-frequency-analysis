@@ -1,0 +1,269 @@
+\section{Schwartz函数空间}
+\noindent【记号说明】在本节中我们采用下面的记号：
+对于向量$x=(x_1,\cdots,x_n),\,a=(a_1,\cdots,a_n)$，用$x^a$表示$x_1^{a_1}x_2^{a_2}\cdots x_n^{a_n}$
+(通常要求$a\in \NN^n$，详见附录``多重指标'')。此时，记
+$|x|=\sqrt{x_1^2+\cdots+x_n^2},\,|a|=a_1+\cdots+a_n$.
+\begin{definition}
+   设$a,b\in \NN^n,\,\rho_{a,b}(f):=\sup_{x\in \RN} \left| x^a \nabla^bf(x) \right|$，其中
+   \begin{equation*}\nabla=\left(\frac{\partial  }{\partial x_1},\cdots,\frac{\partial }{\partial x_n }\right),\,\left( \frac{\partial  }{\partial x_i} \right) ^0:=1,\,x_i^0:=1.\end{equation*} 
+   记$\mathscr{S}(\RN):=\left\{ f\in C^{\infty}(\RN)\,:\,\rho_{a,b}(f)<\infty,\,\any a,b\in \NN^n  \right\} $
+   为\textbf{Schwartz函数空间}\index{schwartzhanshukongjian@Schwartz函数空间}\label{schwartzhanshukongjian}，
+   其中的函数称为Schwartz函数。之后若不加说明，都直接用$\mathscr{S}$表示$\mathscr{S}(\RN)$.
+\end{definition}
+
+\begin{property}
+   \begin{enumerate}
+      \item $\mathscr{S}$是线性空间，且关于乘多项式、求偏导封闭；
+      \item 两个Schwartz函数的乘积依然是Schwartz函数；
+      \item $\rho_{a,b}$是$\mathscr{S}$上的半范数，称为\textbf{Schwartz半范数}\index{schwartzbanfanshu@Schwartz半范数}\label{schwartzbanfanshu}；
+      \item Schwartz函数(以及乘上任何多项式、求任意阶导数)是$L^p\,(0< p<\infty)$可积、本性有界、Lipschitz连续的，并在无穷远处趋于0；
+      \item 具有紧支集的光滑函数是Schwartz函数；
+      \item 作为$L^p(\RN)\,(1\leq p<\infty)$的子空间，$\overline{\mathscr{S}}=L^p(\RN)$；作为$C_0\subset L^\infty(\RN)$的子空间，$\overline{\mathscr{S}}=C_0$；
+      \item $\mathscr{S}$关于Fourier变换、逆变换封闭：若$f\in \mathscr{S}$，则$\hat{f},\,\check{f}\in \mathscr{S}$；
+      \item 若$f,g\in \mathscr{S}$，则$f*g\in \mathscr{S}$，并且
+      $$\begin{aligned}
+        & (f*g)^\wedge=\hat{f}\hat{g},\quad &&(f*g)^\vee=\check{f}\check{g}, \\
+         &(fg)^\wedge=\hat{f}*\hat{g}, \quad &&(fg)^\vee=\check{f}*\check{g}
+      .\end{aligned}$$
+      \item 若$f,g\in \mathscr{S}$，则$\nabla^b(f*g)=(\nabla ^bf)*g=f*(\nabla^b g)$.
+   \end{enumerate} 
+\end{property}
+
+\begin{hint}
+    (7)：由于$\any a,b\in \NN^n,\ \nabla^a(x^bf(x))\in \mathscr{S}\subset L^1$，故其Fourier变换有界。根据\ref{fourierbianhuandexingzhi}的微分性质，
+     \begin{equation*}|\lambda^a \nabla^b \hat{f}(\lambda)|=\left|(-i)^{a+b}\left( \nabla^a(x^bf(x)) \right)^\wedge(\lambda)\right| <\infty.\end{equation*}
+     从而$\hat{f}\in \mathscr{S} $.
+     而$\check{f}(\lambda)=\hat{f}(-\lambda)$，故$\check{f}\in \mathcal{F}$.\\ 
+     (8)：$f,g\in \mathcal{F}$，由(7)知$\hat{f},\,\hat{g}\in \mathscr{S}$，由(2)知$\hat{f}\hat{g}\in \mathcal{F}\subset L^1$，故Fubini定理成立，易证前两个式子；
+     由于$f,\,\hat{f}\in \mathcal{F}\subset L^1$，故反演公式成立，易证后两个式子。\\ 
+     (9)：先证明求一阶偏导的情况(因为$\mathscr{S}\subset L^1$，可利用控制收敛定理)。
+\end{hint}
+
+
+\begin{proposition}
+   $f\in \mathscr{S} \iff \any b\in \NN^n,\,N\in \NN,\,\left\lvert \nabla^b f(x) \right\rvert \lesssim_{b,N} \left( 1+|x|  \right)^{-N}$.
+\end{proposition}
+\begin{proof}
+   ``$\Leftarrow$'' ：注意$|x^a|=|x_1^{a_1}\cdots x_n^{a_n}|\leq |x|^{a_1}\cdots |x|^{a_n}=|x|^{|a|}\leq (1+|x|)^{|a|}$即可；
+ ``$\Rightarrow$''  ：
+%  不然，设存在$b\in \NN^n,\,N\in\NN$，使得任给$M>0$，存在$x\in \RN$ ，$|\nabla^b f(x)|(1+|x|)^N>M$，设$x$的绝对值最大的分量为
+%    $x_r>0$，则 
+%    $\sqrt{n}x_r\geq |x|$ ，从而$|(\sqrt{n}x_r+1)^N\nabla^b f(x)|>M$，矛盾。
+注意$|\nabla^b f(x)|(1+|x|)^N\leq  |\nabla^b f(x)|(1+\sum_{i=1}^n|x_i|)^N\lesssim _N \sum_{|a|\leq N}\rho_{a,b}(f)$即可。
+\end{proof}
+
+\begin{proposition}
+   我们将$(a,b)\in \NN^n\times \NN^n$按顺序排列，使其与正整数集一一对应。
+   记这个一一对应为$\varphi:\,(a,b)\mapsto \varphi(a,b)\in \ZZ_+$.\ 那么可记
+   $\rho_{\varphi(a,b)}(f):=\rho_{a,b}(f)=\sup_{x\in \RN} \left| x^a \nabla^bf(x) \right|$.\ 
+   于是在Schwartz函数空间$\mathscr{S}$上可以定义度量：
+   \begin{equation*}
+      d(f,g)=\sum_{i=1}^{\infty}\frac{1}{2^i}\frac{\rho_{i}(f-g)}{1+\rho_i(f-g)}
+   .\end{equation*}
+\end{proposition}
+\begin{proof}
+   注意到$\frac{x}{1+x}$在$(0,\infty)$单增，故由$\rho_i(f+g)\leq \rho_i(f)+\rho_i(g)$可见
+   \begin{equation*}
+      \begin{aligned}
+         \sum_{i=1}^N \frac{\rho_i(f+g)}{1+\rho_i(f+g)}&\leq  \sum_{i=1}^N \left(\frac{\rho_i(f)}{1+\rho_{i}(f)+\rho_i(g)}+\frac{\rho_i(g)}{1+\rho_{i}(f)+\rho_i(g)}\right)
+   \\ &\leq \sum_{i=1}^N \left( \frac{\rho_i(f)}{1+\rho_{i}(f)}+\frac{\rho_i(f)}{1+\rho_i(g)} \right) 
+      .\end{aligned}
+   .\end{equation*}
+   两边令$N\to \infty$可见三角不等式成立。易于证明非负性和对称性。
+\end{proof}
+
+下面的命题给出了$\mathscr{S}$中收敛性的刻画。
+\begin{proposition}\label{shoulianxingdekehua}
+   在$\mathscr{S}$中，$\varphi_k \to \varphi\quad (k\to\infty) \iff \rho_{a,b}(\varphi_k-\varphi)\to 0\quad (k\to\infty)$对$\any a,b\in \NN^n$成立。
+\end{proposition}
+
+根据上面的命题容易看出，
+   在$\mathscr{S}$中，$\varphi_k \to \varphi\quad (k\to\infty) $，则$\varphi_k$及其任意阶偏导都一致收敛于$\varphi$，从而处处收敛、依测度收敛于
+   $\varphi$；同时，根据Lebesgue控制收敛定理可见$\varphi_k$也$L^p\,(0<p<\infty)$收敛于$\varphi$.
+\,下面的命题更直观地说明了Schwartz函数的$L^p$范数能被Schwartz半范数的和所控制：
+\begin{proposition}\label{schwartzhanshudelpfanshubeikongzhi}
+   设$f\in\mathscr{S}(\RN)$，则对$\any 0<p\leq \infty,\,b\in \NN^n$，成立
+   \begin{equation*}
+      \left\lVert \nabla^b f  \right\rVert _p\lesssim _{p,n} \sum_{|a|\leq \left\lfloor \frac{n+1}{p}\right\rfloor +1} \rho_{a,b}(f)
+   .\end{equation*}
+   其中$\left\lfloor \quad \right\rfloor $记号表示向下取整。
+\end{proposition}
+\begin{proof}
+   设$C_1(p)=\max\{1,2^{\frac{1}{p}-1}\},\,C_2(n)=\int_{\{|x|>1\}}|x|^{-(n+1)}\, dx,\,V(n)$为$n$维单位球体积，
+   根据Minkowski不等式可见$|a+b|^\frac{1}{p}\leq C_1(p)\left( |a|^{\frac{1}{p }}+|b|^{\frac{1}{p }} \right) $，从而
+   \begin{align*}
+      \left\lVert \nabla^b f  \right\rVert _p 
+      &\leq \left(  \int_{\{|x|\leq 1\}} (\rho_{0,b} (f))^p \,dx +
+      \int_{\{|x|>1\}}\sup_{|x|>1}\left(|x|^{n+1}|\nabla^b f|^p\right)|x|^{-(n+1)}\, dx  \right)^{\frac{1}{p}}\\ 
+      &\leq C_1(p)\left(\rho_{0,b} (f) \left(  V(n) \right)^{\frac{1}{p}}+ \sup_{|x|>1}\left(|x|^{\frac{n+1}{p}}|\nabla^b f|\right)(C_2(n))^{\frac{1}{p}} \right) \\ 
+      &\lesssim _{n,p}\rho_{0,b} (f) + \sup_{|x|>1}|x|^{\lfloor \frac{n+1}{p}\rfloor+1}|\nabla^b f| \\ 
+      &\lesssim _{n,p}\rho_{0,b} (f) + \sup_{x\in\RN}\sum_{|a|=\left\lfloor \frac{n+1}{p}\right\rfloor +1} |x^a\nabla^b f|\ \lesssim _{n,p} \sum_{|a|\leq \left\lfloor \frac{n+1}{p}\right\rfloor +1} \rho_{a,b}(f)
+   .\end{align*}
+第二行小于等于由\ref{ajiabdencifang}可见，第四行第一个近似小于等于由\ref{duochongzhibiaodexingzhi}的(2)可见。
+\end{proof}
+
+\begin{proposition}\label{schwartzhanshukongjianlingyuji}
+Schwartz函数空间中，原点的可数邻域基中元素形如
+\begin{equation*}
+   N_{l,m,\ee}=\{\varphi\in \mathscr{S}\,:\,\sum_{|a|\leq l,|b|\leq m}\rho_{a,b}(\varphi)<\ee\},\,l,m\in \NN,\,\ee\in \mathbb{Q}_+
+.\end{equation*}   
+\end{proposition}
+
+\begin{property}
+     \begin{enumerate}
+      \item  $T_{a,b}:\mathscr{S}\to \mathscr{S},\,f\mapsto x^a  \nabla^b f$给出了$\mathscr{S}$上的连续线性映射；
+      \item  设$\varphi\in \mathscr{S},\,h=(0,\cdots,0,h_i,0,\cdots,0)\in \mathbb{R}^{n},\,v\in\mathbb{R}^{n}$，则在空间$\mathscr{S}$中有
+      \begin{equation*}\tau_v\varphi \to \varphi,\quad \frac{\varphi-\tau_h\varphi }{h_i}\to \varphi_{x_i}\quad (|v|,\,|h|\to 0).\end{equation*}
+      \item $\mathscr{S}$是完备的度量空间；
+      \item $C^\infty_c(\RN)$是$\mathscr{S}$的稠密子集；
+      \item $\mathscr{S}$是可分的度量空间，
+     \end{enumerate}
+\end{property}
+\begin{hint}
+    (2)：根据命题\ref{shoulianxingdekehua}，考虑
+    \begin{equation*}h(x)=x^a\nabla^b(-\tau_v\varphi(x)+\varphi(x)),\,g(x)=x^a\nabla^b\left(\frac{-\tau_h\varphi(x)+\varphi(x)}{h_i}-\varphi_{x_i}(x)\right).\end{equation*}
+    在$\RN$上的上确界即可。$h(x),\,g(x)$是Schwartz函数，在无穷远处趋于0；在有界集中，$f,g \to 0\quad (|v|,\,|h|\to 0)$. \\ 
+    (3)：设$\{f_k\}$为Cauchy列，则任取$ a,b\in \NN^n$，设$h_k=x^a\nabla ^b f_k$一致收敛于$h$，$\nabla h_k$一致收敛于$H$
+   %  那么任给$x^0\in \RN$，设向量值函数
+   %  \begin{equation*}
+   %  g_k(x)= g_k(x_1,\cdots,x_n)=\begin{cases}
+   %   \left(   \frac{h_k(x_1)-h_k(x_1^0)}{x_1-x^0_1},\cdots,  \frac{h_k(x_n)-h_k(x^0_n)}{x_n-x^0_n}\right)& x\ne x^0\\ 
+   %    \nabla h_k(x_0) & x=x^0
+   %   \end{cases}
+   %  .\end{equation*}
+   %  由微分中值定理易证$g_k$的每个分量连续，并且一致收敛，从而一致收敛于连续函数。故$g_k$一致收敛于连续函数
+   %  \begin{equation*}
+   %    g(x)= g(x_1,\cdots,x_n)=\begin{cases}
+   %     \left(   \frac{h(x_1)-h(x_1^0)}{x_1-x^0_1},\cdots,  \frac{h(x_n)-h(x^0_n)}{x_n-x^0_n}\right)& x\ne x^0\\ 
+   %      H(x_0) & x=x^0
+   %     \end{cases}
+   %    .\end{equation*}
+    %  这说明了$h$在$x^0$处梯度存在，且为$\lim_{n \to \infty} \nabla h_n=H$.\ 
+      。类似一元函数中的讨论可证%$x^a\nabla^b f_k$一致收敛于可导函数，
+      $h$可导，其梯度就是$H$.\ 
+      进一步由$a,b$的任意性易见$f_k$一致收敛于光滑函数$f$，且$\any a,b\in \NN^n,\,\sup_{x\in\RN}\left\lvert x^a \nabla^b f(x) \right\rvert <\infty$.\\
+      (4)：任取$f\in \mathscr{S}$，可以选取支集在$\{|x|< 2n\}$内的光滑函数$f_n$，使得$f_n\equiv f\, (|x|< n)$\,(严格证明可以利用单位分解定理)。
+   \end{hint}
+
+
+   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%555
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%55
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%55
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{缓增广义函数}
+\begin{definition}
+   记$\mathscr{S}^\prime$为$\mathscr{S}$的对偶空间，即$\mathscr{S}$上连续线性泛函全体。
+   我们称$\mathscr{S}^\prime$中的元素为\textbf{缓增广义函数}\index{huanzengguangyihanshu@缓增广义函数}\label{huanzengguangyihanshu}（有的文献也称为“分布”）。
+
+
+   如果存在$k\in \NN_+,\,p\in [1,\infty]$，使得$\frac{f(x)}{(1+|x|^2)^k}\in L^p$，就说$f$是
+\textbf{缓增$L^p$函数}\index{huanzenglphanshu@缓增$L^p$函数}\label{huanzenglphanshu}，特别地，当$\frac{f(x)}{(1+|x|^2)^k}\in L^\infty$，就说
+$f$为\textbf{缓增函数}\index{huanzenghanshu@缓增函数}\label{huanzenghanshu}。
+\end{definition}
+
+\begin{example}
+   \begin{enumerate}
+      \item 任给$f\in L^p\,(1\leq p\leq \infty),\,L_f:\,\mathscr{S}\to \RR,\,\varphi\mapsto \int_{\RN}f \varphi \,dx$是缓增广义函数。
+      事实上，根据命题\ref{schwartzhanshudelpfanshubeikongzhi}，$\any \varphi\in \mathscr{S}$，有
+      \begin{equation*}
+      |L_f(\varphi)|=\left\lvert \int_{\RN}f\varphi\,dx \right\rvert \leq \left\lVert f  \right\rVert _p \left\lVert \varphi  \right\rVert _{p^\prime}\lesssim_{n,p^\prime} \left\lVert f  \right\rVert _p \sum_{|a|\leq \left\lfloor \frac{n+1}{p^\prime} \right\rfloor }\rho_{a,0}(\varphi)
+      .\end{equation*}
+      若在$\mathscr{S}$中$\varphi\to 0$，易见$L_f(\varphi)\to 0$.
+      \item 缓增$L^p$函数$f$对应着一个缓增广义函数$L_f$；
+      \item 设$\mu$是一个有限测度，则$L_\mu:\mathscr{S}\to \RR,\,\varphi\mapsto \int_{\RN}\varphi \,d\mu$是缓增广义函数；
+      \item 任给$x_0\in \RN,\,b\in \NN^n,\,L(\varphi)=\nabla^b\varphi(x_0)$是缓增广义函数，特别地，$\delta(\varphi)=\varphi(0)$是缓增广义函数，并且 $\any f\in \mathscr{S},\,\delta * f=f$.
+   \end{enumerate}
+\end{example}
+
+当某个函数(或者测度)对应一个缓增广义函数时，我们就将这个函数(或者测度)与缓增广义函数不做区分。
+比如说，设$u$为$L^p$函数，$\varphi\in \mathscr{S}$，我们将$u$视为缓增广义函数，并记$u(\varphi)=\int_{\RN}u\varphi\,dx$.
+
+
+\begin{proposition}
+   线性泛函$L\in \mathscr{S}^\prime$是缓增广义函数的充分必要条件是，存在自然数$l,m$，使得$\any f\in \mathscr{S}$，成立
+   \begin{equation*}
+      |L(f)|\lesssim \sum_{|a|\leq l,\,|b|\leq m}\rho_{a,b}(f)
+   .\end{equation*}
+\end{proposition}
+\begin{hint}
+    利用命题\ref{schwartzhanshukongjianlingyuji}证明必要性。
+\end{hint}
+
+\begin{definition}
+   设$u\in \mathscr{S}^\prime,\,f,g\in \mathscr{S}$，我们记$\left\langle u , f  \right\rangle:=u(f)$.\ 定义
+   \begin{enumerate}
+      \item \textbf{广义函数的平移}：$\left\langle \tau_h u  , f  \right\rangle:=\left\langle u  , \tau_{-h}f  \right\rangle$；
+      \item \textbf{广义函数的乘积}\index{guangyihanshudechengji@广义函数的乘积}\label{guangyihanshudechengji}：$\left\langle uh  ,g  \right\rangle:=\left\langle u  , hg \right\rangle,\,h\in \mathscr{S}$；
+      %\,h\in C^\infty,\,|\nabla^b h|\leq (1+|x|)^{k(b)}$；
+      \item \textbf{广义函数的反射}：$\left\langle \tilde{u } , f   \right\rangle:=\left\langle u  , \tilde{f} \right\rangle$；
+      \item \textbf{广义函数的卷积}\index{guangyihanshudejuanji@广义函数的卷积}\label{guangyihanshudejuanji}：$\left\langle u*f,g   \right\rangle:=\left\langle u  , \tilde{f}*g \right\rangle\quad (\tilde{f}(x)=f(-x))$；
+      \item \textbf{广义函数的导数}\index{guangyihanshudedaoshu@广义函数的导数}\label{guangyihanshudedaoshu}：$\left\langle \nabla^b u, g \right\rangle:=(-1)^{|b|}\left\langle u  , \nabla^b g  \right\rangle$；
+      \item \bi{广义函数的Fourier变换}{guangyihanshudefourierbianhuan}：$\left\langle \hat{u}  ,f  \right\rangle:=\left\langle u  , \hat{f } \right\rangle,\,\,\left\langle \check{u } , f  \right\rangle := \left\langle u  , \check{f} \right\rangle$；
+   \item \textbf{广义函数与线性变换复合}：设 $A$ 为可逆矩阵，则 $$\left\langle u\circ A  , \varphi \right\rangle:= \det A^{-1} \left\langle u  , \varphi\circ A^{-1} \right\rangle.$$
+\item \textbf{广义函数的支集}\index{guangyihanshudezhiji@广义函数的支集}\label{guangyihanshudezhiji}：设 $u \in \mathscr{D}^\prime(\mathbb{R}^{n}):=(C_0^\infty(\mathbb{R}^{n}))^{*}$.\,则$$
+\mathrm{supp}\,u:=\bigcap \{K\,\text{为闭集}\,:\,\any \varphi\in C_0^\infty(\mathbb{R}^{n}),\,\mathrm{supp}\,\varphi\subseteq K^c,\,\,\left\langle u  , \varphi \right\rangle=0\}.
+$$  
+\end{enumerate}
+\end{definition}
+
+\begin{property}
+   设$u\in \mathscr{S}^\prime,\,f,g\in \mathscr{S}$，则以下性质成立：
+    \begin{enumerate}
+      \item \textbf{结合律}：$(u*f)*g=u*(f*g)$；
+      \item \textbf{卷积的Fourier变换}：$(u*f)^\wedge=u^\wedge f^\wedge$；
+      \item \textbf{积分与广义函数作用可交换}：$\left\langle u ,\int_{\RN}f(x,t)\,dt \right\rangle=\int_{\RN}\left\langle u , f(x,t) \right\rangle \,dt$；
+    \end{enumerate} 
+\end{property}
+% \begin{hint}
+%     (3)：对于有界集，根据Riemann积分定义可见结论成立；$\RN$的情况只用证明在$\mathscr{S}$中，$\int_{|x|\leq N}f(x,t)\,dt\to \int_{\RN}f(x,t)\,dt$留！！！ 
+% \end{hint}
+\begin{example}
+ 设 $\left\langle \delta_{x_0} , f  \right\rangle=f(x_0)$，则
+ $\delta_{x_0}=\tau_{x_0}\delta_0$，
+ $\widehat{\nabla ^a \delta_{x_0}}=(2\pi i x)^a e^{-2\pi i x\cdot x_0} $，
+ $\delta_{x_0}*f=\tau_{x_0}f=f(\cdot -x_0)$，$\mathrm{supp}\,\delta_{x_0}=\{x_0\}$.
+ \,特别地，
+     $\hat{\delta_0}=1,\,\delta_0 * f=f$.
+\end{example}
+
+\begin{proposition}
+   $\mathcal{F}:\,\mathscr{S}^\prime\to \mathscr{S}^\prime,\,u\mapsto \hat{u}$是线性同构、拓扑同胚。
+\end{proposition}
+
+我们知道卷积可以提升一个函数的光滑性，对于缓增广义函数，我们也有类似的结论：
+\begin{proposition}
+   若$u\in \mathscr{S}^\prime,\,f\in \mathscr{S}$，则$u*f$可视作光滑函数，即存在唯一光滑函数$g$使得
+   \begin{equation*}
+   \left\langle g ,\varphi  \right\rangle :=  \int_{\RN}g(x)\varphi(x)\,dx=\left\langle u*f  , \varphi \right\rangle =\left\langle u , \tilde{f }*\varphi \right\rangle ,\,\any \varphi(x)\in \mathscr{S}
+   .\end{equation*}
+   事实上，$g(x)=\left\langle u  , \tau_x \tilde{f} \right\rangle=\left\langle u  , f(x-t) \right\rangle _t$，并且$g(x)$及其任意阶偏导数是缓增函数，即存在$k=k(b)\geq 0$，使得$|\nabla ^bg(x)|\lesssim _b (1+|x|)^{k(b)}$.
+\end{proposition}
+% \begin{proof}
+%    留\\
+%    注意
+%    $|(w+x)^a|\leq\prod_{j=1}^{n}(w_j+x_j)^{|a|}\leq (1+|x|)^{n|a|}\prod_{j=1}^{n}\left(\frac{w_j+|x|}{1+|x|}\right)^{|a|}\leq (1+|x|)^{n|a|}\prod_{j=1}^{n}\left(w_j+1\right)^{|a|}$
+% \end{proof}
+\begin{proof}
+   见\booka P127 Theorem 2.3.20.
+\end{proof}
+
+\begin{example}
+   \begin{enumerate}
+      \item 缓增广义函数 $u=\delta$ 当且仅当对任意 $f\in\mathscr{S},\,u*f=f$；
+      \item  缓增广义函数 $F$ 是位势方程 $\Delta u=f$ 的基本解，当且仅当 $\Delta F=\delta$，当且仅当 $\any \varphi \in \mathscr{S},\,F*\Delta\varphi=\varphi$；并且 $F*f$ 是位势方程的特解。
+   \end{enumerate}
+\end{example}
+
+\begin{definition}
+   称函数空间到函数空间的算子 $B$ 是\textbf{时不变算子}\index{shibubiansuanzi@时不变算子}\label{shibubiansuanzi}，若它与平移算子可交换：$\any h\in \RN,\,\tau_hB=B\tau_h$.
+\end{definition}
+
+\begin{proposition}[线性时不变算子的刻画]
+   \label{juanjixingsuanzidekehua}
+   设$B:\,L^p\to L^q,\,(1\leq p,q\leq \infty)$是连续时不变线性算子，
+   那么存在唯一缓增广义函数$u$，使得
+   \begin{equation*}\any f\in \mathscr{S}\subset L^p,\,B(f)=u*f\in L^q\subset \mathscr{S}^\prime.\end{equation*}
+\end{proposition}
+该结论也称为\textbf{Schwartz核定理}\index{Schwartzhedingli@Schwartz核定理}\label{Schwartzhedingli}。

@@ -1,0 +1,520 @@
+\chapter{小波变换理论}
+
+ 第4章小波变换与时频分析
+
+大家已经知道，短时傅里叶变换（STFT）虽然克服了傅里叶变换（FT）的不足，实现了分析信号$s(t)$ 的局部性质，但它仍存在一些不足。首先是短时傅里叶变换分析信号的局部性受到限制，因为一旦窗函数h(t)取定，其窗口(时宽$\Delta_{h}$ ，频宽$\Delta_{\hat{h}}$ 大小也随之确定，因此当信号的时变或频变小于窗口的宽度，这时“短时平稳”的假设就失去意义，这时用短时傅里叶变换来分析这种短时高频信号的局部难以获得理想的结果。其次，短时傅里叶变换没有快速算法。
+
+然而，在实际应用中，对时变信号的分析，总希望时频窗口具有自适应，即根据分析的需要自动改变$\Delta_{h}$ 和$\Delta_{\hat{h}}$ 的大小，高频时频窗大，时窗小；低频时频窗小， 时窗大。那么什么信号分析方法具有自适应性的时频窗口呢？这将是这章要讨论的内容一小波变换（wavelettransform，WT)。
+
+小波变换与短时傅里叶变换一样，属于时频分析方法中第一类分析方法：核函数分解法（atomicdecomposition.AD），即为线性时频描述。本章将重点介绍小波变换的一些基本概念、基本原理以及小波变换与维格纳-威尔分布（WVD）的关系等内容[12-18]。
+
+ 4.1连续小波变换
+
+小波变换是由法国科学家Morlet于1984年在进行地震数据分析时提出的21.22]，他在分析地震波的局部时，发现传统的傅里叶变换难以达到要求， 从而引入小波概念。
+
+定义41小波是由一个满足条件
+
+$$\int_{-\infty}^{+\infty}\psi(t)\mathrm{d}t=0$$
+
+的函数$\psi(t)$ ，通过平移和伸缩而产生的函数族
+
+$$\psi_{a,b}(t)=\begin{vmatrix}a\end{vmatrix}^{-1/2}\psi\biggl(\frac{t-b}{a}\biggr),\quad a,b\in\mathbf{R}\:,\quad a\neq0$$
+
+其中， $\psi(t)$ 称为基小波或母小波， $a$ 为伸缩因子(也称为尺度因子)， $b$ 为平移因子。式（4-1-2）称为基小波$\psi(t)$ 生成的连续小波。
+
+定义4-2若函数$\psi(t)$ 的傅里叶变换$\hat{\psi}(\omega)$ 满足
+
+$$C_{\psi}=\int_{-\infty}^{+\infty}\frac{\mid\hat{\psi}(\omega)\mid^{2}}{\mid\omega\mid}\mathrm{d}\omega<\infty $$
+
+------------------------------------------------------------------
+
+其中，w(@)=+w(t)e-iodr，则称$\psi(t)$ 为允许小波(admissible wavelet)，条件式（4-1-3）称为允许性条件（admissible condition)。
+
+容易看出允许条件蕴含着$\hat{\psi}(0)=0$ ，因此允许小波一定是基小波。
+
+在数学上，满足式(4-1-1)的均值为零的小波函数$\psi(t)$ ，甚至$\psi(t)$ 的高阶矩也应为零，即
+
+$$\int_{-\infty}^{+\infty}t^{k}\psi(t)\mathrm{d}t=0\:,\quad k=0,1,\cdots,K-1$$
+
+这意味着小波函数$\psi(t)$ 只有在实轴$t$ 上取值有正负才能保证式（4-1-1）的积分为零，所以$\psi(t)$ 应具有振荡性，即在图形上具有“波"的形状。另外，由于$\psi(t)\in L^{1}(\mathbf{R})\cap L^{2}(\mathbf{R})$ y() L'(R)N L(R) $\psi ( t) \in L^{1}( \mathbf{R} ) \cap L^{2}( \mathbf{R} )$ , $\int _{- \infty }^{+ \infty }| \psi ( t) |$d$t<\infty$ $\int_{-\infty}^{+\infty}|\psi(t)|$d$t<\infty$ $\int_{-\infty}^{+\infty}|\psi(t)|$d$t<\infty$ ，因此小波函数$\psi(t)$ 只在一个“小”的范围内波动，即小波函数$\psi(t)$ 的定义域是紧支撑的(compact support)，当超出一定范围时，其波动的幅度迅速衰减为零，具有速降性。
+
+从频域看，由于$\left.\hat{\psi}(\omega)\right|_{\omega=0}=\int_{-\infty}^{+\infty}\psi(t)$d$t=0$ ，因此基小波$\psi(t)$ 的频谱局限在一个“小”的频带内，即具有带通性。因而小波函数$\psi_{a,b}(t)$ 也具有带通性，由傅里叶变换的尺度变换性质
+% $$\begin{array}{rcl}\text{若}s(t)&\xrightarrow{F}&\hat{s}(\omega)&\text{则}&s(at)&\xrightarrow{F}&\frac{1}{|a|}\hat{s}\biggl(\frac{\omega}{a}\biggr)\end{array}$$
+
+可知小波函数$\psi_{a,b}(t)$ 的带通宽度是随着参数因子$a$ 的变化而变化。图4-1给出了小波函数$\psi_{a,b}(t)$ 以及它的频谱$\hat{\psi}_{a,b}(\omega)$ 随尺度因子$a$ 的变化关系示意图，从图中看出，随着参数$a$ 的减小， $\psi_{a,b}(t)$ 的支撑区也随之变窄，而$\hat{\psi}_{a,b}(\omega)$ 的频谱则随之向高频端展宽，反之亦然。
+
+![](https://storage.simpletex.cn/view/fv7YMW6YKgxROdRdtnQGgZloumEqFgUs6)
+
+图4-1小波函数$\psi_{a,b}(t)$ 及其频谱$\hat{\psi}_{a,b}(\omega)$ 随尺度参数$a$ 的变化情况
+
+当小波$\psi(t)$ 满足式（4-1-4），称该小波$\psi(t)$ 为具有$K$ 阶消失矩的小波(vanishing $K^\mathrm{th}$ moments)，这时$\hat{\psi}(\omega)$ 在$\omega=0$ 处是$K$ 次可微的，即$\hat{\psi}^{(k)}(0)=0$ $k=1,2,\cdots,K$ ，小波$\psi(t)$ 随着$K$ 的增加波形振荡就越来越强烈，
+
+------------------------------------------------------------------
+
+定义4-3设$\{ \psi _{a, b}$ . 是由式(4-1-2)给出的小波函数，对任意函数$f(t)\in L^{2}(\mathbf{R})$ 它的小波变换定义式为
+$$Wf(a,b)=\mid a\mid^{-1/2}\int_{-\infty}^{+\infty}f(t)\psi^{*}\biggl(\frac{t-b}{a}\biggr)\:\mathrm{d}t$$
+
+式（4-1-6）又称为连续小波变换（continuouswavelettransform,CWT)
+
+如果将小波变换定义式（4-1-6）与短时傅里叶变换定义式（2-1-1）进行比较可以看出，连续小波$\psi_{a,b}(t)$ 的作用与短时傅里叶变换中函数$h_{\omega,\:\tau}(t)=h(t-\tau)\mathrm{e}^{\mathrm{i}\omega\:t}$ 相似，都起到窗函数的作用，其中参数$b$ 和$\tau$ 都起平移作用，但参数$a$ 和$\omega$ 有着本质的不同。从第2章对短时傅里叶变换的讨论中我们知道，在短时傅里叶变换中， 参数$\omega$ 的大小与时频窗口的大小无关，即参数$\omega$ 的变化与时频窗口的长度和宽度无关，不改变窗口的大小，时频窗口的大小只与窗函数$h(t)$ 本身有关。当窗函数$h(t)$ 选定，时频窗口大小也随之而定。但是，在小波变换中，时频窗口大小却与参数$a$ 有关，时频窗口的长度和宽度随着参数$a$ 的变化而变化，这点可从式（4-1-5） 直观地得出。为了分析方便，不妨假设所选基小波$\psi(t)$ 和$\hat{\psi}(\omega)$ 都满足窗函数的要求，因此
+
+$\psi_{a,b}(t)$ 和$\hat{\psi}_{a,b}(\omega)$ 也就满足窗函数的要求。记基小波$\psi(t)$ 的时窗中心和半窗宽分别为$t_0^*$ 和$\Delta_{\psi}$ ， $\hat{\psi}(\omega)$ 的频窗中心和半窗宽分别为$\omega_{\psi}^{0}$ 和$\Delta_{\hat{\psi}}$ ， $\psi_{a,b}(t)$ 的时窗中心和半窗宽分别为$t_0$ 和$A_{\psi_{ab}}$ ， $\hat{\psi}_{a,b}(\omega)$ 的频窗中心和半窗宽分别为$\omega_{\hat{\psi}_{a,b}}^{0}$ 和$|A_{\hat{\psi}_{a,b}}$ 。由2.5节可得
+
+$$\begin{aligned}&\Delta_{\psi_{a,b}}=\left(\int_{-\infty}^{+\infty}(t-t_{0})^{2}\mid\psi_{a,b}(t)\mid^{2}\:\mathrm{d}t\right)^{1/2}\\&t_{0}=\frac{\int_{-\infty}^{+\infty}t\mid\psi_{a,b}(t)\mid^{2}\:\mathrm{d}t}{\int_{-\infty}^{+\infty}\mid\psi_{a,b}(t)\mid^{2}\:\mathrm{d}t}\end{aligned}$$
+
+由于$\hat{\psi}(0)=0$ ，根据傅里叶变换性质可知$\hat{\psi}_{a,b}(0)=0$ ，因此，对$\psi_{a,b}(t)$ 而言， 通频带的中心$\omega_{\hat{\psi}_{ab}}^{0}$ 是从离开频率轴原点$\omega=0$ 处来计算（图4-1(b))，其右侧波瓣的质心或一阶原点矩可由下式求得
+
+$$\omega_{\hat{\psi}_{ab}}^{0}=\frac{\int_{0}^{+\infty}\omega\mid\hat{\psi}_{a,b}(\omega)\mid^{2}\:\mathrm{d}\omega}{\int_{0}^{+\infty}\mid\hat{\psi}_{a,b}(\omega)\mid^{2}\:\mathrm{d}t}$$
+
+且其半径${:}{\mathcal{A}}_{\ddot{\psi}_{a,b}}$ （即图4-1（b）中右侧波瓣的二阶中心矩的平方根）应为
+
+$$\Delta_{\hat{\psi}_{ob}}=\left(\int_{0}^{+\infty}\left(\omega-\omega_{\hat{\psi}_{ob}}^{0}\right)^{2}\left|\hat{\psi}(\omega)\right|^{2}\mathrm{d}\omega\right)^{1/2}$$
+
+利用变量替换$(t-b)/a=u$ 可得， $\Delta_{\psi}$ 、 $\Delta_{\hat{\psi}}$ 以及$t_0^*$ 与$A_{\psi_{a,b}}$ 、 $t_{0}$ 有如下的关系式
+
+------------------------------------------------------------------
+
+$$t_{0}=\frac{\int_{-\infty}^{+\infty}t\left|\frac{1}{\sqrt{a}}\psi\left(\frac{t-b}{a}\right)\right|^{2}\mathrm{d}t}{\int_{-\infty}^{+\infty}\left|\frac{1}{\sqrt{a}}\psi\left(\frac{t-b}{a}\right)\right|^{2}\mathrm{d}t}=\frac{\int_{-\infty}^{+\infty}(au+b)\left|\psi\left(u\right)\right|^{2}\mathrm{d}u}{\int_{-\infty}^{+\infty}\left|\psi\left(u\right)\right|^{2}\mathrm{d}u}$$
+
+$$\begin{aligned}
+&=\frac{\int_{-\infty}^{+\infty}au|\psi(u)|^{2}\mathrm{d}u}{\int_{-\infty}^{+\infty}|\psi(u)|^{2}\mathrm{d}u}+\frac{\int_{-\infty}^{+\infty}b|\psi(u)|^{2}\mathrm{d}u}{\int_{-\infty}^{+\infty}|\psi(u)|^{2}\mathrm{d}u}=at_{0}^{*}+b& \text{(4} \\
+\Delta_{\psi_{a,b}}& =\left(\int_{-\infty}^{+\infty}(t-t_{0})^{2}\mid\psi_{a,b}(t)\mid^{2}\:\mathrm{d}t\right)^{1/2}=\left(\int_{-\infty}^{+\infty}(t-t_{0})^{2}\left|\frac{1}{\sqrt{a}}\psi\left(\frac{t-b}{a}\right)\right|^{2}\mathrm{d}t\right)^{1/2} \\
+&=\left(\int_{-\infty}^{+\infty}(t-t_{0})^{2}\:\frac{1}{a}\left|\psi\left(\frac{t-b}{a}\right)\right|^{2}\mathrm{d}t\right)^{1/2}=\left(\int_{-\infty}^{+\infty}(au+b-at_{0}^{*}-b)^{2}|\psi\left(u\right)|^{2}\mathrm{d}u\right)^{1/2} \\
+&=\Bigg(a^{2}\int_{-\infty}^{+\infty}(u-t_{0}^{*})^{2}\big|\psi\big(u\big)\big|^{2}\mathrm{d}u\Bigg)^{1/2}=a\Bigg(\int_{-\infty}^{+\infty}(u-t_{0}^{*})^{2}\big|\psi\big(u\big)^{2}\mathrm{d}u\Bigg)^{1/2}=aA_{\psi}\quad(4-t_{0})^{1/2} \\
+&\text{4 -4 的半系可付米的地组山}
+\end{aligned}$$
+
+$$\Delta_{\hat{\psi}_{a,b}}=\frac{\Delta_{\hat{\psi}}}{a}$$
+
+小波函数$\psi_{a,b}(t)$ 的带通中心$\omega_{\hat{\psi}_{v,b}}^{0}$ 与$\omega_{\hat{\psi}_{1,0}}^{0}=\omega_{\hat{\psi}}^{0}$ 满足下列关系
+
+$$\omega_{\hat{\psi}_{s,s}}^0=\frac{\omega_{\hat{\psi}}^0}{a}$$
+
+显然，从上述关系可得出，小波函数$\psi_{a,b}(t)$ 的带通中心$\omega_{\hat{\psi}_{\alpha,b}}^{0}$ 随着$a$ 的增大而减小，这表明带通的中心向低频分量偏移，不确定性也随之降低：反之也是如此(参见图4-1)。在时频空间(或相空间)中，围绕点$(t_0,\omega_{\hat{\psi}_{a,b}}^0)$ 的小波变换的时频窗口大小(即分辨元胞)由$(t_{0}\pm a\Delta_{\psi})\times(\frac{\omega_{\dot{\psi}}^{0}}{a}\pm\frac{A_{\dot{\psi}}}{a})$ 确定，其时窗宽为$2aA_{\psi}$ ，而频宽为2 $A_{\hat{\psi } }/ a$ ，如图4-2所示，时频窗口的面积大小为
+$$S=2a\:\Delta_{\psi}\cdot2\:\Delta_{\hat{\psi}}/a=4\:\Delta_{\psi}\:\Delta_{\hat{\psi}}$$
+
+这表明在小波变换中，时频窗口的面积仍然与尺度参数$a$ 和平移参数$b$ 无关， 但时频窗口的形状却随着尺度参数$a$ 改变而变化。对于检测高频分量，尺度参数$a>0$ 相应变小，这时时窗自动变窄，频率窗口高度增加，作为主频（中心频率）o 变大：分析检测低频率特性时，尺度参数$a>0$ 相应增大，时间窗口自动变宽，频率窗口高度减小，主频中心$\omega_{\psi_{\alpha,b}}^{0}$ 变低。换句话说，相空间中分辨元胞的宽度(时间窗口宽度）与高度（频率窗口的高度)在各处不一样，它是尺度参数$a$ 的函数，以致
+
+------------------------------------------------------------------
+
+![](https://storage.simpletex.cn/view/fnBpxNXmAUnDgcGW6P5MakGbuOSG6QaAd)
+
+图4-2连续小波变换分辨元胞相空间表示
+
+使分辨元胞的面积为海森伯（Heisenberg）测不准原理限定的一常数，实现时频窗口的自适应变化104-108]。正是小波变换的时频窗口具有自适应性，因此人们将小波变换比作“数学显微镜”。
+
+从滤波的观点来看，式（4-1-2）隐含的物理意义是，小波函数$\psi_{a,b}(t)$ 的频率$\hat{\psi}_{a,b}(\omega)$ 具有带通特性，中心频率$\omega_{0}=\omega_{\dot{\psi}_{a,b}}^{0}$ ，带宽BW= 2$\Delta _{\hat{\psi } _{\alpha , b}}$ ，那么带通滤波特性的品质因数$\varrho$ 则为
+$$Q=\frac{\omega_{0}}{\mathrm{BW}}=\frac{\omega_{\hat{\psi}_{ab}}^{0}}{2A_{\hat{\psi}_{ab}}}=\frac{a\omega_{\hat{\psi}}^{0}}{2aA_{\hat{\psi}}}=\frac{\omega_{\hat{\psi}}^{0}}{2A_{\hat{\psi}}}=\text{常数}$$
+
+即带通滤波特性的品质因数$Q$ 为一恒常数。$Q$ 为恒常数的重要意义在于，小波变换时频窗口的自适应特性相当于恒$Q$ 滤波技术，小波函数$\psi_{a,b}(t)$ 相当于一个恒$.Q$ 带通滤波器。图4-3给出短时傅里叶变换和小波变换的滤波特性，前者的带宽与分析频率$\omega$ 无关， 是恒带宽带通滤波，如图4-3（a）所示：后者的带宽则随分析频率或中心频率的提高而增加，是恒$Q$ 带通滤波，如图43（b）所示。值得注意的是，为了使用方便起见，小波变换的频率轴常采用对数坐标，这时恒$\varrho$ 特性的相对带宽是恒定的。
+
+对由允许小波$\psi(t)$ 产生的信号$f(t)$ 的连续小波变换$Wf(a,b)$ ，有如下重构$f(t)$ 的小波逆变换关系。
+
+定理4-1设函数$\psi(t)$ 为允许小波，则对一切函数$f(t),g(t)\in L^{2}(\mathbf{R})$ ，有
+
+$$C_{\psi}\langle f,g\rangle=\int\int_{-\infty}^{+\infty}Wf(a,b)Wg^{*}(a,b)\frac{\mathrm{d}a\mathrm{d}b}{a^{2}}$$
+
+$$f(t)=\frac{1}{C_{\psi}}\int\int_{-\infty}^{+\infty}Wf(a,b)\psi_{a,b}(t)\frac{\mathrm{d}a\mathrm{d}b}{a^{2}}$$
+
+其中， $C_{w}$ 满足式（4-1-3）。
+
+------------------------------------------------------------------
+
+![](https://storage.simpletex.cn/view/fy5Ptrte1iPbP0agTxud42N2TXTVysgqT)
+
+(b)小波变换的滤波特性
+
+图4-3短时傅里叶变换与小波变换的滤波特性比较
+
+证明由于$Wf(a,b)=\langle f,\psi_{a,b}\rangle$ ，因此由帕塞瓦尔(Parseval恒等式有
+% $$\begin{gathered}
+% \begin{array}{ccccc}&&&&&\\&&&&&\\&&&&&\end{array}  \\
+% Wf(a,b) =\frac{1}{2\pi}\langle\hat{f},\hat{\psi}_{a,b}\rangle=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\hat{f}(\omega)\hat{\psi}^{*}{}_{a,b}(\omega)\mathrm{d}\omega  \\
+% =\frac{\mid a\mid^{1/2}}{2\pi}\int_{-\infty}^{+\infty}\hat{f}(\omega)\mathrm{e}^{\mathrm{i}ab}\hat{\psi}^{*}(a\omega)\mathrm{d}\omega  
+% \end{gathered}$$
+
+因此
+
+$$\begin{aligned}
+&\int\int_{-\infty}^{+\infty}Wf(a,b)Wg^{*}(a,b)\frac{\mathrm{d}a}{a^{2}}\mathrm{d}b \\
+&=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\frac{\mathrm{d}a}{a^{2}}\mathrm{d}b\int_{-\infty}^{+\infty}\hat{f}(\omega)\mathrm{e}^{\mathrm{i}\omega\mathrm{b}}\hat{\psi}^{*}(a\omega)\mathrm{d}\omega\int_{-\infty}^{+\infty}g^{*}(t)\psi\left(\frac{t-b}{a}\right)\mathrm{d}t \\
+&=\frac{1}{2\pi}\int\int\int_{-\infty}^{+\infty}\biggl[\int_{-\infty}^{+\infty}\psi\biggl(\frac{t-b}{a}\biggr)\mathrm{e}^{\mathrm{i}\omega t}\mathrm{d}b\biggr]\hat{\psi}^{*}(a\omega)\hat{f}(\omega)g^{*}(t)\mathrm{d}t\frac{\mathrm{d}a}{a^{2}}\mathrm{d}\omega  \\
+&=\frac{1}{2\pi}\int\int\int_{-\infty}^{+\infty}\Bigl|\hat{\psi}(a\omega)\Bigr|^{2}\frac{\mathrm{d}a}{|a|}\mathrm{e}^{\mathrm{i}\omega t}\:\hat{f}(\omega)g^{*}(t)\mathrm{d}t\mathrm{d}\omega  \\
+&=\int_{-\infty}^{+\infty}\frac{\left|\hat{\psi}(a)\right|^{2}}{\left|a\right|}\mathrm{d}a\int_{-\infty}^{+\infty}g^{*}(t)\biggl(\frac{1}{2\pi}\int_{-\infty}^{+\infty}\hat{f}(\omega)\mathrm{e}^{\mathrm{i}\omega t}\mathrm{d}\omega\biggr)\mathrm{d}t=C_{\psi}\langle f,\:g\rangle 
+\end{aligned}$$
+
+不失为一般性，可以令$g(t)$ 为高斯(Gauss)函数， $g(t)=\frac{1}{2\sqrt{\pi\sigma}}\mathrm{e}^{-(t-t_{n})^{2}/4\sigma}$ 并使
+
+------------------------------------------------------------------
+
+$\sigma\rightarrow0^{+}$ ，则有$g(t)\to\delta(t-t_{0})$ ，利用Dirac单位脉冲函数的筛选特性，即
+
+$$\int_{-\infty}^{+\infty}f(t)\delta(t-t_0)\mathrm{d}t=f(t_0)$$
+
+由于$t_{0}$ 是任意值，可连续变化，因此
+
+$$\lim_{\sigma\to0^{+}}\langle f\:,\:g_{\sigma}\rangle=\langle f\:,\:\lim_{\sigma\to0^{+}}g_{\sigma}\rangle=\langle f\:,\:\delta(\cdot-t)\rangle=f(t)$$
+
+利用此关系式可得如下结果
+
+$$\lim_{\sigma\to0^{+}}C_{\psi}\langle f,g_{\sigma}\rangle=C_{\psi}\lim_{\sigma\to0^{+}}\langle f,g_{\sigma}\rangle=C_{\psi}\langle f,\delta(\cdot-t)\rangle=C_{\psi}f(t)$$
+
+$$\lim_{\sigma\to0^{+}}Wg^{*}(a,b)=\lim_{\sigma\to0^{+}}\langle g_{\sigma},\psi_{a,b}\rangle^{*}=\langle\delta(\cdot-t),\psi_{a,b}\rangle=\psi_{a,b}(t)$$
+
+说明， $\delta(\cdot-t)$ 中的""号表示任意变量。将上述结果代入式（4-1-17）即可证得式（4-1-18）成立。
+
+在小波分析研究中，人们感兴趣的是如何选择具有某种特性的基小波$\psi(t)$ ， 使得小波变换能更方便地刻画信号$f(t)$ 的性质，例如在实际应用中，往往选择$\psi(t)$ 为实函数，使其满足$\hat{\psi}(\omega)=\hat{\psi}(-\omega)$ ，于是逆变换式（4-1-18）可简化为
+
+$$f(t)=\frac{1}{C_{\psi}}\int_{0}^{\infty}\frac{\mathrm{d}a}{a^{2}}\int_{-\infty}^{+\infty}\psi_{a,b}(t)Wf(a,b)\mathrm{d}b$$
+
+式（4-1-25）说明信号$f(t)$ 的小波变换并没有损失信号的任何信息。
+
+若将连续小波变换定义式（4-1-6）写成内积形式
+
+$$Wf(a,b)=\langle f(t),\psi_{a,b}(t)\rangle $$
+
+则从数学意义上看，连续小波变换可看成是函数$f(t)\in L^{2}(\mathbf{R})$ 在函数族$\{\psi_{a,b}(t)\}$ 上的投影分解过程。
+
+若设w。(t)=alw(=)， $\tilde{\psi}_{a}(t)=\psi_{a}(-t)$ ，则连续小波变换定义式（4-1-6）可改写为
+
+$$Wf(a,b)=\left|a\right|^{-1/2}\int_{-\infty}^{+\infty}f(t)\psi^{*}\biggl(\frac{t-b}{a}\biggr)\mathrm{d}t=\left|a\right|^{-1/2}\int_{-\infty}^{+\infty}f(t)\psi^{*}\biggl(-\frac{b-t}{a}\biggr)\mathrm{d}t$$
+
+$$=\left|a\right|^{-1/2}\int_{-\infty}^{+\infty}f(t)\widetilde{\psi}^{*}\biggl(\frac{b-t}{a}\biggr)\:\mathrm{d}t=f(t)*\widetilde{\psi}_{a}(t)$$
+
+所以小波变换，从信号处理上看是原始信号$f(t)$ 用一组不同尺度的带通滤波器进行滤波，将信号分解到一系列频带上进行分析处理。
+
+根据帕塞瓦尔恒等式，可将小波变换定义式（4-1-6）改写成
+
+$$Wf(a,b)=\langle f(t),\psi_{a,b}(t)\rangle=\frac{1}{2\pi}\langle\hat{f}(\omega),\hat{\psi}_{a,b}(\omega)\rangle $$
+
+$$=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\hat{f}(\omega)\hat{\psi}_{a,b}(\omega)\mathrm{d}\omega $$
+
+这就是小波变换在频域分析中的频域定义式，式（4-1-6）亦称小波变换在时域分析中的时域定义式。因此从信号处理角度，给出小波变换的另一定义式。
+
+------------------------------------------------------------------
+
+定义4-4把下列变换$Wf(s,x)$ 定义为$f(t)\in L^{2}(\mathbf{R})$ 的小波变换
+
+$$Wf(s,x)=Wf_{s}(x)=f*\psi_{s}(x)=\frac{1}{s}\int_{-\infty}^{+\infty}f(t)\psi\biggl(\frac{x-t}{s}\biggr)\mathrm{d}t$$
+
+其中， $s$ 为伸缩因子， $\psi_{,}$ 满足
+
+$$\psi_s\:=\frac{1}{s}\psi\biggl(\frac{t}{s}\biggr)$$
+
+而它的逆变换为
+
+$$f(t)=\frac{1}{C_{\psi}}\int\int_{-\infty}^{+\infty}Wf_{s}(u)\psi_{s}(t-u)\frac{\mathrm{d}s}{s}\mathrm{d}u$$
+
+小波变换定义式（4-1-29）给出了小波$\psi(t)$ 的作用，把小波$\psi(t)$ 描述为一带通滤波器的脉冲响应，使其物理意义更明显。虽然该定义式用卷积代替了定义式（4-1-6）中的相关，但它们之间是可以相互转换的，两种定义的本质是一致的。
+
+事实上，由于
+
+$$Wf(a,b)=\left|a\right|^{-1/2}\int_{-\infty}^{+\infty}f(t)h^{*}\biggl(\frac{t-b}{a}\biggr)\:\mathrm{d}t$$
+
+所以取$\psi(t)=h^{*}(-t)$ 则有$Wf_{s}(x)=\mid s\mid^{-1/2}$ sgn$(s)Wf(s,x)$ ，因此当且仅当$h(t)$ 为允许小波时， $\psi(t)$ 为允许小波。
+
+在进行小波变换时，由于$\hat{f}(\omega)$ 和小波$\hat{\psi}_{a,b}(\omega)$ 是已知的，因此，可直接用式（4-1-28）在频域内分析，而不必使用定义式（4-1-6）在时域内分析，这样可使问题分析更加方便。图4-4、图4-5和图4-6分别给出了Morlet小波对单位脉冲信号$\delta(t)$ 、一个频率从$\omega_{1}$ 加倍突变到$\omega_{2}=2\omega_{1}$ 的信号(周期倍化信号)以及一个调频脉冲信号（该调频脉冲信号频率随时间$t$ 按$kt^2$ 的规律变化，其中$k$ 为常数）的分析图形，图中包括小波变换系数$Wf(a,b)$ 的模平方$\left|Wf(a,b)\right|^2$ (亦称为尺度谱)及其相位
+
+![](https://storage.simpletex.cn/view/fviI9v09sR6KevG7h7avkaI2vRkZlnCdA)
+图4-4单位脉冲信号$\delta(t)$ 的Morlet连续小波变换的模及相位
+
+------------------------------------------------------------------
+
+arctan(Imwf(a,b)/Rewf(a,b)随尺度参数$a$ 和平移参数$b$ 的变化情况。图中纵坐标代表分析的尺度参数$a$ ，横坐标代表t（以及平移参数$b$ )。从这些图中可以看出，在信号的突变位置，小波变换的模发生突变，而相位出现分贫，因此，利用小波变换的模和相位图能较好地刻画信号的突变位置。但应注意，信号过程自身是否具有非线性动力学意义的分岔与分形特性，应与小波相位的分岔图形仔细区分开来。另外在连续小波变换中，在尺度因子$a$ 为常数的线上相位为零的数目给出信号$f(t)$ 的频率，而相位为常数的直线或曲线指向出现奇点的位置，这两种性质与小波的选择无关。
+
+从以上的例子可以看出，利用小波变换，对信号突变点的分析一目了然，易于定位。这就是小波变换优于傅里叶变换的奥秘所在。
+
+![](https://storage.simpletex.cn/view/fLAhQ9drupDcXCg6rvVLqsLS7V9IQQ7ts)
+图4-5周期倍化信号的Morlet连续小波变换的模及相位
+
+![](https://storage.simpletex.cn/view/f42GgfP5rfubgc0vclu6lO1q6itRecvg5)
+图4-6调频信号的Morlet连续小波变换的模及相位
+
+------------------------------------------------------------------
+
+ 4.2连续小波变换的基本性质
+
+连续小波变换除了具有可变的时颊窗以外，与傅里叶变换一样，它还具有很多其他性质[14-17]
+
+ 1.线性
+
+连续小波变换是线性变换，也就是说一个函数的连续小波变换等价于该函数各分量的连续小波变换。前面曾叙述过把函数$f(t)$ 的小波变换用内积符号表示即$Wf(a,b)=\langle f(t),\psi_{a,b}(t)\rangle$ ，这种表示就意味着该变换是线性的。利用连续小波变换的定义可直接证明该性质。
+
+ 2.平移和伸缩的共变性
+
+连续小波变换在任何平移$b_{_0}$ 之下是共变或协变的，即
+
+若$f(t)\leftrightarrow Wf(a,b)$ 则
+$$f(t-b_0)\leftrightarrow Wf(a,b-b_0)$$
+
+小波变换通过$a_0$ 的任何伸缩也是共变的，即
+
+$$f(a_0t)\leftrightarrow(1/\sqrt{a_0})Wf(a_0a,a_0b)$$
+
+证明根据小波变换的定义式（4-1-6）很容易验证以上两个性质，现以伸缩共变为例加以验证。由定义式（4-1-6）可得$f(a_0t)$ 的小波变换为
+
+$$Wf(a,b)=\frac{1}{\sqrt{a}}\int_{-\infty}^{+\infty}f(a_{0}t)\psi^{*}\biggl(\frac{t-b}{a}\biggr)\:\mathrm{d}t$$
+
+作变量替换，令$a_0t=x$ $a_0t=x$ t =x/ao $t=x/a_0$ $a_{0}t= x$ , $t= x/ a_{0}$ , d$t=$d$x/a_{0}$ d$t=$d$x/a_0$ dt =dx/ao 并代入式（4-2-3），则有
+$$\begin{aligned}
+Wf(a,b)& =\frac{1}{\sqrt{a}}\int_{-\infty}^{+\infty}f(x)\psi^{*}\biggl(\frac{x/a_{0}-b}{a}\biggr)\frac{1}{a_{0}}\mathrm{d}x \\
+&=\frac{1}{\sqrt{a_{0}}}\frac{1}{\sqrt{a_{0}a}}\int_{-\infty}^{+\infty}f(x)\psi^{*}\biggl(\frac{x-a_{0}b}{a_{0}a}\biggr)\:\mathrm{d}x \\
+&=\frac{1}{\sqrt{a_{0}}}Wf(a_{0}a,a_{0}b)
+\end{aligned}$$
+
+ 3.微分运算
+
+根据平移共变的性质可以得出小波变换的微分运算具有可交换性，即
+
+$$\frac{\partial}{\partial t}W_{\psi_{a,b}}f(t)=W_{\psi_{a,b}}\:\frac{\partial f(t)}{\partial t}$$
+
+对于多变量函数，如$f(x,y,z)$ ，有如下相应的性质
+
+$$\nabla[W_{\psi_{a,b}}f]=W_{\psi_{a,b}}(\nabla f)$$
+
+------------------------------------------------------------------
+
+$$\nabla\cdot\begin{bmatrix}W_{\psi_{a,b}}f\end{bmatrix}=W_{\psi_{a,b}}(\nabla\cdot f)$$
+
+说明：为了便于表示微分算符$\nabla=i\frac{\partial}{\partial x}+j\frac{\partial}{\partial y}+k\frac{\partial}{\partial z}$ 与小波变换Wf 对函数$f(t)$ 的可交换性，这里用$W_{\psi_{x,b}}f(t)$ 代替了标准形式$Wf(a,b)$ ，只要不造成符号意义的混淆，在必要时这两种表示可以交替使用，不再作说明。
+
+信号的$m$ 次微分的小波变换，满足
+$$W_{\psi_{a,\:b}}\Bigg(\frac{\partial^{m}f(t)}{\partial t^{m}}\Bigg)=(-1)^{m}\int_{-\infty}^{+\infty}f(t)\frac{\partial^{m}}{\partial t^{m}}\Big[\psi_{a,\:b}^{*}(t)\Big]\mathrm{d}t$$
+
+ 4.局域正则性
+
+如果函数或信号在$t_0$ 处$m$ 阶连续可微，也就是说如果$f\in C^{\pi}(t_{0})$ ，则有
+
+$$Wf(a,b)\leqslant a^{m+1}a^{1/2}$$
+
+这说明小波变换的局部性质与函数或信号的局部性质有关，小波变换（WT)能够度量函数的局部正则性。
+
+5.小波变换能量守恒
+
+由式（4-1-17）可以很容易证明
+$$\int_{-\infty}^{+\infty}\left|f(t)\right|^{2}\mathrm{d}t=\frac{1}{C_{\psi}}\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}\left|Wf(a,b)\right|^{2}\frac{\mathrm{d}a\mathrm{d}b}{a^{2}}$$
+
+这说明信号$f(t)$ 的小波变换并没有损失信号的任何信息。
+
+ 6.冗余度
+
+若从映射角度来看，连续小波变换的本质是将一维信号等距地映射到二维小波空间，即由$Wf( a$ $, b)$ 组成的集合，因此，在连续小波变换中存在内在信息的见余度，通过小波变换系数$Wf(a,b)$ 重构原来的函数或信号$f(t)$ 的重建公式不只一个，而是存在许多个。也就是说，函数或信号$f(t)$ 的小波变换与其逆变换之间不存在一一对应关系，这时由小波$\psi(t)$ 形成的小波函数族$a^{-1/2}\psi[(t-b)/a]$ 是超完备基函数，它们之间并不是线性无关的，而是彼此存在某种关联，这表明基函数有“富余量”，重建任意函数的小波函数族包含重建的信息有余度，通俗地说信息“过剩”。连续小波变换在二维小波空间的$(a_{\mathrm{l}},b_{\mathrm{l}})$ 与$(a_2,b_2)$ 两点之间存在的关联性大小，通常可用小波$\psi_{a,b}(t)$ 所确定的再生核函数(reproducingkernel)来度量，即
+$$K_{\psi}(a_{1},a_{2};b_{1},b_{2})=\frac{1}{C_{\psi}}\int_{-\infty}^{+\infty}a_{1}^{-1/2}\psi\biggl(\frac{t-b_{1}}{a_{1}}\biggr)a_{2}^{-1/2}\psi^{*}\biggl(\frac{t-b_{2}}{a_{2}}\biggr)\mathrm{d}t$$
+
+其中， $K_{y}$ 称为再生核函数。显然再生核就是小波本身的小波变换，“再生”的作用意指将$K_{\psi}$ 作用于$Wf(a,b)$ 仍然得到$Wf(a,b)$ 。这是因为
+
+------------------------------------------------------------------
+
+% $$\begin{aligned}
+% Wf(a,b)& =a^{-1/2}\int_{-\infty}^{+\infty}f(t)\psi^{*}\biggl(\frac{t-b}{a}\biggr)\:\mathrm{d}t \\
+% &=a^{-1/2}\int_{-\infty}^{+\infty}\biggl[\frac{1}{C_{\psi}}\int_{0}^{+\infty}\int_{-\infty}^{+\infty}Wf(a^{\prime},b^{\prime})\psi\biggl(\frac{t-b^{\prime}}{a^{\prime}}\biggr)\frac{\mathrm{d}a^{\prime}\:\mathrm{d}b^{\prime}}{a^{\prime}^{2}}\biggr]\cdot\psi^{*}\biggl(\frac{t-b}{a}\biggr)\mathrm{d}t \\
+% &=a^{-1/2}\int_{-\infty}^{+\infty}\int_{0}^{+\infty}Wf(a^{\prime},b^{\prime})\cdot\left[\frac{1}{C_{\psi}}\int_{-\infty}^{+\infty}\psi\biggl(\frac{t-b^{\prime}}{a^{\prime}}\biggr)\psi^{*}\biggl(\frac{t-b}{a}\biggr)\mathrm{d}t\right]\frac{\mathrm{d}a^{\prime}\:\mathrm{d}b^{\prime}}{a^{\prime}{}^{2}} \\
+% &=a^{-1/2}\int_{-\infty}^{+\infty}\int_{0}^{+\infty}Wf(a^{\prime},b^{\prime})K_{\psi}(a_{1}^{\prime},a_{2}^{\prime};b_{1}^{\prime},b_{2}^{\prime})\frac{\mathrm{d}a^{\prime}\mathrm{d}b^{\prime}}{{a^{\prime}}^{2}}& \text{(4} 
+% \end{aligned}$$
+
+从式（42-12）可以看出，再生核$K_{\varphi}$ 其实是刻画二维小波空间两点$(a_1,b_1)$ 与$(a_2,b_2)$ 之间的自相关函数，它与所选择的用于分析的小波类型密切相关，并且度量了每一个小波$a^{-1/2}\psi[(t-b)/a]$ 的空间与尺度的选择性，这对于如何选取一个合适于具体问题的分析小波是很重要的。其次，一个平方可积的函数或信号只有满足式（4-2-12）所表示的再生核方程时，才是某个函数的小波变换，一一对应关系才能保证，
+
+由再生核方式（4-2-12）可得出一个重要的推论4：当$a_1\neq a_2$ ， $b_1\neq b_2$ 时， $K_{\varphi}$ 不会消失，连续小波空间中两点间存在某种关联是客观存在的，也就是说一个复杂信号的小波变换图中所显示的不仅有信号自身的关联，而且也有连续小波变换本身的某些关联，二者并不容易区分开来，幸好这种相关区域的大小由再生核$K_{\psi}$ 给定并随着尺度$a$ 的增大而减小。因此，我们面临的问题是如何选择适合的小波， 这当然与我们想从信号中提取什么信息有关。
+
+事实上，小波空间的性质不仅强烈地依赖于小波函数$\psi_{a,b}(t)$ 的类型，同时也与参数a、 $b$ 的取值有关，这有别于傅里叶变换，不过，短时傅里叶变换也会遇到类似问题，即如何根据实际问题选择适合的窗函数以及确定窗口函数等，这并不是小波变换独有的缺陷。事实上，利整是相对的，如果我们选取某一特定的小波， 所得到的小波变换图中的相关图案能如实地体现小波的特性，那么就可以说图案对基准小波具有敏感性，利用这种敏感性可以从一个混沌场中搜索信号：但是也应特别注意，小波选择的任意性可能会把没有任何物理意义的虚假图形解释为信号所固有的特性，避免这个失误的有效途径大概只能是从分析更多的小波变换图中积累起足够的先验知识。
+
+一般来说，连续小波变换更多的是用在问题的分析和理论研究方面，由于现在计算机的普及，使得离散小波变换的使用更加广泛。而连续小波变换可以深入透彻地理解小波变换的基本性质和分析信号的基本方法。
+
+ 4.3一维小波实例
+
+通过前面两节的分析讨论知道，小波变换克服了短时傅里叶变换的不足，在
+
+------------------------------------------------------------------
+
+信号分析时，它具“变集”功能，同时也知道在连续小波变换中，对小波的选择是很灵活的，许多函数在满足有关条件下都可以用作小波。为了增强对小波和小波变换“变焦”性的感性认识，这一节分别介绍三个有代表性的一维小波和相应的小波变换，还有一些重要的小波留在后续的章节中做进一步说明。
+
+ 1.Haar小波
+
+Haar小波是已知小波中最早被提出的小波，也是最简单的小波，它是数学家Haar于1910年提出的，其结构为
+
+$$\psi_{_H}(t)=\begin{cases}1&\quad0\leqslant t<1/2\\-1&\quad1/2\leqslant t<1\\0&\quad\text{其他}\end{cases}$$
+
+函数波形如图4-7所示。Haar小波具有紧支性（支撑长度为1)和对称性，且消失矩$K=1$ ，即$\int_{-\infty}^{+\infty}\psi_{\mathrm{H}}(t)$d$t=0$ ，对于$t$ 的平移，Haar小波是正交的，即
+
+$$\int_{-\infty}^{+\infty}\psi_\mathrm{H}(t)\psi_\mathrm{H}(t-n)\mathrm{d}t=0\:,\quad n=0,\pm1,\pm2,\cdots $$
+
+从而$\left\{\psi_{\mathrm{H}}(t-n)\right\}_{n\in\mathbf{Z}}$ 形成一正交函数系。
+
+![](https://storage.simpletex.cn/view/ftKWPB9LrDDIF8p5vWE0nFfgBvCdpg5KW)
+图4-7Haar 小波
+
+如果引入一个简单的具有正交的特征函数$\chi(t)$ ，其定义域为[0,1)，即
+$$\varphi(t)=\chi_{[0,1)}(t)=\begin{cases}1&\quad0\leqslant\text{t}<1\\0&\quad\text{其他}\end{cases}$$
+
+那么Haar小波$\psi_{\mathrm{H}}(t)$ 就可以用特征函数$\chi(t)$ 表示如下
+
+$$\psi_{\mathrm{H}}(t)=\chi_{\left[\frac{n-1}{2},\frac{n}{2}\right]}(t)-\chi_{\left[\frac{n}{2},\frac{n+1}{2}\right]}(t)\:,\quad n=0,\pm1,\pm2,\cdots $$
+
+对于一维离散采样信号，小波可以看成是完成差分运算，即给出与观测结果的平均值不相等部分的差值。由于Haar小波不是连续函数，这点可从式（4-3-1） 可以看出，因此该小波应用有限，一般多作为原理示意或说明。
+
+------------------------------------------------------------------
+
+2.Mexico草帽小波
+
+Mexico草帽小波是实值小波，其表达式为
+
+$$\psi(t)=\frac{1}{\sqrt{2\pi}}(1-t^2)\mathrm{e}^{-t^2/2}\:,\quad-\infty<t<+\infty $$
+
+由于该小波的波形与墨西哥草帽(Mexicanhat)剖面轮廓线相似而得名，如图4-8所示。从图中可以看出，Mexico草帽小波具有对称性，但支撑区间是无限的，其有效支撑区间为[-5,5]。在视觉信息加工研究和边缘检测方面获得了很多的应用，因而也称作Marr小波。
+
+![](https://storage.simpletex.cn/view/fLNkMgk1bgG3rBAS2bpIRwxaARxHPVxWA)
+
+图4-8Mexico草帽小波及其频谱
+
+事实上，Mexico草帽小波是高斯函数$\mathrm{e}^{-t^2/2}$ 的二阶导数，因此它的普遍形式可由高斯函数的$m$ 阶导数给出
+
+$$\psi_m(t)=(-1)^m\frac{\mathrm{d}^m}{\mathrm{d}t^m}(\mathrm{e}^{-|t|^2/2})$$
+
+相应的谱为
+
+$$\hat{\psi}_{m}(\omega)=m(\mathrm{i}\omega)^{m}\mathrm{e}^{-|t|^{2}/2}$$
+显然使用最广泛的Mexico草帽小波相当于式(4-3-6)中$m=2$ 的情形，它的$n$ 维
+
+形式是各向同性的，因而不能检测信号的不同方向。
+
+用高斯函数的差（differenceofGauss，DOG)形成的DOG小波是Mexico草帽小波的良好近似，即
+
+$$\begin{aligned}&\psi(t)=\mathrm{e}^{-|t|^{2}/2}-\frac{1}{2}\mathrm{e}^{-|t|^{2}/8}\\&\hat{\psi}(\omega)=\frac{1}{\sqrt{2\pi}}(\mathrm{e}^{-|\omega|^{2}/2}-\mathrm{e}^{-2|\omega|^{2}})\end{aligned}$$
+
+3.Morlet 小波
+
+Morlet 小波是以法国地球物理学家Morlet 而命名的，它是在1984 年前后， Morlet在分析地震波的局部性质时，发现传统的傅里叶变换难以达到要求，引入
+
+------------------------------------------------------------------
+
+小波概念时所使用的小波。该小波是复值小波，其表达式如下
+$$\psi(t)=\pi^{-1/4}(\mathrm{e}^{-\mathrm{i}\omega_{0}t}-\mathrm{e}^{-\omega_{0}^{2}/2})\mathrm{e}^{-t^{2}/2}$$
+
+其满足小波容许条件，因为
+$$\begin{aligned}
+&\text{111111111} \\
+&\int_{-\infty}^{+\infty}\psi(t)\mathrm{d}t =\int_{-\infty}^{+\infty}\pi^{-1/4}(\mathrm{e}^{-\mathrm{i}\omega_{0}t}-\mathrm{e}^{-\omega_{0}^{2}/2})\mathrm{e}^{-t^{2}/2}\mathrm{d}t \\
+&=\pi^{-1/4}\biggl[\int_{-\infty}^{+\infty}\mathrm{e}^{-\mathrm{i}\omega_{0}t}\mathrm{e}^{-t^{2}/2}\mathrm{d}t-\int_{-\infty}^{+\infty}\mathrm{e}^{-\omega_{0}^{2}/2}\mathrm{e}^{-t^{2}/2}\mathrm{d}t\biggr] \\
+&=\pi^{-1/4}\biggl[\sqrt{2\pi}\mathrm{e}^{-\omega_{0}^{2}/2}-\mathrm{e}^{-\omega_{0}^{2}/2}\int_{-\infty}^{+\infty}\mathrm{e}^{-t^{2}/2}\mathrm{d}t\biggr] \\
+&=\pi^{-1/4}\Biggl[\sqrt{2\pi}\mathrm{e}^{-\omega_{0}^{2}/2}-\sqrt{2\pi}\mathrm{e}^{-\omega_{0}^{2}/2}\Biggr] \\
+&=0
+\end{aligned}$$
+
+其傅里叶变换为
+
+$$\hat{\psi}(\omega)=\pi^{-1/4}\bigg[\mathrm{e}^{-(\omega-\omega_{0})^{2}/2}-\mathrm{e}^{-\omega_{0}^{2}/2}\mathrm{e}^{-\omega^{2}/2}\bigg]$$
+
+从式（4-3-11)很容易看出，当$\omega=0$ 时$\hat{\psi}(0)=0$ 。由于当$\omega_0\geqslant5$ 时， $\mathrm{e}^{-\omega_0^2/2}\approx0$ 所以式（4-3-10）的第二项可以忽略，因此，Morlet小波通常也可以近似表示为
+$$\psi(t)=\pi^{-1/4}\mathrm{e}^{-\mathrm{i}\omega_{0}t}\mathrm{e}^{-t^{2}/2}\:,\quad\omega_{0}\geqslant5$$
+
+相应的傅里叶变换为
+
+$$\hat{\psi}(\omega)=\pi^{-1/4}\mathrm{e}^{-(\omega-\omega_{0})^{2}/2}$$
+
+从式（4-3-13）可以看出容许条件仍然能近似保持，因为$\omega=0$ 时， $\hat{\psi}(0)=\pi^{-1/4}\mathrm{e}^{-\omega_{0}^{2}/2}\approx0$ 。同样利用式（4-3-12）中近似的$\psi(t)$ ，可以证明近似的$\psi(t)$ 仍然满足小波条件，即
+
+$$\int_{-\infty}^{+\infty}\psi(t)\mathrm{d}t=\int_{-\infty}^{+\infty}\pi^{-1/4}\mathrm{e}^{-\mathrm{i}\omega_{0}t}\mathrm{e}^{-t^{2}/2}\mathrm{d}t=\pi^{-1/4}\sqrt{2\pi}\:\mathrm{e}^{-\omega_{0}^{2}/2}\approx0$$
+
+因此，在实际小波变换应用时，为了处理方便，都采用式（4-3-12）所表示的Morlet 小波。
+
+Morlet小波是复值小波，能提取被分析的时间过程或信号的幅值与相位信息， 因此Morlet小波是地球物理过程和流体湍流分析研究中经常使用的小波。下面简要介绍一下Morlet小波的一些基本性质。作为惯例，基小波的选择应满足归一化条件$\left\|\psi\right\|^2=1$
+
+尺度为$a$ 的Morlet 小波(以后简称尺度小波) $\psi_{a,0}(t)$ 的傅里叶变换，利用式（4-1-2）、式（4-3-13）和傅里叶变换的性质可得
+
+$$\hat{\psi}_{a,\:0}(\omega)=a\pi^{-1/4}\mathrm{e}^{-(\omega_{0}-a\omega)^{2}/2}$$
+
+这表明这个尺度小波$\hat{\psi}_{a.0}(\omega)$ 的支撑区几乎是$\omega>0$ 的整个频域。由于当$\omega<0$
+
+------------------------------------------------------------------
+
+而$\omega_0\geqslant5$ 时， $\mathrm{e}^{-(\omega-\omega_{0})^{2}/2}<\mathrm{e}^{-\omega_{0}^{2}/2}\approx0$ ，因此$\hat{\psi}(\omega)$ 几乎接近于零而忽略不计。$\hat{\psi}_{a,b}(\omega)$ 的支撑中心在$\omega_{\psi_{ab}}^{0}=\omega/a$ 处，波形宽度4。，=1/a并随$a$ 的减小而向外扩展，而小波$\psi_{a,b}(t)$ 本身的中心在$b$ 处，波形宽度以$A_{\psi_{a,b}}=a$ 的增大向外扩展。如图4-9(a)所示为Morlet小波$\psi_{1,\:0}(t)$ 在单位尺度( $a=1$ ， $b=0$ )下的实部与虚部，图4-9(b)为$\psi_{1,\:0}(t)$ 的傅里叶变换$\hat{\psi}_{1,0}(\omega)$ ，其中$\omega_{0}=5$ 。
+
+![](https://storage.simpletex.cn/view/flwVvSu1sRKYEP1zLV6VdaTL279AC1VAG)
+
+图4-9Morlet小波图
+
+在利用Morlet小波分析信号$s(t)$ 时，需要把该小波变换模的平方和其相位的曲线画出来，如图4-6所示，然后才能对变换的实数部分表示的过程进行分析并作出解释。在通常的小波文献中，对模平方之值和相位值都是采用黑灰白等级来表示，黑灰白与幅值的小、中、大相对应，这也是小波黑白图示的一个约定。
+
+图中的尺度范围按下述原则决定，如果$\Delta t$ 是信号$s(t)$ 的采增间隔，那么根据奈奎斯特(Nyquist)采样定理，采样频率$f_{s}$ 必须大于信号$s(t)$ 的最高频率的2倍， 因为$f_s=1/\Delta t$ ， $f_s\geqslant2(f_0/a_{\min})$ ， $a_{\mathrm{min}}$ 是分析中的最小尺度，由此即得
+
+$$a_{\mathrm{min}}\geqslant\frac{\omega_{0}\Delta t}{\pi}=\frac{2\pi f_{0}\Delta t}{\pi}=2f_{0}\Delta t$$
+
+分析的最大尺度$a_{\max}$ 通过确定小波$\psi_{a,b}(t)$ 的扩展宽度4得出。考虑到$|\psi_{a,b}(t)|$ 的幅值在${\mathcal{M}}_{\psi_{\alpha,b}}$ 之处将下降到本身的$99.9\%$ ，因此可以附加一个条件
+$$34_{\psi_{ab}}\leqslant(t_{\max}-t_{\min})/2$$
+
+也就是说Morlet小波的支撑区限定在下式的取值范围之内，即
+
+$$a_{\max}\leqslant\frac{t_{\max}-t_{\min}}{6}$$
+
+为了适应离散数据算法的需要，尺度参数$a$ 与平移参数$b$ 的离散化问题留待介绍离散小波变换时再讨论。
+
+在实际应用中，往往也可以取Morlet小波的实部来进行小波分析，即
+
+------------------------------------------------------------------
+
+$$\psi(t)=\pi^{-1/4}\cos(5t)\mathrm{e}^{-t^{2}/2}$$
+
+此时Morlet 小波称为实值 Morlet 小波。
+
+ 4.Shannon 小波
+
+Shannon小波为复值小波，由下式给出
+
+$$\psi(t)=w^{1/2}\operatorname{sinc}(wt)\mathrm{e}^{\operatorname{i}2\pi f_{\theta}t}$$
+
+其中， $w$ 代表Shannon小波的频带带宽， $f_0$ 为频带中心，如图4-10所示。从图中可以看出，Shannon小波的支撑区间是无限的。
+
+![](https://storage.simpletex.cn/view/fcmCgEZSHKeGP0OpiVoYGDwnVvZIQupCO)
+图4-10Shannon小波及频谱（ $w=4$ 、 $f_0=6$
+
+ 5.复频率B-样条小波
+
+复频率B-样条小波的大小为
+
+$$\psi(t)=w^{1/2}\sin\mathrm{e}^{w}\biggl(\frac{wt}{m}\biggr)\mathrm{e}^{\mathrm{i}2\pi f_{9}t}$$
+
+其中， $w$ 代表复频率B-样条小波的频带带宽， $f_0$ 为频带中心， $m\geqslant1$ 复频率B-样条小波阶次，如图4-11所示。从图中可以看出，复频率B-样条小波的支撑区间是无限的。
+
+![](https://storage.simpletex.cn/view/fVGTkmtqTQRZTRyg9u8zG4fRiG4dNUWoe)
+图4-11复频率 B-样条小波及其频谱( $w=4$ 、f=6、 $m=2$ )
+
+------------------------------------------------------------------
+
+从所列的连续小波实例可以看出，无论是实值小波，还是复值小波，这些连续小波函数都具有以下特点： $\textcircled{1}$ 小波函数具有确定的数学表达式，但小波函数不具有紧支性(除Haar小波例外)： $\textcircled{2}$ 小波函数具有对称性。不足的是其对应的连续小波变换无快速算法：另外，在小波变换时，由于对小波函数进行了截取处理， 在信号重构时，不能完全重构原信号。
+
+ 4.4小波变换与维格纳-威尔分布的关系
+
+从4.1节的讨论我们知道，连续小波变换定义式（4-1-6）与短时傅里叶变换定义式（2-1-1）有很多相似之处，在连续小波变换中，连续小波$\psi_{a,b}(t)$ 的作用与短时傅里叶变换中函数$h_{\omega,\tau}(t)=h(t-\tau)\mathrm{e}^{\mathrm{i}\omega t}$ 相似，也起到窗函数的作用，因此，短时傅里叶变换与连续小波变换都属于时频分析方法中第一类分析方法一一线性时频描述法。在3.4.2小节我们讨论了短时傅里叶变换与维格纳-威尔分布的关系，下面采用同样的方法，讨论连续小波变换与维格纳-威尔分布的关系定理4-2设$\mathrm{WVD}_{f}(t,\omega)$ 和$\mathrm{WVD}_{\psi}(t,\omega)$ 分别为信号$f(t)$ 和小波$\psi(t)$ 的维格
+
+纳-威尔分布， $Wf(a,b)$ 为信号$f(t)$ 关于小波$\psi(t)$ 的连续小波变换，则$\mathrm{WVD}_{f}(t,\omega)$ 、 $\mathrm{WVD}_{\psi}(t,\omega)$ 和$Wf(a,b)$ 满足仿射变换(affine correlation)关系，即
+
+$$\left|Wf(a,b)\right|^{2}=\frac{1}{2\:\pi}\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}\mathrm{WVD}_{f}(x,y)\mathrm{WVD}_{\psi}\biggl(\frac{x-b}{a},ay\biggr)\mathrm{d}x\:\mathrm{d}y$$
+
+证明将式（4-4-1）的右边展开为
+$$\begin{aligned}
+&\text{100000000} \\
+&\frac{1}{2\pi}\int\int\int\int_{-\infty}^{+\infty}f\biggl(x+\frac{m}{2}\biggr)f^{*}\biggl(x-\frac{m}{2}\biggr)\psi\biggl(\frac{x-b}{a}+\frac{n}{2}\biggr)\psi^{*}\biggl(\frac{x-b}{a}-\frac{n}{2}\biggr)\mathrm{e}^{-\mathrm{i}(m+an)y}\:\mathrm{d}x\:\mathrm{d}y\:\mathrm{d}n \\
+&=\int\int\int_{-\infty}^{+\infty}f\biggl(x+\frac{m}{2}\biggr)f^{*}\biggl(x-\frac{m}{2}\biggr)\psi\biggl(\frac{x-b}{a}+\frac{n}{2}\biggr)\psi^{*}\biggl(\frac{x-b}{a}-\frac{n}{2}\biggr)\delta(m+an)\mathrm{d}x\:\mathrm{d}m\:\mathrm{d}m \\
+&=\int\int_{-\infty}^{+\infty}f\biggl(x+\frac{an}{2}\biggr)f^{*}\biggl(x-\frac{an}{2}\biggr)\psi\biggl(\frac{x-b}{a}+\frac{n}{2}\biggr)\psi^{*}\biggl(\frac{x-b}{a}-\frac{n}{2}\biggr)\:\mathrm{d}x\:\mathrm{d}n& \text{(} 
+\end{aligned}$$
+
+令$u=x+\frac{an}2$ $u=x+\frac{an}2$ $u= x+ \frac {an}2$ , $v= x- \frac {an}2$ v=x- $\nu=x-\frac{an}{2}$ ，则有
+
+$$x=\frac{u+\nu}{2}\:,\quad n=\frac{u-\nu}{a}$$
+
+雅可比(Jacobian)行列式为
+
+$$J=\begin{vmatrix}\frac{\partial x}{\partial u}&\frac{\partial x}{\partial v}\\\frac{\partial n}{\partial u}&\frac{\partial n}{\partial v}\end{vmatrix}=\begin{vmatrix}0.5&&0.5\\\frac{1}{a}&&-\frac{1}{a}\end{vmatrix}=-\frac{1}{a}$$
+
+由于
+
+------------------------------------------------------------------
+
+$$\mathrm{d}x\:\mathrm{d}n=\begin{vmatrix}J\end{vmatrix}\mathrm{d}u\:\mathrm{d}\nu=\frac{\mathrm{d}u\:\mathrm{d}\nu}{\nu}$$
+
+从而式（4-4-2）可改写为
+$$\int\int_{-\infty}^{+\infty}f(u)\psi\biggl(\frac{u-b}{a}\biggr)f^{*}(v)\psi^{*}\biggl(\frac{v-b}{a}\biggr)\frac{\mathrm{d}u\:\mathrm{d}v}{a}=\biggl|Wf(a,b)\biggr|^{2}$$
+
+即定理4-1成立。
+
+式（4-4-1）表明，连续小波变换的尺度谱W ${}^{c}(a,b)|^{2}$ 也可以看成是维格纳-威尔分布的平滑结果。

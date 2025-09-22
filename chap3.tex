@@ -1,0 +1,637 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%55
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Littlewood-Paley理论}
+Littlewood-Paley理论是分析学中的一个重要工具，
+它的本质是借助截断函数将函数的频率域（Fourier变换）进行分割，
+以便对函数各个频段进行单独分析。在做不等式估计时，我们常常对函数的某一频段
+单独估计，然后将各个频段的估计相加得到整体估计。
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{向量值奇异积分算子}
+本节我们罗列一些关键引理，不作证明。
+
+
+对于函数列$\{f_j \}$，我们定义其在$l^r$意义下的模长为
+$\left\lvert \{f_j \} \right\rvert =\left( \sum_j |f_j |^r \right) ^\frac{1}{r}$.\ 
+据此可以定义\textbf{$l^r$值$L^p$\,$(0<p<\infty)$空间}\index{lrzhilpkongjian@$l^r$值$L^p$空间}\label{lrzhilpkongjian}
+$$L^p(X,l^r)=\left\{ \{f_j \}\,:\, \left\lVert \{f_j \}  \right\rVert _{L^p(\RN,l^r)}:=
+\left( \int_{\RN}\left\lvert \{f_j \}  \right\rvert ^p \,dx  \right) ^\frac{1}{p}
+%=\int_{\RN} \left( \sum_j |f_j |^r \right) ^\frac{1}{r} \,dx
+<\infty \right\}  $$
+以及$l^r$值弱$L^p$\,$(0<p<\infty)$空间
+$$L^{p,\infty}(X,l^r)=\left\{ \{f_j \}\,:\, \left\lVert \{f_j \}  \right\rVert _{L^{p,\infty}(\RN,l^r)}:=
+\sup_{t>0} \left( t \cdot m\left(\left\{  \left\lvert \{f_j \}  \right\rvert ^{p} >t \right\}   \right)  ^\frac{1}{p}\right) 
+%=\int_{\RN} \left( \sum_j |f_j |^r \right) ^\frac{1}{r} \,dx
+<\infty \right\}  $$
+
+\begin{proposition}
+   设$0<p,q<\infty,\,(X,\mu),\,(Y,\nu)$为测度空间，则对任意有界线性算子$T:\,L^p(X,\mu)\to L^q(Y,\mu)$，
+   存在$T$的$l^2$值的延拓：$\any j\in \NN_+,\, f_j\in L^p(\RN)$时有
+      $\left\lVert T \left( \{f_j \} \right)  \right\rVert _{L^q(\RN,l^2)}\lesssim _{p,q} \left\lVert  \{f_j \}  \right\rVert _{L^p(\RN,l^2)}$，也即
+\begin{equation*}
+   \left\lVert \left( \sum_j |T(f_j)|^2  \right) ^\frac{1}{2} \right\rVert _q \leq C_{p,q} \left\lVert T  \right\rVert _{L^p\to L^q } \left\lVert \left( \sum_j |f_j|^2  \right) ^\frac{1}{2} \right\rVert _p 
+\end{equation*}
+     并且 当$p\leq q,\,C_{p,q}=1$.
+\end{proposition}
+
+\begin{proposition}
+   设$0<p,q<\infty,\,(X,\mu),\,(Y,\nu)$为测度空间，则对任意有界线性算子$T:\ L^p(X,\mu)\to L^{q,\infty}(Y,\mu)$
+ 存在$T$的$l^2$值的延拓：
+$\left\lVert T \left( \{f_j \} \right)  \right\rVert _{L^{q,\infty}(\RN,l^2)}\lesssim _{p,q} \left\lVert  \{f_j \}  \right\rVert _{L^p(\RN,l^2)}$，也即
+\begin{equation*}
+   \left\lVert \left( \sum_j |T(f_j)|^2  \right) ^\frac{1}{2} \right\rVert _{q,\infty} \leq C_{p,q} \left\lVert T  \right\rVert _{L^p\to L^{q,\infty} } \left\lVert \left( \sum_j |f_j|^2  \right) ^\frac{1}{2} \right\rVert _p 
+\end{equation*}
+\end{proposition}
+\begin{proof}
+   见\booka \,P316-319.
+\end{proof}
+
+\begin{corollary}
+   设$0<p<\infty,\,(X,\mu),\,(Y,\nu)$为测度空间，则对任意有界线性算子$T:\ L^p(X,\mu)\to L^{p}(Y,\mu)$，以及 
+   任意在$2$和$p$之间(包含端点)的数$r$，
+ 存在$T$的$l^r$值的延拓：
+%$\left\lVert T \left( \{f_j \} \right)  \right\rVert _{L^{q,\infty}(\RN,l^2)}\lesssim _{p,q} \left\lVert  \{f_j \}  \right\rVert _{L^p(\RN,l^2)}$，也即
+\begin{equation*}
+   \left\lVert \left( \sum_j |T(f_j)|^r  \right) ^\frac{1}{r} \right\rVert _{p} \leq  \left\lVert T  \right\rVert _{L^p\to L^{p} } \left\lVert \left( \sum_j |f_j|^r  \right) ^\frac{1}{r} \right\rVert _p 
+\end{equation*}
+\end{corollary}
+
+\begin{example}
+   当$r$不在$2$和$p$之间，上述结论未必成立。具体而言，固定$1<p<2,\,r<p$，考虑
+   $T:\,L^p(\RR)\to L^p(\RR),\,f\mapsto \hat{f}\chi_{[0,1]}$\,($T$是有界线性算子，因为
+   $\left\lVert T(f ) \right\rVert _p \leq \left\lVert T(f ) \right\rVert _{p^\prime}\leq \left\lVert f  \right\rVert _p$，后一个不等号利用了Fourier变换是$(p,p^\prime)$型算子).
+\end{example}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Littlewood-Paley定理}
+
+\begin{definition}
+   设$\Psi$为$\RN$上的绝对可积函数，记
+   \begin{eqnarray}
+      \Delta_j f=f*\Psi_{2^{-j}},\,\Delta_{\leq j}f=\sum_{k\leq j}\Delta_k f,\,  \vec{T}f=\{\Delta_j f \}_{j\in\mathbb{Z}},\,s(f)=\left( \sum_{j\in\ZZ} \left\lvert \Delta_j f \right\rvert ^2  \right) ^{\frac{1}{2}   }\label{dingyi}
+   .\end{eqnarray}
+   其中$\Psi_{2^{-j}}(x)=2^{jn}\Psi(2^jx)$.\ 称$\Delta_j$为
+   \textbf{Littlewood-Paley算子}\index{littlewoodpaleysuanzi@Littlewood-Paley算子}\label{littlewoodpaleysuanzi}，
+   $s$为\textbf{平方函数}\index{pingfanghanshu@平方函数}\label{pingfanghanshu}。
+\end{definition}
+
+由上述定义可见$$\widehat{\Delta _j f}(\xi)=\hat{f}(\xi)\cdot \widehat{\Psi_{2^{-j}}}(\xi)=\hat{f}(\xi)\cdot \widehat{\Psi}(2^{-j}\xi).$$
+在实际应用中，我们通常设 $\Psi$ 为一个光滑函数，
+其Fourier变换的支集在某个环形区域 
+$0 < c_1 < |\xi| < c_2 < \infty$中，
+于是 $\widehat{\Delta_j f}$ 的支集在环形区域 $c_1 2^j < |\xi| < c_2 2^j$ 中，即，
+它表示$f$在频率 $|\xi| \approx 2^j$ 附近的局部化。我们通常取
+\begin{eqnarray}
+   \hat{\Psi}(\xi)=\phi(\xi)-\phi(2\xi),\label{7}
+\end{eqnarray}
+其中 $\phi(\xi)$ 是支集包含于 $\{|\xi|\leq 2\}$ 的光滑实函数，
+并且 $\phi(\xi)\equiv 1,\,\any |\xi|\leq 1$. \,容易看出：
+\begin{property}\label{psixingzhi}
+   \begin{enumerate}
+      \item $\hat{\Psi}$ 的支集包含于 $\{\frac12\leq|\xi|\leq 2\}$，$\Delta_j f$ 的支集包含于 $\{2^{j-1}\leq|\xi|\leq 2^{j+1}\}$；
+      \item $\sum_{k\in\mathbf{Z}}\psi(\xi/2^k)=1\,\,(\any \xi\ne 0)$，且上述求和只有两项非零；
+      \item $\Psi$是均值为0的Schwartz 函数；
+   \item $\sum_{j\in \mathbb{Z}} \widehat{\Delta_j f}=\hat{f},\,\widehat{\Delta_{\leq j}f}(\xi)=\phi(\xi/2^j) \hat{f}(\xi) .$
+   \end{enumerate} 
+\end{property}
+
+
+\begin{proposition}\label{deltajpp}
+   对任何 $j\in \mathbb{Z}$，\eqref{dingyi}\,和\,\eqref{7}\,中所定义的的 $\Delta_j,\,\Delta_{\leq j}$ 是 (p,p) 型算子，其中 $1\leq p\leq \infty$.
+   \end{proposition}
+   \begin{proof}
+      由于 $\Delta_jf=f*\psi_{2^{-j}},\,\Delta_{\leq j}f=f*(\delta_{2^j}\phi)^{\vee}$，故根据Minkowski不等式可见
+   $$
+         \left\| \Delta_jf \right\| _p\leq \left\| f  \right\| _p \left\| \psi_{2^{-j}} \right\| _1,\,\,
+        \left\|  \Delta_{\leq j}f \right\| _p \leq 
+        \left\| f  \right\| _p \left\| (\delta_{2^j}\phi)^{\vee}  \right\| _1
+   $$
+      由于 $\psi_{2^{-j}},\,\delta_{2^j}\phi$ 都是Schwartz函数，故结论成立。
+   \end{proof}
+   
+   \begin{proposition}\label{mfx}
+      对任何 $j\in \mathbb{Z}$，\eqref{dingyi}\,和\,\eqref{7}\,中所定义的的 $\Delta_{\leq j}$满足$|\Delta_{\leq j}f(x)|\lesssim_j Mf(x)$\,\,(在两边都有意义的情况下).
+   \end{proposition}
+   \begin{proof}
+      由于\,\eqref{7}\,定义的 $\phi$ 为Schwartz函数，故对任何 $N>0$ 成立
+      $|\check{\phi}(\cdot)|\lesssim (1+|\cdot |)^{-N}$，从而
+   \begin{eqnarray*}
+      \begin{aligned}
+         |\Delta_{\leq j}f(x)|&=\left|\int_{\mathbb{R}^{n}}f(t)(\phi(\xi/2^j))^\vee(x-t)\,dt\right|
+         =\left|\int_{\mathbb{R}^{n}}2^{jn}f(t)\check{\phi}(2^{j}(x-t))\,dt\right|\\ 
+   &\lesssim \int_{\mathbb{R}^{n}}2^{jn}|f(t)|(1+2^j|x-t|)^{-N}\,dt 
+   \\ & \lesssim   2^{jn}\int_{|t-x|\leq 2^{-j}}|f(t)|\,dt+
+   \sum_{i=1}^{\infty}  \int_{2^{-j+i}>|t-x|>2^{-j+i-1}}2^{jn}|f(t)|(1+2^j|x-t|)^{-N}\,dt \\ 
+   &\lesssim   Mf(x)+
+   \sum_{i=1}^{\infty} \int_{|t-x|<2^{-j+i}}2^{jn}|f(t)|2^{-(i-1)N}\,dt  \\ 
+   &\lesssim  Mf(x)+2^{N}
+   \sum_{i=1}^{\infty} 2^{-i(N-n)}\frac{1}{2^{(-j+i)n}}\int_{|t-x|<2^{-j+i}}|f(t)|\,dt  \lesssim Mf(x).
+   \end{aligned}
+   \end{eqnarray*}
+   其中待定常数 $N$  满足 $N-n>0$.
+   \end{proof}   
+
+\begin{definition}
+   对于 $f\in L^2(\mathbb{R}^{n})$，我们有如下的\textbf{Littlewood-Paley分解}\index{littlewoodpaleyfenjie@Littlewood-Paley分解}\label{littlewoodpaleyfenjie}：
+   \begin{eqnarray}
+      f=\sum_{j\in \mathbb{Z}}\Delta_j f. \quad (L^2(\mathbb{R}^{n})\,\text{意义下})
+   \end{eqnarray}
+   其中 $ \Delta_j f:=f*\Psi_{2^{-j}},\,\Psi$由\,\eqref{7}\,确定。
+\end{definition}
+
+在后文中，我们通常考虑由\,\eqref{7}\,定义的 $\psi$ 以及由\,\eqref{dingyi}\,定义的 $\Delta_j,\,\Delta_{\leq j},\,\vec{T},\,s$.\,\,
+但是在一些定理的证明中，我们需要引入更一般的Littlewood-Paley算子。
+Loukas Grafakos ([1] P419-431)给出了下面的一般性的结论：
+
+
+\begin{theorem}[Littlewood-Paley定理]\label{littlewoodpaleydingli}\index{littlewoodpaleydingli@Littlewood-Paley定理}
+    设$\Psi$是$\RN$上连续可微、绝对可积且均值为0的函数，并且
+    \begin{equation*}
+      |\Psi(x)|+\left\lvert \nabla\Psi(x) \right\rvert \leq B (1+|x|)^{-n-1} 
+    \end{equation*} 
+    则$\any f\in L^p(\RN)\,\,(1< p<\infty),\,\,g\in L^1(\RN),\,s(f)=\left( \sum_{j\in \ZZ} \left\lvert f*\Psi_{2^{-j}} \right\rvert ^2  \right) ^\frac{1}{2}$满足
+    \begin{equation*}
+      \left\lVert s(f) \right\rVert _p \lesssim_n B\max\left\{p,\,\frac{1}{p-1 }\right\}\left\lVert f  \right\rVert _p ,\,\,\left\lVert s(g) \right\rVert _{1,\infty} \lesssim_n B\left\lVert g  \right\rVert _1
+    \end{equation*}
+    从而平方函数$s$为(p,p)型$\,(1< p<\infty)$，弱(1,1)型算子。
+\end{theorem}
+% \begin{proof}
+%    见\booka \,P344-347.
+% \end{proof}
+\begin{proof}
+   我们证明$p=2$的情况： $\left\lVert s(f) \right\rVert _2 =\left( \int_{\RN}\sum_{j}|\Delta_j(f)|^2 \,dx\right) ^\frac{1}{2}\lesssim_n B\left\lVert f  \right\rVert _2 $.\ 其余情况详见 [1]\,P421-425 Thm 6.1.2.
+注意到
+\begin{equation*}
+  \int_{\RN}\sum_{j}|\Delta_j(f)|^2 \,dx=\sum_{j}\frac{1}{(2\pi)^{n}}\int_{\RN}\left\lvert \widehat{\Delta_j(f) } \right\rvert ^2\,d\xi
+  =\sum_{j}\frac{1}{(2\pi)^{n}}\int_{\RN}\left\lvert\widehat{ \Psi_{2^{-j}}}\right\rvert ^2 \left\lvert \hat{f} \right\rvert ^2\,d\xi
+\end{equation*}
+如果$\sum_j \left\lvert \widehat{\Psi_{2^{-j}}} \right\rvert ^2\lesssim_n B^2$，可见
+\begin{equation*}
+   \left\lVert s(f) \right\rVert _2^2 \lesssim_n B^2(2\pi)^{-n}\int_{\RN} \left\lvert \hat{f} \right\rvert ^2\,d\xi=B^2 \left\lVert f  \right\rVert _2^2
+\end{equation*}
+从而结论成立。我们只需证明，任意取定$\xi\in\RN$，有
+$$\sum_j \left\lvert \widehat{\Psi_{2^{-j}}} \right\rvert ^2=\sum_{j} \left\lvert \hat{\Psi} (2^{-j}\xi ) \right\rvert ^2 =\sum_{j} \left\lvert \hat{\Psi} (2^{j}\xi ) \right\rvert ^2 =I_1+I_2 \lesssim_n B^2$$
+这里$I_1=\sum_{2^j|\xi|\leq 1}\lvert \hat{\Psi} (2^{j}\xi ) \rvert ^2,\,I_2=\sum_{2^j|\xi|> 1}\lvert \hat{\Psi} (2^{j}\xi ) \rvert ^2$
+.\ 一方面，注意到$\Psi$均值为0，以及$|e^{-ix\cdot(2^j\xi)}-1|=\sqrt{2-2\cos (x\cdot(2^j\xi))} \leq \sqrt{2|x||2^j\xi|} $，我们有
+\begin{equation*}
+  \begin{aligned}
+   I_1&= \sum_{2^j|\xi|\leq 1} \left\lvert \int_{\RN} (e^{-ix\cdot(2^j \xi) } -1) \Psi(x)\,dx  \right\rvert ^2 \leq  
+   \sum_{2^j|\xi|\leq 1}\left( \int_{\RN}\sqrt{2|x||2^j\xi|}|\Psi(x)|\,dx  \right) ^2 \\ 
+   &\leq  \sum_{2^j|\xi|\leq 1}|2^j\xi|\left( \int_{\RN}\sqrt{|x|}B (1+|x|)^{-n-1} \,dx  \right) ^2 \lesssim_n B^2
+  \end{aligned}
+\end{equation*}
+另一方面，不妨设$|\xi_1|\geq |\xi_j|,\,\any j\in \{1,\cdots,n\}$，由Fourier变换的微分性质有
+\begin{equation*}
+   \begin{aligned}
+      I_2&= \sum_{2^j|\xi|> 1} \left\lvert \frac{1}{2^{j }\xi _1 }\int_{\RN }\Psi_{x_1}(x) e^{-ix\cdot (2^{-j }\xi )} \right\rvert ^2
+      \leq \sum_{2^j|\xi|> 1} \left\lvert \frac{\sqrt{n }}{2^{j }|\xi|}\int_{\RN }|\nabla\Psi(x)|\,dx\right\rvert ^2
+   \lesssim_n B^2
+   \end{aligned}
+\end{equation*}
+故对$p=2$，结论成立。
+
+
+
+\end{proof}
+\begin{theorem}[Littlewood-Paley定理*]
+     设$\Psi \in \mathscr{S}(\RN)$，且满足下面条件之一：
+     \begin{enumerate}
+      \item $\hat{\Psi}(0)=\int_{\RN}\Psi(x)\,dx=0,\,\sum_{j\in \ZZ}\left\lvert \hat{\Psi} (2^{-j }\xi ) \right\rvert ^2=1 ,\,\any \xi\ne 0$
+      \item $\mathrm{supp}\,\hat{\Psi}$为紧集且不包含0，$\sum_{j\in \ZZ}\hat{\Psi}(2^{-j}\xi)=1,\,\any \xi\ne 0$
+     \end{enumerate}
+     并且$\exi 1<p<\infty,\,s(f)=\left( \sum_{j\in \ZZ} \left\lvert f*\Psi_{2^{-j}} \right\rvert ^2  \right) ^\frac{1}{2}\in L^p$
+     ，那么存在唯一的多项式$Q$和$h\in L^p$使得$f=Q+h$，并且
+     \begin{equation*}
+      \left\lVert h \right\rVert _p \lesssim_{n,\Psi} B\max\left\{p,\,\frac{1}{p-1 }\right\}\left\lVert s(f)  \right\rVert _p 
+     \end{equation*}
+\end{theorem}
+\begin{proof}
+   见\booka \,P344-347.
+\end{proof}
+
+根据性质\,\ref{psixingzhi}\,，不难看出\,\eqref{7}\,所定义的$\Psi$满足定理\,\ref{littlewoodpaleydingli}\,的所有条件。
+
+\begin{theorem}[Littlewood-Paley定理(向量值)]\label{littlewoodpaleydinglixiangliang}\index{littlewoodpaleydinglixiangliang@Littlewood-Paley定理(向量值)}
+     在定理\,\ref{littlewoodpaleydingli}\,的条件下，$\any \{f_j\}\in L^p(\mathbb{R}^{n},l^r)$\\(其中$1<r,p<\infty)$，有
+     \begin{eqnarray}
+      \left\|\left(\sum_{j\in\mathbf{Z}}|\Delta_j(f_j)|^r\right)^{\frac{1}{r}}\right\|_p\lesssim_{n,p,r} \left\|\left(\sum_{j\in\mathbf{Z}}|f_j|^r\right)^{\frac{1}{r}}\right\|_p.
+     \end{eqnarray}
+\end{theorem}
+\begin{proof}
+   可以证明\,\eqref{dingyi}\,中定义的 $\vec{T}$ 的核函数 $\vec{K}(x):\,\CC\to l^2:\,z\mapsto \{\Psi_{2^{-j}}(x)z\}_{j}$ 
+   满足Hörmander条件：
+   \begin{eqnarray}
+      \sup_{y\neq0}\int_{|x|\geq2|y|}\left\|\vec{K}(x-y)-\vec{K}(x)\right\|_{\mathbf{C}\to\ell^2}dx<\infty.
+   \end{eqnarray}
+   这一部分参见\,[1]\,P422.\, 对 $\vec{T}$ 应用Banach值的奇异积分算子理论(参见\,[1]\,P402-408)，我们可以说明
+\begin{eqnarray}
+   \left\|\left(\sum_{j\in\mathbf{Z}}\left(\sum_{k\in\mathbf{Z}}|\Delta_k(f_j)|^2\right)^{\frac{r}{2}}\right)^{\frac{1}{r}}\right\|_p\lesssim_{n,p,r} \left\|\left(\sum_{j\in\mathbf{Z}}|f_j|^r\right)^{\frac{1}{r}}\right\|_p
+\end{eqnarray}
+将左边 $k\ne j$的项放缩为0就得到欲证结论。
+\end{proof}
+
+\begin{corollary}
+   设$\Psi\in L^1(\RN)\cap C^1(\RN)$均值为0，$\hat{\Psi}$为实函数，且
+   \begin{equation*}
+      |\Psi(x)|+|\nabla \Psi (x)|\leq B (1+|x|)^{-n-1} 
+   \end{equation*}
+   设$\Delta_j(f)=\Psi_{2^{-j}}*f$，则任给函数列$\{f_j\}\in L^p(\RN,l^2)$，有
+   \begin{equation*}
+      \left\lVert \sum_j \Delta_j(f_j ) \right\rVert _p \lesssim_n B \max \left\{ p,\,\frac{1}{p-1 } \right\}  \left\lVert \left( \sum_j |f_j |^ 2 \right) ^\frac{1}{2} \right\rVert _p  
+   \end{equation*}
+\end{corollary}
+
+
+我们知道$\Delta_j(f)=f*\Psi_{2^{-j}}$，当$\Psi,\,\hat{\Psi}\in L^1(\RR)$时，成立
+$\Delta_j(f)=\left( \hat{f }(\xi)\hat{\Psi}(2^{-j}\xi ) \right) ^\vee$.\ 
+下面取$\hat{\Psi}(\xi)=\chi_{\{1\leq |\xi|< 2\}}(\xi)$，
+对于$f\in L^p(\RR)\,\,(1<p<\infty)$，记
+$\Delta^\flat_j (f)=\left( \hat{f} \chi_{\{2^j\leq |\xi|< 2^{j+1}\}} \right)^\vee $，则
+类似可以定义一个``平方函数''$s_0(f)=\left( \sum_j \left| \Delta_j^\flat (f) \right| ^2 \right)^\frac{1}{2} $，
+这样定义的平方函数可以刻画$f$的$L^p$范数，即：
+\begin{proposition}
+   设$\Delta^\flat_j (f)=\left( \hat{f} \chi_{\{1\leq |\xi|\leq 2\}} \right)^\vee $，则
+   存在正数$C$，使得
+   \begin{equation*}
+   \frac{   \left\lVert f  \right\rVert _p  }{C \left( p+\frac{1}{p-1 } \right) ^2}\leq \left\lVert \left( \sum_j \left\lvert \Delta^\flat_j (f ) \right\rvert ^2    \right) ^\frac{1}{2} \right\rVert _p\leq  
+   C \left( p+\frac{1}{p-1 } \right) ^2  \left\lVert f  \right\rVert _p 
+   ,\end{equation*}
+\end{proposition}
+
+但对于高维的情形，结论一般不成立。
+
+\begin{theorem}[Littlewood-Paley定理(对偶)]\label{littlewoodpaleydinglidual}
+   在定理\,\ref{littlewoodpaleydingli}\,的条件下，$\any \{f_j\}\in L^p(\mathbb{R}^{n},l^2)$，有
+   \begin{eqnarray}
+      \left\|\sum_{j\in\mathbf{Z}}\Delta_j f_j\right\|_p\lesssim_{n,p,\Psi}\left\|\left(\sum_{j\in\mathbf{Z}}|f_j|^2\right)^{\frac{1}{2}}\right\|_p . \label{dual}
+   \end{eqnarray}
+\end{theorem}
+\begin{proof}
+   首先，我们有如下观察：
+
+   \begin{remark}\label{zhuji}
+      设$\Psi\in L^1(\RN),\,\Delta_j f=\Psi_{2^{-j}}*f,\,\vec{T }f=\{\Delta_j f \}_{j\in\mathbb{Z}}$.
+      \begin{enumerate}
+         \item 当$\hat{\Psi}$为实函数时，$\Delta_j$是自伴随的，即$\Delta_j^{*}=\Delta_j$：
+        \begin{eqnarray}
+         \int_{\RN}\Delta_j f\overline{g }\,dx=\int_{\RN}f\overline{\Delta_j^{*}(g )}\,dx=\int_{\RN}f\overline{\Delta_j g }\,dx\label{zibansui}
+        .\end{eqnarray}
+       %  \item 当$\Psi(x)=\Psi(-x)$时，$\int_{\RN}\Delta_j fg\,dx=\int_{\RN}f\Delta_j g\,dx$；
+         \item 当$\Psi$是$\RN$上连续可微、均值为0的函数，并且
+   $|\Psi(x)|+\left\lvert \nabla\Psi(x) \right\rvert \leq B (1+|x|)^{-n-1} $，
+         则$\vec{T}$是$L^p(\RN,\CC)\to L^p(\RN,l^2)\,\,(1<p<\infty)$的有界线性算子；
+         \item 任给$\{g_j \}\in L^{p^\prime}(\RN,l^2)$，设$\vec{T }^*:\, L^{p^\prime}(\RN,l^2)\to L^{p^\prime}(\RN,\CC)$由
+   $$\left\langle \vec{T }f , \{g_j \} \right\rangle%=\int_{\RN}\left\langle \vec{T}f,\{g_j\}\right\rangle _{l^2}\,dx
+   =\int_{\RN}\sum_{j}\Delta_j f\overline{g_j }\,dx
+   =\int_{\RN}f\overline{\vec{T}^*(\{g_j\})}\,dx
+   =\left\langle f  , \vec{T }^*(\{g_j \}) \right\rangle$$
+   确定，则$T^{*}(\{g_j \})=\sum_j \Delta_j^*(g_j)$.\ 特别地，当$\hat{\Psi }$为实函数时，
+   $T^{*}(\{g_j \})=\sum_j \Delta_j g_j$；
+   \item 若$\vec{T}$是有界线性算子，则$\vec{T }^*:\, L^{p^\prime}(\RN,l^2)\to L^{p^\prime}(\RN,\CC)$也是有界线性算子。
+      \end{enumerate}
+   \end{remark}
+   \begin{proof}
+   \begin{enumerate}
+      \item 由 $\widehat{\Delta_{-j}f}=\widehat{\Psi_{2^{-j}}}\hat{f}$可见\begin{eqnarray}
+         \int_{\mathbf{R}^n}\Delta_j f\overline{g}\,dx=\int_{\mathbf{R}^n}\widehat{f}\widehat{\Psi_{2^{-j}}}\overline{\widehat{g}}\,d\xi=\int_{\mathbf{R}^n}\widehat{f}\overline{\widehat{\Psi_{2^{-j}}}\widehat{g}}\,d\xi=\int_{\mathbf{R}^n}f\overline{\Delta_j g}\,dx.
+      \end{eqnarray}
+      \item 根据 $\left\| \vec{T}f \right\| _{ L^p(\mathbb{R}^{n},l^2)}=\left\| \left( \sum_{j\in\ZZ} \left\lvert \Delta_j f \right\rvert ^2  \right) ^{\frac{1}{2}   } \right\| _p$以及定理\,\ref{littlewoodpaleydingli}\,可见结论成立。
+      \item 由于$\any f\in L^p(\mathbb{R}^{n},\CC)$，有
+      $\left\langle f  , \vec{T }^*(\{g_j \}) \right\rangle
+      =\int_{\RN}\sum_{j}\Delta_j f\overline{g_j }\,dx
+      =\int_{\RN}\sum_{j}f\Delta_j^{*}g_j \,dx$，故结论成立。
+   \item 根据\holder 不等式可见$$\begin{aligned}
+      \left\lvert \left\langle  f  , \vec{T }^*(\{g_j \}) \right\rangle \right\rvert 
+   &\leq \int_{\mathbb{R}^{n}}\left( \sum_j |\Delta_j f|^2  \right) ^\frac12 \left( \sum_j|g_j |^2 \right) ^\frac12\,dx 
+   \\ &\leq \left\| \vec{T}f\right\| _{L^p(\mathbb{R}^{n},l^2)} \left\| \{g_j\} \right\|_{L^{p^\prime}(\mathbb{R}^{n},l^2)} 
+   \leq \left\| T \right\|\left\| f \right\|_p  \left\| \{g_j\} \right\|_{L^{p^\prime}(\mathbb{R}^{n},l^2)}
+   ,
+   \end{aligned}$$
+   由于 $\left\| \vec{T }^*(\{g_j \})  \right\| _{p^\prime}=\sup_{\left\| f  \right\| _p\ne 0} \left\lvert \left\langle f  , \vec{T }^*(\{g_j \}) \right\rangle \right\rvert /\left\| f  \right\| _p$，故$\left\| T^*   \right\|\leq \left\| T \right\|  $.
+   \end{enumerate}
+   \end{proof}
+   利用注记\,\ref{zhuji}\,(4)，并把 $p^\prime$ 用 $p$ 替换，可以直接得出推论\,\ref{littlewoodpaleydinglidual}。
+% 由于$\hat{\Psi}$为实函数，故$\Delta_j$是自伴的，即$\Delta_j^{*}=\Delta_j$，这是因为
+% \begin{eqnarray}
+%    \int_{\mathbf{R}^n}\Delta_j f\overline{g}\,dx=\int_{\mathbf{R}^n}\widehat{f}\widehat{\Psi_{2^{-j}}}\overline{\widehat{g}}\,d\xi=\int_{\mathbf{R}^n}\widehat{f}\overline{\widehat{\Psi_{2^{-j}}}\widehat{g}}\,d\xi=\int_{\mathbf{R}^n}f\overline{\Delta_j g}\,dx.
+% \end{eqnarray}
+% 此外，根据 $\left\| \vec{T}f \right\| _{ L^p(\mathbb{R}^{n},l^2)}=\left\| \left( \sum_{j\in\ZZ} \left\lvert \Delta_j f \right\rvert ^2  \right) ^{\frac{1}{2}   } \right\| _p$以及定理\,\ref{littlewoodpaleydingli}\,，
+% 可见$\vec{T}$是$L^p(\RN,\CC)\to L^p(\RN,l^2)\,\,(1<p<\infty)$的有界线性算子。我们考虑其对偶算子。
+% 任给$\{g_j \}\in L^{p^\prime}(\RN,l^2)$，设$\vec{T }^*:\, L^{p^\prime}(\RN,l^2)\to L^{p^\prime}(\RN,\CC)$由
+%    $$\left\langle \vec{T }f , \{g_j \} \right\rangle%=\int_{\RN}\left\langle \vec{T}f,\{g_j\}\right\rangle _{l^2}\,dx
+%    =\int_{\RN}\sum_{j}(\Delta_j f)\overline{g_j }\,dx
+%    =\int_{\RN}f\overline{\vec{T}^*(\{g_j\})}\,dx
+%    =\left\langle f  , \vec{T }^*(\{g_j \}) \right\rangle$$
+%    确定，则$T^{*}(\{g_j \})=\sum_j \Delta_j^*g_j=\sum_j \Delta_j g_j$.\,\,
+%  根据\holder 不等式可见$$\begin{aligned}
+%       \left\lvert \left\langle  f  , \vec{T }^*(\{g_j \}) \right\rangle \right\rvert 
+%    &\leq \int_{\mathbb{R}^{n}}\left( \sum_j |\Delta_j f|^2  \right) ^\frac12 \left( \sum_j|g_j |^2 \right) ^\frac12\,dx 
+%    \\ &\leq \left\| \vec{T}f\right\| _{L^p(\mathbb{R}^{n},l^2)} \left\| \{g_j\} \right\|_{L^{p^\prime}(\mathbb{R}^{n},l^2)} 
+%    \leq \left\| T \right\|\left\| f \right\|_p  \left\| \{g_j\} \right\|_{L^{p^\prime}(\mathbb{R}^{n},l^2)}
+%    ,
+%    \end{aligned}$$
+%    由于 $\left\| \vec{T }^*(\{g_j \})  \right\| _{p^\prime}=\sup_{\left\| f  \right\| _p\ne 0} \left\lvert \left\langle f  , \vec{T }^*(\{g_j \}) \right\rangle \right\rvert /\left\| f  \right\| _p$，
+%    故$\left\| T^*   \right\|\leq \left\| T \right\|  $.
+% 将上面讨论中的 $p^\prime$ 用 $p$ 替换就得出欲证结论。
+\end{proof}
+
+
+\section{Littlewood-Paley定理的应用}
+\subsection{广义微分算子的估计}
+在涉及广义微分算子的估计时，我们通常可以利用Littlewood-Paley分解。
+我们知道$\widehat{\partial^\alpha f}\approx\xi^\alpha\hat{f}$，而当 $\hat{f}$ 的支集在 $|\xi|=2^k$ 附近时，
+$\xi^\alpha\hat{f}$接近于 $2^{k|\alpha|} \hat{f}$.\,\,特别地，当 $f$取 $\Delta_k f$时，直观上有$\partial^{\alpha}(\Delta_k f)\approx 2^{k|\alpha|}\Delta_k f$.
+事实上，我们有：
+
+\begin{theorem}[广义微分算子的估计]\label{weifensuanziguji}
+   对任何 $1<p<\infty$，以及$\mathbb{R}^{n}$上的函数$f$，在左右两边都有意义的情况下，
+   $\any \alpha\in \mathbb{N}^n$，我们对广义微分算子$\partial^\alpha=(\frac{\partial }{\partial x_1})^{\alpha_1}\cdots(\frac{\partial }{\partial x_n })^{\alpha_n}$有如下估计：
+   \begin{eqnarray}
+     \left\|\nabla^\alpha f\right\|_{p}\approx \left\|\left(\sum_{k\in\mathbb{Z}}|2^{{|\alpha|}k}\Delta_{k}f|^{2}\right)^{\frac{1}{2}}\right\|_{p}.\label{weifensuanzigujieqn}
+   \end{eqnarray}
+   其中 $\Delta_k$由\,\eqref{dingyi}\,和\,\eqref{7}\,定义。
+\end{theorem}
+\begin{proof}
+   设 $\widehat{\Delta^\eta_k f}(\xi)=\hat{\eta}_{2^{-k}}(\xi)\cdot f(\xi)$，
+   其中$\hat{\eta}=\psi(\xi) /\xi^\alpha$.\,\,容易看出 $\eta$ 满足定理\,\ref{littlewoodpaleydingli}\,的条件，
+   并且
+   $$\widehat{\Delta^\eta_k \partial^\alpha f}(\xi)
+   =\frac{\psi(2^{-k}\xi)}{(2^{-k}\xi)^\alpha}\widehat{\partial^\alpha f }(\xi)
+   \approx \frac{\psi(2^{-k}\xi)}{2^{-k{|\alpha|}}\xi^\alpha}\xi^\alpha \hat{f}(\xi)
+   =2^{k{|\alpha|}} \widehat{\Delta_k f}(\xi),$$
+ 利用定理\,\ref{littlewoodpaleydingli}\,可见 $
+   \left( \sum_{k\in\ZZ} \left\lvert \widehat{\Delta^\eta_k \partial^\alpha f}(\xi) \right\rvert ^2   \right) ^\frac12
+   \lesssim_{n,p} \left\| \partial^\alpha f \right\| _p
+   $，从而可见\,\eqref{weifensuanzigujieqn}\,的右边被左边控制。
+
+
+   另一方面，同理可设 $\widehat{\Delta^\varphi_kf}(\xi) =\hat{\varphi}_{2^{-k}}(\xi)\cdot f(\xi)$，
+   其中光滑函数$\hat{\varphi}(\xi)=\xi^\alpha\,\,(\frac{1}{2}\leq |\xi|\leq 2)$，且 $\hat{\varphi}$ 的支集在 $\{0< |\xi|< 3\}$ 中。
+   那么 $$
+   2^{{|\alpha|}k}\widehat{\Delta^\varphi_k (\Delta_k f)}(\xi)
+   \approx\Delta_k \nabla^\alpha f
+   ,\quad \varphi \in \mathscr{S}(\mathbb{R}^{n}).
+   $$
+   $\varphi$满足定理\,\ref{littlewoodpaleydingli}\,的条件，根据Littlewood-Paley定理对偶形式(推论\,\ref{littlewoodpaleydinglidual}\,)可见
+   \begin{eqnarray*}
+      \left\| \nabla^\alpha f  \right\| _p  
+      \approx
+      \left\| \sum_{k\in\ZZ} 
+   \Delta^\varphi_k (2^{{|\alpha|}k}\Delta_k f)   \right\|_p  
+\lesssim
+\left\|\left(\sum_{k\in\mathbb{Z}}|2^{{|\alpha|}k}\Delta_{k}f|^{2}\right)^{\frac{1}{2}}\right\|_{p}.
+\end{eqnarray*}
+因此\,\eqref{weifensuanzigujieqn}\,的左边被右边控制。定理获证。
+\end{proof}
+
+\subsection{Mihlin 乘子定理}
+
+作为 Littlewood-Paley定理的应用，以及满足后文证明的需要，
+我们证明如下的Mihlin 乘子定理，这是Hörmander乘子定理的一个特殊形式。
+
+\begin{theorem}[Mihlin 乘子定理]\label{hormander}\index{hormander@Mikhlin 乘子定理}
+   设$m\in C^\infty(\mathbb{R}^{n}-\{0\};\CC)$，且$\any \alpha\in \mathbb{N}^n$，均有$|\nabla^\alpha m(\xi)| \lesssim _{|\alpha|} |\xi|^{-|\alpha|}.$\,
+   那么 $m$ 是 $L^p$ 乘子，$\any 1<p<\infty$.\,\,即：
+   设 $\widehat{T_m f}(\xi):= m(\xi) \hat{f}(\xi)$，则 $ T_m $ 是 (p,p) 型算子， $\any 1 < p < \infty $.
+   \end{theorem}
+   \begin{proof}
+      记 $ \Delta^T_k := \Delta_k T_m $,\,$ \tilde{\Delta}_k := \sum_{k-1\leq l \leq  k+1} \Delta_{l} $，由于 
+      $\Delta_k T_m (\cdot)$的支集包含于 $\{2^{k-1}\leq|\xi|\leq 2^{k+1}\}$，
+   利用Littlewood-Paley分解可见
+      $$
+   T_m(\cdot) = \sum_{k\in \mathbb{Z}}\Delta_k T_m\left(\sum_{l}\Delta_{l}(\cdot)\right)=
+   \sum_{k\in \mathbb{Z}} \Delta_k T_m \left( \sum_{k-1 \leq l \leq k+1} \Delta_{l}(\cdot) \right)   
+   = \sum_{k\in\mathbb{Z}} \Delta^T_k \tilde{\Delta}_k(\cdot)
+   $$
+   由于 $\tilde{\Delta}_kf=(\phi(2^{-k-1}\xi)-\phi(2^{-k+2}\xi))^\vee*f,\,\Delta^T_kf=(\psi(2^{-k}\xi)m(\xi))^\vee*f$.\,\,
+   $\tilde{\Delta}_k$显然满足定理\,\ref{littlewoodpaleydingli}\,的条件.\,\,尽管
+   $\Delta_k^T$并不是\,\eqref{dingyi}\,所定义的Littlewood-Paley算子，但 Terence Tao （参见 [5] note 2, P10, 不过这份讲义有不少typo，比如说Mikhlin乘子定理中右端$|\xi|$的
+   幂次应该是 $-|\alpha|$而不是 $|\alpha|$.\,\, Tao 的讲义证明过程比较简略，大多数命题只提供了思路。）指出，依然可以对
+   $\Delta_k^T$应用推论\,\ref{littlewoodpaleydinglidual}\,.\,\,因此，我们有
+   \begin{eqnarray*}
+      \left\| T_mf  \right\| =\left\| \sum_{k\in\mathbb{Z}}\Delta_k^T\tilde{\Delta}_k(f) \right\| 
+      \lesssim \left\| \left( \sum_{k\in\mathbb{Z}} |\tilde{\Delta}_k f |^2   \right)^\frac12  \right\| _p & (\text{推论\,\ref{littlewoodpaleydinglidual}})
+      \\ 
+      \lesssim \left\| f  \right\| _p. & (\text{定理\,\ref{littlewoodpaleydingli}}) 
+   \end{eqnarray*}
+因此，$T_m$ 是 (p,p) 型算子。
+   \end{proof}
+
+
+\subsection{Sobolev乘积不等式}
+
+
+\begin{definition}
+   称赋予如下范数的空间 $W^{k,p}$ 为 \bi{Sobolev 空间}{sobolevkongjian}：
+% \begin{eqnarray}
+%   \left\| u  \right\| _{k,p}:= \left( \sum_{|\alpha|\leq k}\left\| \partial^\alpha u \right\|_p^p  \right)^\frac1p.
+% \end{eqnarray}
+\begin{eqnarray}
+   W^{k,p}:=\{f\in \mathscr{S}^\prime(\mathbb{R}^{n})\,:\,\sob{f}<\infty \},\,\,
+   \left\| f  \right\| _{k,p}:= 
+   \left\| \mathcal{F}^{-1}\left( \left\langle  \xi  \right\rangle^k \hat f(\xi) \right)   \right\|_p. \label{sobfanshu} 
+\end{eqnarray}
+其中 $\mathcal{F}^{-1}$ 为 Fourier逆变换，$\left\langle \xi \right\rangle := (1+|\xi|^2)^{\frac{1}{2}}$.
+\end{definition}
+上述定义和通常意义下的定义($W^{k,p}:=\{u\in L^p(\mathbb{R}^{n})\,:\,\partial^\alpha u\in L^p(\mathbb{R}^{n}),\,\any |\alpha|\leq k\}$)是相容的.
+%并且 $\left\| \partial^\alpha f  \right\| _p\lesssim \sob{f},\,\any |\alpha|\leq k$.\,\,
+
+下面的定理是Sobolev空间中的范数的刻画，将在后续证明中反复用到。
+
+% \begin{corollary}
+%    Sobolev空间 $W^{k,p}$ 中的范数有如下估计：
+%    \begin{eqnarray}
+      
+%    \end{eqnarray}
+% \end{corollary}
+\begin{theorem}[Sobolev空间的Triebel-Lizorkin范数]\label{sobolevfanshukehua}\index{sobolevfanshukehua@Sobolev范数的等价刻画}
+在两边都有意义的情况下，对 $f\in \mathscr{S}^\prime(\mathbb{R}^{n})$，
+以及由\,\eqref{dingyi}\,和\,\eqref{7}\,定义的$\Delta_j,\,\Delta_{\leq 0}$，成立
+\begin{eqnarray}
+   \sob{f} \approx_{k,p,n} \left\| f  \right\| _F:= 
+\left\|\Delta_{\leq 0} f\right\|_p + 
+\left\| \left( \sum_{j \geq 1}(2^{jk} \Delta_j f)^2  \right) ^\frac12  \right\|_{p}.\label{sobfanshueqn}
+\end{eqnarray}
+\end{theorem}
+\begin{proof}
+记$  \mathcal{F}^{-1}\left( \left\langle  \xi  \right\rangle^k \hat f(\xi) \right)  =: f_k = (\hat{\phi} \hat{f}_k)^\vee + ((1 - \hat{\phi}) \hat{f}_k)^\vee$；
+取 $\eta_0(\xi)\in C^\infty_c(\mathbb{R}^{n})$，使得 $\eta_0$ 在 $\operatorname{supp} \hat{\phi}$ 上等于 1。
+注意到 $\Delta_{\leq 0}f=f*\phi=(\hat{\phi}\hat{f})^\vee$， 由Minkowski不等式可见
+\begin{eqnarray}
+  \left\|(\hat{\phi} \hat{f}_k)^\vee\right\|_p 
+   =\left\|(\langle \xi \rangle^k \eta_0(\xi) )^\vee*(\hat{\phi} \hat{f})^\vee\right\|_p
+   \leq \left\| (\langle \xi \rangle^k \eta_0(\xi) )^\vee \right\| _1\left\| (\hat{\phi} \hat{f})^\vee \right\| _p
+   \lesssim \|\Delta_{\leq 0} f\|_p.\label{14}
+\end{eqnarray}
+接下来取$\eta_\infty\in C^\infty_c(\mathbb{R}^{n})$，使其在 0 附近为 0， 在 
+$\operatorname{supp} (1 - \hat{\phi})$ 
+上为1。
+由Mihlin 乘子定理可见 
+$\langle \xi \rangle^k |\xi|^{-k} \eta_\infty(\xi)$ 
+是一个 $L^p$ 乘子，因此
+\begin{eqnarray}
+   \|((1 - \hat{\phi}) \hat{f}_k)^\vee\|_p = 
+\left\|(m(\xi) |\xi|^k (1 - \hat{\phi}) \hat{f})^\vee\right\|_p \lesssim \|g_k\|_p, \quad \hat{g}_k := |\xi|^k (1 - \hat{\phi}) \hat{f}.
+\end{eqnarray}
+再取$\hat{\zeta}\in C^\infty_c(\mathbb{R}^{n})$，
+使其支撑集远离 0 ，并且在 
+$\operatorname{supp} \hat{\phi}$ 上等于 1，
+那么 $\hat{\zeta} \hat{\phi} = \hat{\phi}$。定义 $\hat{\theta}(\xi) = |\xi|^k \hat{\zeta}(\xi)$，
+并设 $\Delta_j^\theta f = f * \theta_{2^{-j}}$。我们有
+$$
+\hat{g}_k = \sum_{j \geq 1} |\xi|^k \hat{\phi}(2^{-j} \xi) \hat{\zeta}(2^{-j} \xi) \hat{f}(\xi) = \sum_{j \geq 1} 2^{jk} \hat{\phi}(2^{-j} \xi) \hat{\theta}(2^{-j} \xi) \hat{f}(\xi)
+.$$
+因此 $g_k = \sum_{j \geq 1} \Delta_j^\theta (2^{jk} \Delta_j f)$，
+对$\Delta^\theta_j$应用Littlewood-Paley定理对偶形式(推论\,\ref{littlewoodpaleydinglidual}\,)可见
+\begin{eqnarray}
+\|g_k\|_p \lesssim \left\| \left( \sum_{j \geq 1}(2^{jk} \Delta_j f)^2  \right) ^\frac12  \right\|_{p}.\label{16}
+\end{eqnarray}
+由估计式\,\eqref{14}\,和\,\eqref{16}\,可见\,\eqref{sobfanshueqn}\,的左边被右边控制。
+
+
+下面证明另一方向。首先，$$
+\widehat{\Delta_{\leq 0}f} = \hat{\phi} \hat{f} = \langle \xi \rangle^{-k} \hat{\phi} \hat{f}_k ,\quad \|\Delta_{\leq 0}f\|_p \lesssim \|f_k\|_p = \|f\|_{k,p}.
+$$
+设 $\hat{\sigma} = |\xi|^{-k} \hat{\phi}(\xi),\,\Delta_j^\sigma g := g * \sigma_{2^{-j}}$。
+由于 $\hat{\phi}(\xi) \hat{\sigma}(2^{-j} \xi) = 0,\,\any j \geq 2$，我们有
+\begin{eqnarray}
+2^{jk} \hat{\phi}(2^{-j} \xi) \hat{f} = \hat{\sigma}(2^{-j} \xi) |\xi|^k \hat{f} = \hat{\sigma}(2^{-j} \xi) |\xi|^k (1 - \hat{\phi}(\xi)) \hat{f}
+\end{eqnarray}
+故 $2^{jk} \Delta_j f = \Delta_j^\sigma g_k.$\,对$\Delta_j^\sigma$利用定理\,\ref{littlewoodpaleydinglixiangliang}\,，
+再结合 Mihlin 乘子定理可见
+\begin{eqnarray}
+   \left\| \left( \sum_{j \geq 2} (2^{jk} \Delta_jf)^2 \right)^{\frac{1}{2}} \right\|_p \lesssim \|g_k\|_p \lesssim \|f_k\|_p = \|f\|_{k,p}.\label{19}
+\end{eqnarray}
+利用Minkowski不等式易证$\Delta_1^\sigma$的(p,p)性，结合\,\eqref{19}\,，可见\,\eqref{sobfanshueqn}\,的右边被左边控制。
+定理证毕。
+\end{proof}
+
+\begin{theorem}[Sobolev乘积不等式]\label{sobolevchengjibudengshi}\index{sobolevchengjibudengshi@Sobolev乘积不等式}
+    Sobolev空间中成立乘积不等式
+\begin{eqnarray}
+   \|fg\|_{k,p}\lesssim_{k,p,n}  \|f\|_{k,p}\left\| g  \right\| _\infty+   \|g\|_{k,p} \left\| f  \right\| _\infty .
+   \label{1} 
+\end{eqnarray} 
+\end{theorem}
+
+该不等式对Sobolev空间中的元素的乘积的范数做出了估计，
+展现了Sobolev空间中的代数结构。事实上，
+当 $kp>n$，根据Sobolev嵌入定理，$\left\| f  \right\| _\infty\lesssim \sob{f},\,\left\| g  \right\| _\infty\lesssim \sob{g}$， 
+那么\,\eqref{1}\,意味着\begin{eqnarray}
+   \sob{fg}\lesssim \sob{f}\sob{g}.
+\end{eqnarray}
+不等式\,\eqref{1}\,并不平凡，需要应用前文的各个定理，
+并且具有高度的技巧性。下面的证明参考了\,[5] note 3.
+
+\begin{theorem}\label{zuizhongyao}
+   对 $f,g\in L^\infty(\mathbb{R}^{n})\cap W^{k,p}(\mathbb{R}^{n})\,\,(1<p<\infty,\,k\in \mathbb{N})$，成立
+   \begin{eqnarray}
+      \|fg\|_{k,p}\lesssim_{k,p,n}  \|f\|_{k,p}\left\| g  \right\| _\infty+   \|g\|_{k,p} \left\| f  \right\| _\infty .
+      \label{jielun} 
+   \end{eqnarray}
+\end{theorem}
+\begin{proof}
+利用定理\,\ref{sobolevfanshukehua}\,可见
+\begin{eqnarray}
+   \sob{fg} \approx 
+\left\|\Delta_{\leq 0} (fg)\right\|_p + 
+\left\| \left( \sum_{j \geq 1}(2^{jk} \Delta_j (fg))^2  \right) ^\frac12  \right\|_{p}.\label{21}
+\end{eqnarray}
+对于低频部分，由命题\,\ref{deltajpp}\,可见\begin{eqnarray}
+   \left\| \Delta_{\leq 0}(fg ) \right\| _p \lesssim \left\| fg  \right\| _p \leq \left\| f  \right\| _{p}\left\| g  \right\| _\infty \lesssim \sob{f}\left\| g  \right\| _\infty. \label{dipin}
+\end{eqnarray}
+下面估计高频部分。由于\begin{eqnarray}
+   \Delta_j(fg)=\sum_{l,m\in \mathbb{Z}}\Delta_j((\Delta_lf)(\Delta_m g))  \label{23}
+,\end{eqnarray}
+可以看出，如果 $ l < j - 5 $，那么仅在 $ j - 3 \leq m \leq j + 3 $时求和项非零；
+如果 $ m < j - 5 $，那么仅在 $ j - 3 \leq l \leq j + 3 $时求和项非零；
+如果 $ l > j - 5 $，那么仅在 $ l - 3 \leq m \leq l + 3 $时求和项非零。
+因此，\begin{eqnarray}
+   \Delta_j(fg) = \Delta_j(I_1+I_2+I_3+I_4),
+\end{eqnarray}
+其中
+\begin{eqnarray}
+   \begin{aligned}
+      I_1&=(\Delta_{<j-5}f)(\Delta_{j-3\leq m\leq j+3}g),
+   \\ I_2&= (\Delta_{j-3\leq l\leq j+3}f)(\Delta_{<j-5}g), \\
+   I_3&=(\Delta_{j-5\leq l\leq j+5}f)(\Delta_{j-5\leq m\leq j+5}g) 
+   ,\\ I_4&=\sum_{l,m>j+5;\,|l-m|\leq3}(\Delta_{l}f)(\Delta_{m}g).
+   \end{aligned}
+\end{eqnarray}
+% 也就是说，$ f $ 和 $ g $ 的频率只有在四种条件下才会对 $ \Delta_j(fg) $产生影响：$ f $ 的频率远小于 $ 2^j $，而 $ g $ 的频率约为 $ 2^j $；
+%  $ f $ 的频率约为 $ 2^j $，而 $ g $ 的频率远小于 $ 2^j $；
+% $ f $ 和 $ g $ 的频率都约为 $ 2^j $；
+% $ f $ 和 $ g $ 的频率都约为 $ 2^{l} $，其中 $ 2^{l} \gg 2^j $。
+\, \par
+
+我们首先估计 $\left\| \left( \sum_{j\geq 1} |2^{kj}\Delta_j(I_1)|^2  \right)^\frac12  \right\| _p.$\,根据定理
+\,\ref{littlewoodpaleydinglixiangliang}\,可见\begin{eqnarray}
+   \left\| \left( \sum_{j\geq 1} |2^{kj}\Delta_j(I_1)|^2  \right)^\frac12  \right\| _p
+   \lesssim  
+\left\| \left( \sum_{j\geq 1} |2^{jk}(\Delta_{<j-5}f)(\Delta_{k-3\leq m\leq k+3}g)|^2  \right) ^\frac12 \right\|_p \label{i1guji}
+\end{eqnarray}
+根据命题\,\ref{mfx}\,可见 $|\Delta_{< j-5}(\cdot)|\lesssim |M(\cdot)|\leq \left\| \cdot  \right\| _\infty $.\,\,那么结合\,\eqref{i1guji}\,可见
+\begin{eqnarray}
+   \left\| \left( \sum_{j\geq 1} |2^{kj}\Delta_j(I_1)|^2  \right)^\frac12  \right\| _p
+   \lesssim  
+   \left\| f  \right\| _\infty \left\|  \left( \sum_{j\geq 1} |2^{jk}(\Delta_{k-3\leq m\leq k+3}g)|^2  \right) ^\frac12 \right\|_p. \label{i1guji2}   
+\end{eqnarray}
+%将 $Mf$放缩为 $\left\| f  \right\| _\infty$，
+设 $\tilde{\Delta}_k=\Delta_{k-3\leq m\leq k+3}$，易见 $\tilde{\Delta}_k$ 满足定理\,\ref{sobolevfanshukehua}\,的条件。
+因此，\begin{eqnarray}
+   \sob{g}\approx \left\| \tilde{\Delta}_{\leq 0} g\right\|_p +
+    \left\| \left( \sum_{j\geq 1}(2^{jk}\tilde{\Delta}_j g)^2   \right) ^\frac12 \right\|_p   
+    \gtrsim\left\|  \left( \sum_{j\geq 1} |2^{jk}(\Delta_{k-3\leq m\leq k+3}g)|^2  \right) ^\frac12 \right\|_p. \label{i1guji3}
+\end{eqnarray}
+结合\,\eqref{i1guji2}\,和\,\eqref{i1guji3}\,可见
+\begin{eqnarray}
+   \left\| \left( \sum_{j\geq 1} |2^{kj}\Delta_j(I_1)|^2  \right)^\frac12  \right\| _p
+   \lesssim \left\| f  \right\| _\infty \sob{g}. \label{i1}
+\end{eqnarray}
+
+
+接下来估计 $\left\| \left( \sum_{j\geq 1} |2^{kj}\Delta_j(I_4)|^2  \right)^\frac12  \right\| _p$，其中
+$I_4=\sum_{l,m>j+5;\,|l-m|\leq3}(\Delta_{l}f)(\Delta_{m}g)$.\,\,
+利用Minkowski不等式将最内层的求和移到外部，我们得到
+$$
+\left\| \left( \sum_{j\geq 1} |2^{kj}\Delta_j(I_4)|^2  \right)^\frac12  \right\| _p\leq 
+\sum_{a,b>5;\,|a-b|\leq3} \left\| \left( \sum_{j\geq 1} |2^{kj} \Delta_j((\Delta_{j+a}f)(\Delta_{j+b}g))|^2 \right)^\frac12 \right\|_p.
+$$
+对 $\Delta_j$应用定理\,\ref{littlewoodpaleydinglixiangliang}\,可见
+\begin{eqnarray*}
+   \left\| \left( \sum_{j\geq 1} |2^{kj}\Delta_j(I_4)|^2  \right)^\frac12  \right\| _p\lesssim
+   \sum_{a,b>5;\,|a-b|\leq3} \left\| \left( \sum_{j\geq 1} |2^{kj} (\Delta_{j+a}f)(\Delta_{j+b}g)|^2 \right)^\frac12 \right\|_p.  
+\end{eqnarray*}
+利用命题\,\ref{mfx}\,知$|\Delta_{j+a}f|\leq Mf\leq \left\| f  \right\| _\infty$，故
+\begin{eqnarray}
+   \left\| \left( \sum_{j\geq 1} |2^{kj}\Delta_j(I_4)|^2  \right)^\frac12  \right\| _p\lesssim
+\left\| f  \right\| _\infty \sum_{a,b>5;\,|a-b|\leq3} \left\|\left( \sum_{j\geq 1} |2^{kj}(\Delta_{j+b}g)|^2 \right)^\frac12 \right\|_p.\label{i4guji}
+\end{eqnarray}
+改写求和指标可见
+\begin{eqnarray}
+\left( \sum_{j\geq 1} |2^{kj}(\Delta_{j+b}g)|^2 \right)^{\frac12}
+= 2^{-kb} \left( \sum_{s\geq 1+b} |2^{ks}(\Delta_{s}g)|^2 \right)^{\frac{1}{2}}
+\leq 2^{-kb} \left( \sum_{j\geq 1} |2^{kj}(\Delta_jg)|^2 \right)^{\frac{1}{2}}
+,\label{i4guji3}
+\end{eqnarray}
+对$\Delta_j$和函数 $g$ 再次应用定理\,\ref{sobolevfanshukehua}\,，我们得到
+\begin{eqnarray}
+   \left( \sum_{j\geq 1} |2^{kj}(\Delta_jg)|^2 \right)^{\frac{1}{2}}\lesssim \sob{g}.\label{i4guji2}
+\end{eqnarray}
+结合\,\eqref{i4guji3}\,,\,\eqref{i4guji2}\,和\,\eqref{i4guji}\,可见
+\begin{eqnarray}
+   \left\| \left( \sum_{j\geq 1} |2^{kj}\Delta_j(I_4)|^2  \right)^\frac12  \right\| _p\lesssim
+   \sum_{a,b>5;\,|a-b|\leq3} 2^{-kb} \| f \|_{\infty} \| g \|_{k,p}
+\lesssim \| f \|_{\infty} \| g \|_{k,p}. \label{i4gujizuizhong}
+\end{eqnarray}
+这里对$a,b$的求和之所以有限，是因为对每个固定的 $a$，
+只需对至多$7$ 项$b$进行求和。我们可以得到$7$个公比小于$1$的等比数列。
+
+
+$I_2,\,I_3$ 的估计和$I_1$是类似的，这里略去。因此，结合\,\eqref{i1}\,和\,\eqref{i4gujizuizhong}\,两式，
+以及\,\eqref{23}\,，我们得到高频部分的估计\begin{eqnarray}
+   \left\| \left( \sum_{j \geq 1}(2^{jk} \Delta_j (fg))^2  \right) ^\frac12  \right\|_{p}\lesssim    
+   \left\| f  \right\| _\infty \sob{g}.\label{gaopin}
+\end{eqnarray}
+综合\,\eqref{dipin}\,和\,\eqref{gaopin}\,两式，就完成了证明。 
+\end{proof}

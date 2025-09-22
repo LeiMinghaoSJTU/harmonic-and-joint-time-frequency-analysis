@@ -1,0 +1,188 @@
+\documentclass[UTF8,11pt]{ctexart}
+\usepackage{imakeidx} %索引宏包
+\usepackage{graphicx}  %引用图片的宏包
+\usepackage{float} %图片浮动体宏包
+\usepackage{wrapfig}  %使用图文混排的宏包
+\usepackage{geometry} %页面设置宏包
+\usepackage{booktabs} %三线表宏包
+\geometry{a4paper,centering,scale=0.8}
+\usepackage[tbtags]{amsmath} %数学公式
+% \usepackage{amsthm} %数学定理
+\usepackage{amssymb} %数学符号
+\usepackage{amsfonts} %数学字体
+\usepackage[thmmarks]{ntheorem} %放在 amsmath 之后
+\usepackage{mathrsfs}
+\usepackage{tikz} %绘图宏包
+\usepackage{pgfplots}
+\usetikzlibrary{positioning} %绘图：为了实现相对位置的设定
+%\usetikzlibrary{patterns}
+\usepackage{color}
+\usepackage{xcolor} %绘图：为了实现不同的颜色
+\usepackage{bookmark} % pdf文件点击标签就定位到对应页码
+
+\usepackage[backend=biber]{biblatex}
+\addbibresource{refs.bib}
+\makeindex[title={术语索引(按拼音排序)},columns=2,intoc=true,columnseprule=true] %索引
+\title{调和分析与时频分析}
+\author{雷明昊}
+\date{\today}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%通用
+\numberwithin{equation}{section}%公式按章节编号
+\numberwithin{figure}{section}%图表按章节编号
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\RN}{\RR^n}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\any}{\forall \ }
+\newcommand{\exi}{\exists \ }
+\newcommand{\sothat}{\ \textrm{s.t.}\ }
+\newcommand{\const}{\mathrm{Const}.}
+\newcommand{\normp}[2]{\left\Vert #1 \right\Vert_{#2}}
+\newcommand{\normwp}[1]{\left\Vert #1 \right\Vert_{p,\infty}}
+\newcommand{\avg}{\mathop{\mathrm{Avg}}}
+\newcommand{\sgn}{\mathop{\mathrm{sgn}}}
+\newcommand{\sob}[1]{\left\|#1\right\|_{k,p}}
+\newcommand{\supp}{\mathrm{supp}\,}
+\newcommand{\holder}{\textrm{Hölder}}
+\newcommand{\bi}[2]{\textbf{#1}\index{#2@#1}\label{#2}} %方便添加概念索引的命令
+\newcommand{\booka}{\,\text{[GTM249]}\textit{\ Classical\ Fourier\ Analysis}\ -\ Grafakos.\,L.\,\,}
+\newcommand{\bookb}{\,\text{[GTM250]}\textit{\ Modern\ Fourier\ Analysis}\ -\ Grafakos.\,L.\,\,}
+\newcommand{\bookc}{\textit{Introduction of Fourier Analysis on Euclidean Spaces} \ -\ Elias\ M.\ Stein,\ Guido\ Weiss \,\,}
+\newcommand{\bookd}{《调和分析讲义（实变方法）》\ -\ 周民强}
+
+{  \theoremheaderfont{\bfseries}
+   \theorembodyfont{\normalfont}
+   \newtheorem{theorem}{定理}[subsection]
+} %[]放在中间是共享编号
+
+{  \theoremheaderfont{\bfseries}
+   \theorembodyfont{\normalfont}
+   \newtheorem{proposition}[theorem]{命题}
+}
+
+{  \theoremheaderfont{\bfseries}
+   \theorembodyfont{\normalfont}
+\newtheorem{remark}[theorem]{注记}
+}
+
+{ \theorembodyfont{\normalfont}
+\newtheorem{property}[theorem]{性质}
+}
+
+   {\theorembodyfont{\normalfont}
+\newtheorem{example}[theorem]{例}
+}
+
+{  \theoremheaderfont{\bfseries}
+   \theorembodyfont{\normalfont}
+   \newtheorem{definition}[theorem]{定义}
+}
+
+{  \theoremheaderfont{\bfseries}
+   \theorembodyfont{\normalfont}
+   \newtheorem{lemma}[theorem]{引理}
+}
+
+{ 
+     \theoremheaderfont{\bfseries}
+   \theorembodyfont{\normalfont}
+   \newtheorem{corollary}[theorem]{推论}
+}
+
+% \qedsymbol{\ensuremath{\square}} %在如无需证明的推论等定理类环境中使用 \qed 以显示证明结束符, 此处使用 \ensuremath{\square} 而不是 $\square$ 以便在以数学环境结束的证明中也可以正常使用.
+{   % 利用分组，格式设置只作用于证明环境  不出现证明结束符查看ntheorem的thmmarks参数加了没
+   \theoremstyle{nonumberplain}
+   \theoremheaderfont{\bfseries}
+   \theorembodyfont{\normalfont}
+   \theoremsymbol{\ensuremath{\square}} %%\square 需要 amssymb 的支持
+   \newtheorem{proof}{证明}
+}
+
+{
+   \theoremstyle{nonumberplain}
+   \theoremheaderfont{\kaishu}
+   \theorembodyfont{\kaishu}
+%    \theoremsymbol{\ensuremath{\square}}
+   \newtheorem{hint}{提示：}
+}
+
+\begin{document}
+    \maketitle %标题
+   %  \thispagestyle{empty}
+
+\subsection*{摘要}
+本文对调和分析与时频分析基础理论进行了总结，并给出了这些理论在pde等数学领域和信号处理等工程领域的应用。
+
+第一章为预备知识，介绍了函数空间\cite{grafakos_classical}、算子插值\cite{grafakos_classical,zhou_minqiang}、卷积不等式\cite{grafakos_classical}和极大函数\cite{grafakos_classical,zhou_minqiang}等基本概念和工具。这些内容是后续章节所依赖的数学基础，尤其是函数空间和极大算子的理论为理解奇异积分算子的有界性提供了必要的框架。
+
+第二章系统阐述Fourier变换理论，从伸展函数族与恒等逼近出发，逐步建立 \(L^p\) 空间上的Fourier变换理论（参考\cite{stein_weiss}），并简单介绍了环面上的Fourier变换（参考\cite{grafakos_classical}）。Poisson求和公式与采样定理为信号处理中的采样与重建提供了数学依据，而Laplace变换可看作Fourier变换的推广。
+
+第三章集中讨论卷积型奇异积分算子。借助Schwartz空间和缓增广义函数的语言，介绍了Hilbert变换、Riesz变换等经典变换（参考\cite{stein_weiss}），并利用Calderón-Zygmund分解证明了一类卷积型奇异积分算子的弱（1,1）型和 \(L^p\) 有界性。
+
+第四章介绍Littlewood-Paley理论（参考\cite{grafakos_classical}），通过向量值奇异积分算子的工具建立平方函数的弱（1,1）型和 \(L^p\) 有界性。该理论为Mihlin乘子定理、Sobolev不等式等重要结论提供了证明框架（参考\cite{tao_notes,grafakos_modern}），体现了调和分析在偏微分方程中的深刻应用。
+
+
+第五章转向时频分析，重点研究非平稳信号的数学表示与处理。从不确定性原理出发，介绍了短时Fourier变换、Gabor展开和Wigner-Ville分布等时频表示方法（参考\cite{tang_li}）。这一章既体现了Fourier分析在信号处理中的延伸，也为第六章小波理论的引入做了自然过渡。
+
+第六章系统介绍小波变换理论，包括连续与离散小波变换、小波的构造与性质（参考\cite{tang_li}）、小波基与小波集（参考\cite{li2000}）等。小波分析作为Fourier分析的重要发展，提供了同时具有时频局部化的分析工具。
+
+在附录中，我们整理了常用的Fourier变换对和算术结论，以便读者查阅和使用。
+
+\subsection*{关键词}
+调和分析\quad Fourier变换 \quad 时频分析 \quad 小波变换
+
+\tableofcontents %目录
+
+\include{chap1}
+
+% \include{chap2}
+% \include{chap3}
+% \include{c4s1}
+% % \include{c5}
+% \include{c5xin}
+% %  \include{c6}
+\include{appendix}
+  \subsection*{记号说明}
+   \begin{table}[htb]   
+      \begin{center}   
+     % \caption{Beecy.}  
+     % \label{table:1} 
+      \begin{tabular}{|c|c|}   
+      \hline   \textbf{符号} & \textbf{释义} \\   
+     % \hline   $$ &  \,$A\lesssim B \iff \exi C>0,\sothat \, A\leq CB$  \\ 
+           \hline $\overline a,a^*$ & 复数$a$的共轭\\
+      \hline $\lesssim\,,\,\lesssim_{a,b,c}$ & $A\lesssim_{a,b,c} B \iff \exi C=C(a,b,c)>0,\sothat \, A\leq CB$\\
+     % \hline   $\delta x$& $(2\pi)^{-n}\,d  x$  \\  
+      \hline   $d_f(x)$& 分布函数$\mu(\{t\in X\,:\,f(t)>x\})$  \\  
+      \hline   $C_0$ &  $\{f\in C(\RR^n)\,:\,\lim_{|x|\to\infty}f(x)= 0\}$ \\  
+      \hline $\mathcal{M}f,\,Mf$ & Hardy-Littlewood极大函数 \\
+      \hline $S^{n},\,S(n)$ & $n$维单位球面及其面积$2\pi^{\frac{n+1}{2}}(\Gamma(\frac{n+1}{2}))^{-1}$\\
+      \hline $V(n)$ & $n$维单位球体积 $\pi^\frac{n }{2}(\frac{n }{2}\Gamma(\frac{n }{2}))^{-1}$ \\
+      \hline   $\varphi_\ee(x)$ & 函数$\varphi$的``集中化'' ：$\varphi(\frac{x }{\ee})\ee^{-n}$ \\
+      \hline $\mathcal{F}$ & Fourier变换$f \mapsto \hat{f}$ \\
+      \hline $\tau_hf,\,\delta_af,\,\tilde{f}$ & 平移($f(x-h)$)、伸缩($f(ax)$)、反射($f(-x)$)\\
+      \hline $C_c^k(\Omega)$ & 支集是 $\Omega$ 中的紧集，在 $\overline{\Omega}$ 上 $k$ 阶连续可导的函数全体\\
+      \hline $x^a$ & $x,a\in \RN,\,x^a=x_1^{a_1}x_2^{a_2}\cdots x_n^{a_n}$ \\
+      \hline $\rho_{a,b}(f)$ & Schwartz半范数$\sup_{x\in \RN} \left| x^a\cdot \nabla^bf(x) \right|$  \\
+      \hline $\mathscr{S},\,\mathscr{S}(\RN)$ & Schwartz函数空间 $\left\{ f\in C^\infty(\RN)\,:\,\rho_{a,b}(f)<\infty,\,\any a,b\in \NN^n \right\}  $\\
+      \hline $\left\langle u , \varphi \right\rangle$ & 广义函数$u$作用在$\varphi$上\,\,(有时也表示内积)\\
+      \hline $\left\langle x \right\rangle$ & $(1+|x|^2)^\frac12$\\
+   \hline   
+   \end{tabular}   
+      \end{center}   
+      \end{table}
+
+\printindex 
+\printbibliography
+
+% \subsection*{主要参考资料}
+%    【1】\text{[GTM249]}\textit{\ Classical\ Fourier\ Analysis}\ -\ Grafakos.\,L. \par
+%    【2】\text{[GTM250]}\textit{\ Modern\ Fourier\ Analysis}\ -\ Grafakos.\,L. \par
+%    【3】 \textit{Introduction of Fourier Analysis on Euclidean Spaces} \ -\ Elias\ M.\ Stein,\ Guido\ Weiss \par
+%    【4】调和分析讲义（实变方法）\ -\ 周民强 \par
+%    【5】 Course notes for Math 254A. - Terence Tao \par
+%    【6】时频分析与小波变换\ -\ 唐向宏，李齐良
+\end{document}
